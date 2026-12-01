@@ -85,8 +85,7 @@
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*",
-    "#app.css": "./src/app.css",
-    "#fonts.css": "./src/fonts.css"
+    "#app.css": "./src/app.css"
   },
   "dependencies": {
     "@applemusic-like-lyrics/core": "^0.7.2",
