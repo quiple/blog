@@ -29,7 +29,7 @@
 @font-face {
   font-family: LINE Seed JP;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   font-display: swap;
   size-adjust: 92%;
   src: url('/fonts/LINESeedJP-Bold.woff2') format('woff2');
@@ -44,18 +44,18 @@
 }
 :root {
   --font-sans-theme:
-    Astr, InterVariable, Inter, Helvetica Neue, Roboto, Arial, IBMPlexSansJP-web, Hiragino Sans,
-    Hiragino Kaku Gothic Pro, Noto Sans JP, Osaka, Meiryo, MS Gothic, Apple SD Gohic Neo, Noto Sans KR, Malgun Gothic,
-    ui-sans-serif, system-ui, sans-serif;
+    Astr, InterVariable, Inter, Helvetica Neue, Roboto, Arial, LINE Seed JP, Hiragino Sans, Hiragino Kaku Gothic Pro,
+    Noto Sans JP, Osaka, Meiryo, MS Gothic, Apple SD Gohic Neo, Noto Sans KR, Malgun Gothic, ui-sans-serif, system-ui,
+    sans-serif;
   --font-sans-emphasis-theme:
-    InterVariable, Inter, Astr, Helvetica Neue, Roboto, Arial, IBMPlexSansJP-web, Hiragino Sans,
-    Hiragino Kaku Gothic Pro, Noto Sans JP, Osaka, Meiryo, MS Gothic, Apple SD Gohic Neo, Noto Sans KR, Malgun Gothic,
-    ui-sans-serif, system-ui, sans-serif;
+    InterVariable, Inter, Astr, Helvetica Neue, Roboto, Arial, LINE Seed JP, Hiragino Sans, Hiragino Kaku Gothic Pro,
+    Noto Sans JP, Osaka, Meiryo, MS Gothic, Apple SD Gohic Neo, Noto Sans KR, Malgun Gothic, ui-sans-serif, system-ui,
+    sans-serif;
   --font-sans-system:
     -apple-system, BlinkMacSystemFont, Helvetica Neue, Roboto, Arial, Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic,
     sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   --font-sans-ja-theme:
-    InterVariable, Inter, Helvetica Neue, Roboto, Arial, IBMPlexSansJP-web, Hiragino Sans, Hiragino Kaku Gothic Pro,
+    InterVariable, Inter, Helvetica Neue, Roboto, Arial, LINE Seed JP, Hiragino Sans, Hiragino Kaku Gothic Pro,
     Noto Sans JP, Osaka, Meiryo, MS Gothic, ui-sans-serif, system-ui, sans-serif;
   --font-sans-ja-system:
     -apple-system, BlinkMacSystemFont, Helvetica Neue, Roboto, Arial, Hiragino Sans, Hiragino Kaku Gothic Pro,
@@ -324,7 +324,7 @@
     @apply text-sm text-muted-foreground;
   }
   blockquote {
-    @apply border-s-2 ps-4 font-medium not-italic sm:ps-6 [&>*]:font-medium [&>p]:before:content-none [&>p]:after:content-none;
+    @apply border-s-2 ps-4 font-medium not-italic *:font-medium sm:ps-6 [&>p]:before:content-none [&>p]:after:content-none;
   }
   blockquote,
   .markdown-alert,
