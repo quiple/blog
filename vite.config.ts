@@ -1,6 +1,5 @@
 import adapter from '@sveltejs/adapter-cloudflare'
 import {vitePreprocess} from '@sveltejs/vite-plugin-svelte'
-import {sveltekitOG} from '@ethercorps/sveltekit-og/plugin'
 import {sveltekit} from '@sveltejs/kit/vite'
 import tailwindcss from '@tailwindcss/vite'
 import {defineConfig} from 'vite'
@@ -41,7 +40,6 @@ export default defineConfig({
         },
       },
     }),
-    sveltekitOG(),
   ],
   assetsInclude: ['**/*.md'],
   build: {
