@@ -7,6 +7,35 @@
   contain: layout style;
   content-visibility: visible;
 }
+/* Match the native brightness layers without animating the word-mask colors. */
+.lyric-player .amll-lyric-player [data-amll-role='line'] {
+  --amll-highlight-duration: 0.45s;
+  transition:
+    box-shadow 0.25s,
+    opacity var(--amll-highlight-duration) ease-out;
+}
+.lyric-player .amll-lyric-player [data-amll-role='line'][class*='_lyricBgLine'] {
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    opacity var(--amll-highlight-duration) ease-out;
+}
+.lyric-player .amll-lyric-player[class*='_disableSpring'] [data-amll-role='line'] {
+  transition:
+    filter 0.25s,
+    transform 0.5s,
+    background-color 0.25s,
+    box-shadow 0.25s,
+    opacity var(--amll-highlight-duration) ease-out;
+}
+.lyric-player .amll-lyric-player [data-amll-role='line'][class*='_gradientMask'] {
+  --amll-highlight-duration: 0.3s;
+}
+.lyric-player .amll-lyric-player .text-muted-foreground {
+  color: var(--muted-foreground);
+  opacity: var(--amll-annotation-opacity, 1);
+  transition: opacity var(--amll-highlight-duration) ease-out;
+}
 .lyric-player .amll-lyric-player [class*='_interludeDots'] {
   box-sizing: content-box;
 }

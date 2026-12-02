@@ -84,7 +84,6 @@ void test('document adapter preserves native layout, annotations and mixed timin
             body {font: 600 32px/1.5 sans-serif}
             #host {width: ${width}px}
             .lyric-player {--amll-lp-font-size:32px; --muted-foreground:#777}
-            .text-muted-foreground {color:var(--muted-foreground); opacity:var(--amll-annotation-opacity,1)}
             .amll-lyric-player {position:relative; contain:none; overflow:visible}
           </style><div id="host" class="lyric-player"></div>`)
           await page.addScriptTag({type: 'module', content: code.code})

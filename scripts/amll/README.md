@@ -38,6 +38,12 @@ wrapped emphasis, fonts and export blur. A separate comparison against the
 patched 0.6.0 engine used three real songs at 320, 600 and 1000px, checking row
 positions/heights, document height and emphasized words.
 
+Annotation opacity and unmasked mixed-timing background rows fade for 300ms on
+entry and 450ms on exit, matching native brightness layers. Unlike 0.6.0, native
+mask-alpha variables no longer animate, so these elements transition `opacity`
+directly in `document-player.css`. Native word-mask colors remain fixed. The
+annotation regression checks intermediate opacity values in both spring modes.
+
 Run `node --test scripts/amll/*.test.ts scripts/render/*.test.ts` for browser
 regressions. `/__amll-port` additionally exercises pause/resume anchoring,
 interlude entry/exit and document-end scrolling in the app.
