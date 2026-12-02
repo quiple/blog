@@ -17,6 +17,6 @@
     @apply flex h-[calc(100dvh-var(--header-height)-2rem)] items-center justify-center gap-6 md:h-[calc(100dvh-3.5rem)];
   }
   section h1 {
-    @apply border-r-2 pr-6 font-semibold;
+    @apply border-r-2 pr-6 font-bold;
   }
 </style>

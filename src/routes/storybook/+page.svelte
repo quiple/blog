@@ -101,7 +101,7 @@
     {#each weights as weight}
       <section aria-labelledby={`weight-${weight}`}>
         <div class="mb-4 flex items-baseline gap-3 border-b pb-3">
-          <h2 id={`weight-${weight}`} class="text-xl font-semibold">Weight {weight}</h2>
+          <h2 id={`weight-${weight}`} class="text-xl font-bold">Weight {weight}</h2>
           <span class="text-xs text-muted-foreground">font-weight: {weight}</span>
         </div>
 

@@ -6,7 +6,7 @@
 
 <svelte:head><title>{data.artist.name} — quiple</title></svelte:head>
 <div class="mx-auto max-w-2xl py-12">
-  <h1 lang={data.artist.lang === 'ko' ? undefined : (data.artist.lang ?? '')} class="text-3xl font-semibold">
+  <h1 lang={data.artist.lang === 'ko' ? undefined : (data.artist.lang ?? '')} class="text-3xl font-bold">
     {data.artist.name}
   </h1>
   {#if data.artist.translation}<p class="mt-2 text-muted-foreground">{data.artist.translation}</p>{/if}

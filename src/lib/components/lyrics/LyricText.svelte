@@ -1,11 +1,11 @@
 <script lang="ts">
   import type {LocalizedLyricLine} from '#lib/lyrics/model.js'
-  let {line, semibold = false}: {line: LocalizedLyricLine; semibold?: boolean} = $props()
+  let {line, bold = false}: {line: LocalizedLyricLine; bold?: boolean} = $props()
 </script>
 
 <svelte:element
   this={line.translatedLyric ? 'p' : 'span'}
-  class={semibold ? 'font-semibold' : 'font-normal'}
+  class:font-bold={bold}
   class:text-muted-foreground={line.isBG}
   class:my-4={!!line.translatedLyric}
 >

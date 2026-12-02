@@ -358,7 +358,7 @@
 
 {#if enabled && headings.length}
   <nav class="toc" style="top: var(--header-height, 4rem);" aria-label={title}>
-    <div class="mb-4 flex flex-wrap items-center text-sm font-semibold text-muted-foreground">
+    <div class="mb-4 flex flex-wrap items-center text-sm font-bold text-muted-foreground">
       <TextAlignStartIcon class="mr-1.5 inline-block size-4" />
       {title}
     </div>
@@ -426,7 +426,7 @@
 <style>
   @reference '#app.css';
   .toc {
-    @apply sticky mt-5 hidden pt-2 font-medium text-pretty break-keep lg:block noscript:hidden;
+    @apply sticky mt-5 hidden pt-2 text-pretty break-keep lg:block noscript:hidden;
   }
 
   .active-rail {

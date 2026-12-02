@@ -29,18 +29,10 @@
 @font-face {
   font-family: LINE Seed JP;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
   font-display: swap;
   size-adjust: 92%;
   src: url('/fonts/LINESeedJP-Bold.woff2') format('woff2');
-}
-@font-face {
-  font-family: LINE Seed JP;
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  size-adjust: 92%;
-  src: url('/fonts/LINESeedJP-ExtraBold.woff2') format('woff2');
 }
 :root {
   --font-sans-theme:
@@ -259,7 +251,7 @@
     clip-path: polygon(0 0, 0 0, 0 0);
   }
   strong {
-    @apply font-semibold;
+    @apply font-bold;
   }
 }
 
@@ -303,16 +295,16 @@
     @apply border-border;
   }
   h1 {
-    @apply scroll-m-5.5 text-2xl leading-tight font-semibold text-pretty break-keep md:text-3xl lg:text-4xl;
+    @apply scroll-m-5.5 text-2xl leading-tight font-bold text-pretty break-keep md:text-3xl lg:text-4xl;
   }
   h2 {
-    @apply scroll-m-5.5 border-b pb-3 text-xl leading-snug font-medium text-pretty break-keep transition-colors first:mt-5 md:text-2xl lg:text-3xl;
+    @apply scroll-m-5.5 border-b pb-3 text-xl leading-snug font-bold text-pretty break-keep transition-colors first:mt-5 md:text-2xl lg:text-3xl;
   }
   h3 {
-    @apply scroll-m-5.5 text-lg font-medium md:text-xl lg:text-2xl;
+    @apply scroll-m-5.5 text-lg font-bold md:text-xl lg:text-2xl;
   }
   h4 {
-    @apply scroll-m-5.5 text-base font-medium md:text-lg lg:text-xl;
+    @apply scroll-m-5.5 text-base font-bold md:text-lg lg:text-xl;
   }
   p {
     @apply my-3 text-base leading-6 sm:my-4 sm:leading-7 2xl:text-lg 2xl:leading-8;
@@ -324,7 +316,7 @@
     @apply text-sm text-muted-foreground;
   }
   blockquote {
-    @apply border-s-2 ps-4 font-medium not-italic *:font-medium sm:ps-6 [&>p]:before:content-none [&>p]:after:content-none;
+    @apply border-s-2 ps-4 font-normal not-italic sm:ps-6 [&>p]:before:content-none [&>p]:after:content-none;
   }
   blockquote,
   .markdown-alert,
@@ -338,7 +330,7 @@
     @apply list-disc [&>li]:mt-2;
   }
   code {
-    @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium before:content-none after:content-none;
+    @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-normal before:content-none after:content-none;
   }
   small {
     @apply text-sm leading-5 sm:leading-6;
@@ -371,7 +363,7 @@
       @apply mb-0;
     }
     strong {
-      @apply font-semibold text-foreground;
+      @apply font-bold text-foreground;
     }
   }
   thead {
@@ -384,7 +376,7 @@
     @apply h-auto max-w-full;
   }
   strong {
-    @apply font-semibold;
+    @apply font-bold;
   }
 }
 

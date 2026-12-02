@@ -306,7 +306,7 @@
     overflow-anchor: none;
   }
   .lyric-player {
-    font-weight: 600;
+    font-weight: var(--font-weight-bold, 700);
     min-height: 1px;
     --amll-lp-color: var(--foreground);
     --amll-lp-font-size: clamp(1.5rem, 3vw, 2.5rem);

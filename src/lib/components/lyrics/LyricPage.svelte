@@ -117,9 +117,9 @@
   }
 </script>
 
-{#snippet textLines(value: LocalizedLyricLine[], semibold = false)}
+{#snippet textLines(value: LocalizedLyricLine[], bold = false)}
   {#each value as line, index}{#if index > 0 && !line.translatedLyric && !value[index - 1].translatedLyric}<br
-      />{/if}<LyricText {line} {semibold} />{/each}
+      />{/if}<LyricText {line} {bold} />{/each}
 {/snippet}
 
 <div
@@ -187,12 +187,12 @@
     {/if}
     <h1
       lang={(song.titleLang ?? song.lang) === 'ko' ? undefined : (song.titleLang ?? song.lang ?? '')}
-      class="mt-5 text-3xl leading-tight font-semibold text-balance sm:text-4xl"
+      class="mt-5 text-3xl leading-tight font-bold text-balance sm:text-4xl"
     >
       {song.title}
     </h1>
     {#if song.titleTranslation}
-      <p class="text-xl font-semibold text-muted-foreground">
+      <p class="text-xl font-bold text-muted-foreground">
         {song.titleTranslation}
       </p>
     {/if}

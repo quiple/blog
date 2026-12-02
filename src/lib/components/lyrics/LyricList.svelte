@@ -12,10 +12,7 @@
     <li>
       <a href={`/lyric/${song.slug}`} class="post-list-item list-item">
         <div class="flex items-center gap-1">
-          <strong
-            lang={song.lang === 'ko' ? undefined : (song.lang ?? '')}
-            class="line-clamp-1 grow font-medium break-all"
-          >
+          <strong lang={song.lang === 'ko' ? undefined : (song.lang ?? '')} class="line-clamp-1 grow break-all">
             {song.title}
           </strong>
         </div>

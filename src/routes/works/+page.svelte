@@ -186,14 +186,14 @@
         <Card.Content class="grow">
           <p class="mb-2 text-sm text-foreground/90">{work.description}</p>
           {#if work.scope}
-            <p class="text-sm text-muted-foreground"><span class="font-semibold">담당:</span> {work.scope}</p>
+            <p class="text-sm text-muted-foreground"><span class="font-bold">담당:</span> {work.scope}</p>
           {/if}
         </Card.Content>
         {#if work.stack && work.stack.length > 0}
           <Card.Footer>
             <div class="mt-auto flex flex-wrap gap-1.5">
               {#each work.stack as tech}
-                <Badge variant="outline" class="text-xs font-normal">{tech}</Badge>
+                <Badge variant="outline">{tech}</Badge>
               {/each}
             </div>
           </Card.Footer>
