@@ -163,7 +163,7 @@ test(
           markText(main, 'waste', 'font-latin')
           markText(background, 'ナ', 'font-background')
           markText(background, '나마케', 'font-pronunciation')
-          markText('[class*="_lyricBgLine"] [class*="_lyricSubLine"]:last-child', '게으름뱅이', 'font-translation')
+          markText('[class*="_lyricBgLine"] [data-amll-role="translation"]', '게으름뱅이', 'font-translation')
         })
         const cdp = await page.context().newCDPSession(page)
         await cdp.send('DOM.enable')

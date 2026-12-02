@@ -48,7 +48,7 @@
     const assertions = await compareNative()
     assert('native layout parity', assertions === 320, assertions)
     await wait(1600)
-    const main = () => [...host.querySelectorAll<HTMLElement>('[class*="lyricMainLine"]')]
+    const main = () => [...host.querySelectorAll<HTMLElement>('[data-amll-role="main"]:not([aria-hidden])')]
     const dots = () => host.querySelector<HTMLElement>('[class*="interludeDots"]')!
     assert('initial dots hidden', getComputedStyle(dots()).opacity === '0')
     const bodies = [...main()[2].querySelectorAll('[class*="wordBody"]')]

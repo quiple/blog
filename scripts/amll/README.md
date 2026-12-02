@@ -1,6 +1,6 @@
 # AMLL document-scroll adapter
 
-The app uses the installed `@applemusic-like-lyrics/core` **0.6.0** DOM engine.
+The app uses the installed `@applemusic-like-lyrics/core` **0.7.2** DOM engine.
 It does not carry a copy of AMLL's renderer, optimizer, timeline or spring library.
 
 `document.patch.json` records the exact upstream code before and after each
@@ -14,6 +14,41 @@ imports under that same checksum guard. Export-only tree-shaking is insufficient
 those unused renderers have module-level initializers. The native comparison
 entry uses the same DOM-only extraction without applying the document patch,
 preserving the upstream DOM implementation for comparison.
+
+## 0.7.2 compatibility audit (2026-12-02)
+
+The patch retains upstream's brightness layers, bounded brightness window, mask
+signature cache and rebuild/disposal lifecycle. Brightness is enabled per line,
+so line-timed annotations do not acquire a karaoke brightness copy. Line-timed
+rows pass an empty word list to the native mask animator instead of returning
+early from mask synchronization; this preserves native cache reuse without
+adding masks or animations to those rows.
+
+Annotation styling shares one hook. The redundant annotation-order change in
+disposal was removed: both annotation nodes are cleared regardless of order.
+The patch now has 29 replacement hunks, compared with 30 for 0.6.0. Native
+`lineHasRubyWords` and `lineHasRomanWords` flags replace repeated word scans.
+The existing emphasis hook preserves the old split-word emphasis condition
+(for example, `un` + `signed` in “unemployed”). Outgoing mask progress after an
+actual resize and reading-order masks for wrapped emphasis are still required.
+
+Validation includes native layout comparisons, mixed line/word timing, ruby,
+annotation order/color, explicit single-word timing, unchanged-mask reuse,
+wrapped emphasis, fonts and export blur. A separate comparison against the
+patched 0.6.0 engine used three real songs at 320, 600 and 1000px, checking row
+positions/heights, document height and emphasized words.
+
+Run `node --test scripts/amll/*.test.ts scripts/render/*.test.ts` for browser
+regressions. `/__amll-port` additionally exercises pause/resume anchoring,
+interlude entry/exit and document-end scrolling in the app.
+
+Cloudflare adapter 9 handles the OG renderer's WASM imports itself. The Vite
+config does not register the overlapping `sveltekitOG()` / `unwasm` build plugin.
+`scripts/og-wasm.ts` selects Satori's official standalone entry and initializes
+it with the package's precompiled Yoga module, avoiding runtime WASM compilation
+in Workers while keeping the same renderer.
+Run `node --test scripts/og-wasm.test.ts` to check SVG rendering with runtime
+WASM compilation disabled.
 
 ## Optimization audit (2026-09-27)
 
@@ -57,7 +92,7 @@ ruby DOM without karaoke masks; kana are distributed within the original timed
 ruby span. These are rendering fixes, not replacements for AMLL's word renderer.
 The remaining masks, word emphasis, springs, grouping, duet, pronunciation,
 translation, timeline and background animations remain upstream implementations.
-The app displays pronunciation before translation (upstream 0.6.0 places it
+The app displays pronunciation before translation (upstream 0.7.2 places it
 after translation), with the same muted color for both annotations.
 
 `src/lib/lyrics/document-player.ts` exposes coordinates.
@@ -69,7 +104,7 @@ Source: https://github.com/amll-dev/applemusic-like-lyrics
 Original author: SteveXMH and AMLL contributors. Upstream code in the patch is
 AGPL-3.0-only, like the app; see the repository `LICENSE`. Modifications dated
 2026-09-23. Original implementation was inspected using the installed package's
-`dist/amll-core.mjs.map` sourcesContent. See `tests/lyrics/README.md` for checks.
+`dist/amll-core.mjs.map` sourcesContent. See the browser checks above.
 
 Mixed line/word-timed background groups apply mask alpha to their unmasked
 line-timed member. Pronunciation margins exclude emphasis glyph padding, and

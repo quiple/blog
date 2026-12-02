@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0",
-  "sha256": "fd3dd4a8ba727b7cbb860b0e0879683f18c74cf0116297d3b8239fcac6e6af5c",
+  "version": "0.7.2",
+  "sha256": "e4133bae8506937ddebe390875aaec4d115c4dc2da289c49a5f433d463e59a95",
   "changes": [
     {
       "label": "Document layout state",
@@ -20,17 +20,17 @@
     {
       "label": "Annotated line timing: rebuildElement",
       "before": "\t\tif (this.lyricPlayer._getIsNonDynamic()) {\n",
-      "after": "\t\tif ((this.isLineTimed && !this.lyricLine.words.some(word=>word.ruby?.length || word.romanWord?.trim()))) {\n"
+      "after": "\t\tif ((this.isLineTimed && !this.lineHasRubyWords && !this.lineHasRomanWords)) {\n"
     },
     {
       "label": "Annotated line timing: buildWord",
-      "before": "\t\tlet emp = chunk.some((word) => LyricLineBase.shouldEmphasize(word));\n",
-      "after": "\t\tlet emp = !this.isLineTimed && chunk.some((word) => LyricLineBase.shouldEmphasize(word));\n"
+      "before": "\t\tconst emp = isCJK(merged.word) ? chunk.some((word) => LyricLineBase.shouldEmphasize(word)) : LyricLineBase.shouldEmphasize(merged);",
+      "after": "\t\tconst emp = !this.isLineTimed && (chunk.some((word) => LyricLineBase.shouldEmphasize(word)) || !isCJK(merged.word) && LyricLineBase.shouldEmphasize(merged));"
     },
     {
-      "label": "Line language and translated color",
-      "before": "\t\ttrans.setAttribute(\"class\", lyric_player_module_default.lyricSubLine);",
-      "after": "\t\ttrans.setAttribute(\"class\", lyric_player_module_default.lyricSubLine);\n if(this.lyricLine.lang && this.lyricLine.lang!=='ko') main.setAttribute('lang',this.lyricLine.lang);\n if(this.lyricLine.pronunciationLang && this.lyricLine.pronunciationLang!=='ko') roman.setAttribute('lang',this.lyricLine.pronunciationLang);\n trans.classList.add('text-muted-foreground');\n for (const annotation of [roman, trans]) annotation.style.setProperty('--amll-annotation-opacity', this.isLineTimed ? '1' : 'var(--bright-mask-alpha, 0.4)');"
+      "label": "Line languages and annotation styling",
+      "before": "\t\troman.setAttribute(\"class\", lyric_player_module_default.lyricSubLine);",
+      "after": "\t\troman.setAttribute(\"class\", lyric_player_module_default.lyricSubLine);\n if(this.lyricLine.lang && this.lyricLine.lang!=='ko') main.setAttribute('lang',this.lyricLine.lang);\n if(this.lyricLine.pronunciationLang && this.lyricLine.pronunciationLang!=='ko') roman.setAttribute('lang',this.lyricLine.pronunciationLang);\n for (const annotation of [roman, trans]) {\n annotation.classList.add('text-muted-foreground');\n annotation.style.setProperty('--amll-annotation-opacity', this.isLineTimed ? '1' : 'var(--bright-mask-alpha, 0.4)');\n }"
     },
     {
       "label": "Pronunciation before translation: constructor",
@@ -41,16 +41,6 @@
       "label": "Pronunciation before translation: rebuild",
       "before": "\trebuildElement() {\n\t\tthis.disposeElements();\n\t\tconst main = this.element.children[0];\n\t\tconst trans = this.element.children[1];\n\t\tconst roman = this.element.children[2];",
       "after": "\trebuildElement() {\n\t\tthis.disposeElements();\n\t\tconst main = this.element.children[0];\n\t\tconst trans = this.element.children[2];\n\t\tconst roman = this.element.children[1];"
-    },
-    {
-      "label": "Pronunciation before translation: dispose",
-      "before": "\t\tthis.splittedWords = [];\n\t\tconst main = this.element.children[0];\n\t\tconst trans = this.element.children[1];\n\t\tconst roman = this.element.children[2];",
-      "after": "\t\tthis.splittedWords = [];\n\t\tconst main = this.element.children[0];\n\t\tconst trans = this.element.children[2];\n\t\tconst roman = this.element.children[1];"
-    },
-    {
-      "label": "Muted pronunciation",
-      "before": "\t\troman.setAttribute(\"class\", lyric_player_module_default.lyricSubLine);",
-      "after": "\t\troman.setAttribute(\"class\", lyric_player_module_default.lyricSubLine);\n\t\troman.classList.add(\"text-muted-foreground\");"
     },
     {
       "label": "Input timing classification",
@@ -74,8 +64,8 @@
     },
     {
       "label": "Document layout: row coordinates",
-      "before": "\t\t\tconst instruction = result.lineInstructions[i];\n\t\t\tconst curPos = instruction.y;\n\t\t\tconst isInViewport = instruction.isInViewport;\n\t\t\tconst isActive = this.resolveIsActive(i, snapshot);\n\t\t\tgroup.setTransform(curPos, strategy.snapPosY, delay, isActive, this.resolveOpacity(i, isInViewport, snapshot), this.resolveBlurLevel(i, isActive, isInViewport, snapshot));\n\t\t\tif (curPos + instruction.height >= 0) {\n\t\t\t\tdelay = Duration.add(delay, baseDelay);\n",
-      "after": "\t\t\tconst instruction = result.lineInstructions[i];\n\t\t\tconst curPos = instruction.y;\n\t\t\tconst isInViewport = true;\n\t\t\tconst isActive = this.hasStarted && this.resolveIsActive(i, snapshot);\n\t\t\tgroup.setTransform(curPos - origin, strategy.snapPosY, delay, isActive, this.resolveOpacity(i, isInViewport, snapshot), this.resolveBlurLevel(i, isActive, isInViewport, snapshot));\n\t\t\tif (curPos + instruction.height >= 0) {\n\t\t\t\tdelay = Duration.add(delay, baseDelay);\n"
+      "before": "\t\t\tconst instruction = result.lineInstructions[i];\n\t\t\tconst curPos = instruction.y;\n\t\t\tconst isInViewport = instruction.isInViewport;\n\t\t\tconst isActive = this.resolveIsActive(i, snapshot);\n\t\t\tgroup.setTransform(curPos, strategy.snapPosY, delay, isActive, this.resolveOpacity(i, isInViewport, snapshot), this.resolveBlurLevel(i, isActive, isInViewport, snapshot), i >= brightnessWindowFrom && i <= brightnessWindowTo);\n\t\t\tif (curPos + instruction.height >= 0) {\n\t\t\t\tdelay = Duration.add(delay, baseDelay);\n",
+      "after": "\t\t\tconst instruction = result.lineInstructions[i];\n\t\t\tconst curPos = instruction.y;\n\t\t\tconst isInViewport = true;\n\t\t\tconst isActive = this.hasStarted && this.resolveIsActive(i, snapshot);\n\t\t\tgroup.setTransform(curPos - origin, strategy.snapPosY, delay, isActive, this.resolveOpacity(i, isInViewport, snapshot), this.resolveBlurLevel(i, isActive, isInViewport, snapshot), i >= brightnessWindowFrom && i <= brightnessWindowTo);\n\t\t\tif (curPos + instruction.height >= 0) {\n\t\t\t\tdelay = Duration.add(delay, baseDelay);\n"
     },
     {
       "label": "Document layout: document height",
@@ -104,13 +94,13 @@
     },
     {
       "label": "Annotated line timing: updateMaskImageSync",
-      "before": "\t\tif (this.balancer && LyricLineBase.wordSegmenter) this.balancer.balanceLineBreaks(this.lyricPlayer._getIsNonDynamic(), this.splittedWords.length > 0, LyricLineBase.wordSegmenter);",
-      "after": "\t\tif (this.balancer && LyricLineBase.wordSegmenter) this.balancer.balanceLineBreaks((this.isLineTimed && !this.lyricLine.words.some(word=>word.ruby?.length || word.romanWord?.trim())), this.splittedWords.length > 0, LyricLineBase.wordSegmenter);\n        if(this.isLineTimed) return;"
+      "before": "\t\tif (this.balancer && LyricLineBase.wordSegmenter) this.balancer.balanceLineBreaks(this.lyricPlayer._getIsNonDynamic(), this.splittedWords.length > 0, LyricLineBase.wordSegmenter, mainStyle);",
+      "after": "\t\tif (this.balancer && LyricLineBase.wordSegmenter) this.balancer.balanceLineBreaks((this.isLineTimed && !this.lineHasRubyWords && !this.lineHasRomanWords), this.splittedWords.length > 0, LyricLineBase.wordSegmenter, mainStyle);"
     },
     {
       "label": "Line-timed word animation",
-      "before": "elementAnimations: [createFloatAnimation(mainWordEl, {",
-      "after": "elementAnimations: this.isLineTimed ? [] : [createFloatAnimation(mainWordEl, {"
+      "before": "elementAnimations: shouldEmphasize ? [] : [createFloatAnimation(mainWordEl, {",
+      "after": "elementAnimations: this.isLineTimed || shouldEmphasize ? [] : [createFloatAnimation(mainWordEl, {"
     },
     {
       "label": "Ruby spacing",
@@ -134,8 +124,8 @@
     },
     {
       "label": "Mixed main/background timing opacity",
-      "before": "\t\tthis.bgLine?.setTransform(bgScale, 1, 0, delay, renderMode);",
-      "after": "\t\tthis.bgLine?.setTransform(bgScale, 1, 0, delay, renderMode);\n        if (this.bgLine && this.mainLine.isLineTimed !== this.bgLine.isLineTimed) {\n            const line = this.mainLine.isLineTimed ? this.mainLine : this.bgLine;\n            line.getElement().style.opacity = 'var(--bright-mask-alpha, .2)';\n        }"
+      "before": "\t\tthis.bgLine?.setTransform(bgScale, 1, 0, delay, renderMode, this.inBrightnessWindow);",
+      "after": "\t\tthis.bgLine?.setTransform(bgScale, 1, 0, delay, renderMode, this.inBrightnessWindow);\n        if (this.bgLine && this.mainLine.isLineTimed !== this.bgLine.isLineTimed) {\n            const line = this.mainLine.isLineTimed ? this.mainLine : this.bgLine;\n            line.getElement().style.opacity = 'var(--bright-mask-alpha, .2)';\n        }"
     },
     {
       "label": "Autospace across atomic CJK text boundaries",
@@ -144,13 +134,18 @@
     },
     {
       "label": "Preserve outgoing mask progress after resize",
-      "before": "\t\tthis.maskAnimator.apply();\n\t\tif (this.isEnabled) {",
-      "after": "\t\tthis.maskAnimator.apply();\n        if (!this.isEnabled) this.maskAnimator.setCurrentTime(clampPositive(this.lyricPlayer.getCurrentTime() - this.lyricLine.startTime), false);\n\t\tif (this.isEnabled) {"
+      "before": "\t\tthis.maskAnimator.apply();\n\t\tthis.brightness.sync(true);\n\t\tif (this.isEnabled) {",
+      "after": "\t\tthis.maskAnimator.apply();\n\t\tthis.brightness.sync(true);\n        if (!this.isEnabled) this.maskAnimator.setCurrentTime(clampPositive(this.lyricPlayer.getCurrentTime() - this.lyricLine.startTime), false);\n\t\tif (this.isEnabled) {"
     },
     {
       "label": "Read wrapped emphasis masks in glyph order",
       "before": "\t\tthis.maskAnimator = createLineMaskAnimator(this.splittedWords, {\n\t\t\tlineStartTime: this.lyricLine.startTime,\n\t\t\tlineEndTime: maxEndTime,\n\t\t\twordFadeWidth: this.lyricPlayer.getWordFadeWidth(),\n\t\t\tsupportMaskImage: this.lyricPlayer.supportMaskImage\n\t\t});",
-      "after": "\t\tthis.maskAnimator = createWrappedLineMaskAnimator(this.splittedWords, {\n\t\t\tlineStartTime: this.lyricLine.startTime,\n\t\t\tlineEndTime: maxEndTime,\n\t\t\twordFadeWidth: this.lyricPlayer.getWordFadeWidth(),\n\t\t\tsupportMaskImage: this.lyricPlayer.supportMaskImage\n\t\t}, createLineMaskAnimator);"
+      "after": "\t\tthis.maskAnimator = createWrappedLineMaskAnimator(this.isLineTimed ? [] : this.splittedWords, {\n\t\t\tlineStartTime: this.lyricLine.startTime,\n\t\t\tlineEndTime: maxEndTime,\n\t\t\twordFadeWidth: this.lyricPlayer.getWordFadeWidth(),\n\t\t\tsupportMaskImage: this.lyricPlayer.supportMaskImage\n\t\t}, createLineMaskAnimator);"
+    },
+    {
+      "label": "Per-line brightness layers",
+      "before": "new LineBrightness(main, !this.lyricPlayer._getIsNonDynamic())",
+      "after": "new LineBrightness(main, !this.isLineTimed)"
     }
   ]
 }

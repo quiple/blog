@@ -5,10 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 import {defineConfig} from 'vite'
 import {documentLyrics} from './scripts/amll/plugin.ts'
 import {compiledMarkdown} from './scripts/compiled-markdown.ts'
+import {ogWasm} from './scripts/og-wasm.ts'
 
 export default defineConfig({
   plugins: [
     documentLyrics(),
+    ogWasm(),
     compiledMarkdown(),
     tailwindcss(),
     sveltekit({
