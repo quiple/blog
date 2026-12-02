@@ -10,7 +10,38 @@
     }
   }
 }
-
+@font-face {
+  font-family: LINE Seed JP;
+  font-style: normal;
+  font-weight: 250;
+  font-display: swap;
+  size-adjust: 92%;
+  src: url('/fonts/LINESeedJP_OTF_Th.woff2') format('woff2');
+}
+@font-face {
+  font-family: LINE Seed JP;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 92%;
+  src: url('/fonts/LINESeedJP_OTF_Rg.woff2') format('woff2');
+}
+@font-face {
+  font-family: LINE Seed JP;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 92%;
+  src: url('/fonts/LINESeedJP_OTF_Bd.woff2') format('woff2');
+}
+@font-face {
+  font-family: LINE Seed JP;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  size-adjust: 92%;
+  src: url('/fonts/LINESeedJP_OTF_Eb.woff2') format('woff2');
+}
 :root {
   --font-sans-theme:
     Astr, InterVariable, Inter, Helvetica Neue, Roboto, Arial, IBMPlexSansJP-web, Hiragino Sans,
