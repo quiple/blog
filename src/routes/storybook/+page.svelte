@@ -2,9 +2,8 @@
   import Toc from '#lib/components/mdx/Toc.svelte'
   import PageTitle from '#lib/components/page-title.svelte'
 
-  const weights = [200, 300, 400, 500, 600] as const
+  const weights = [200, 250, 300, 350, 400, 450, 500, 550, 600] as const
   const japaneseWeights = [
-    {name: 'Thin', value: 250},
     {name: 'Regular', value: 400},
     {name: 'Bold', value: 700},
   ] as const
@@ -46,8 +45,8 @@
     <div class="mb-6 border-b pb-4">
       <h2 id="font-weight-pairs" class="text-xl font-bold">Astr × LINE Seed JP 굵기 비교</h2>
       <p class="mt-2 text-sm leading-6 text-muted-foreground">
-        각 카드의 일본어 굵기를 고정하고 Astr 200–600과 비교하세요. 같은 크기와 기준선에서 라틴·한국어와 일본어의 균형을
-        확인할 수 있습니다.
+        각 카드의 일본어 굵기를 고정하고 Astr 200–600을 50 단위로 비교하세요. 같은 크기와 기준선에서 라틴·한국어와
+        일본어의 균형을 확인할 수 있습니다.
       </p>
     </div>
 
@@ -78,7 +77,7 @@
       </label>
     </div>
 
-    <div class="grid gap-4 lg:grid-cols-3">
+    <div class="grid gap-4 md:grid-cols-2">
       {#each japaneseWeights as japaneseWeight}
         <section aria-labelledby={`line-seed-weight-${japaneseWeight.value}`} class="min-w-0 rounded-xl border">
           <div class="border-b px-4 py-3">
