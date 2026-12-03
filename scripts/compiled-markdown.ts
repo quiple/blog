@@ -16,6 +16,7 @@ import remarkRehype from 'remark-rehype'
 import smartypants from 'remark-smartypants'
 import {visit} from 'unist-util-visit'
 import type {Plugin} from 'vite'
+import type {CompiledPostContent} from '../src/lib/compiled-content.ts'
 import {parseRenderedLanguageTemplate} from '../src/lib/language-template.ts'
 import {generateDescription, processTitle} from '../src/lib/markdown.ts'
 import {mdxHandlers, preprocessMdx} from '../src/lib/mdx.ts'
@@ -33,12 +34,6 @@ const widthClassRegex = /(^|\s)w-/
 const maxHeightClassRegex = /\bmax-h-(\d+(?:\.\d+)?)\b/
 const IMAGE_WIDTHS = [343, 384, 416, 576, 672, 686, 768, 960, 1152, 1344]
 const DEFAULT_SIZES = '(min-width: 1536px) 672px, (min-width: calc(576px + 32px)) 576px, calc(100vw - 32px)'
-
-export interface CompiledPostContent {
-  contentHtml: string
-  description: string
-  title: string
-}
 
 function escapeHtmlAttr(value: unknown) {
   return String(value)
@@ -299,11 +294,22 @@ async function compilePost(
 ): Promise<CompiledPostContent> {
   const {content, data} = matter(rawContent)
   const contentHtml = (await processor.process(preprocessMdx(content))).toString()
+  let authorRuby: CompiledPostContent['authorRuby']
+  if (typeof data.author === 'string') {
+    const {children} = processor.parse(preprocessMdx(data.author))
+    const paragraph = children.length === 1 ? children[0] : undefined
+    const ruby = paragraph?.type === 'paragraph' && paragraph.children.length === 1 ? paragraph.children[0] : undefined
+    if (ruby?.type === 'ruby' && typeof ruby.base === 'string' && typeof ruby.text === 'string') {
+      const original = parseRenderedLanguageTemplate(ruby.text)
+      if (original) authorRuby = {base: ruby.base, ...original}
+    }
+  }
 
   return {
     contentHtml,
     description: await generateDescription(content),
     title: await processTitle(String(data.title ?? '')),
+    authorRuby,
   }
 }
 

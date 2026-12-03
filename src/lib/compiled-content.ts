@@ -1,7 +1,8 @@
-interface CompiledPostContent {
+export interface CompiledPostContent {
   contentHtml: string
   description: string
   title: string
+  authorRuby?: {base: string; text: string; lang: string}
 }
 
 type CompiledContentMap = Record<string, CompiledPostContent>

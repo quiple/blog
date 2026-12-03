@@ -2,7 +2,7 @@
 title: 《이 마음도 언젠가 잊혀질 거야》가 만들어지기까지
 media: 신초샤
 source: https://www.thebackhornsuminoyoru.com/discussion.html
-author: 요시다 다이스케 (吉田大助)
+author: '{요시다 다이스케}^({{ja|吉田大助}})'
 authorURL: https://x.com/readabookreview
 image: article/pic_discus_01.png
 imageVerticalAlign: 10

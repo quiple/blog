@@ -40,7 +40,8 @@ export const load: PageServerLoad = async ({params}) => {
     origDate: articleData?.origDate ?? fontData?.origDate ?? blogData?.origDate,
     media: articleData?.media,
     source: articleData?.source,
-    author: articleData?.author,
+    author: compiledContent.authorRuby?.base ?? articleData?.author,
+    authorRuby: compiledContent.authorRuby,
     authorURL: articleData?.authorURL,
     downloadURL: fontData?.downloadURL,
   }

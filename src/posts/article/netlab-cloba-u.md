@@ -2,7 +2,7 @@
 title: 키라라 역사에 남을 최종 보스 '일상계 동아리물에 저주받은 졸업생'이 탄생한 이유 -- 《스텔라의 마법》 완결 기념 쿠로바 U 인터뷰
 media: 네토라보
 source: https://nlab.itmedia.co.jp/cont/articles/3330234/
-author: 마시로 (ましろ)
+author: '{마시로}^({{ja|ましろ}})'
 authorURL: https://www.mashiro-writer.com
 origDate: 2021-12-25T20:00
 pubDate: 2025-12-25T12:58
@@ -209,7 +209,7 @@ pubDate: 2025-12-25T12:58
 >
 > "둘은 왜 나를 낳은 거야?"
 
-어머니를 '비추기({{ja|照}}, 테루)' 위해 태어난 소녀.
+어머니를 '{비추기}^({{ja|照}})(테루)' 위해 태어난 소녀.
 :::
 
 > 최종 보스이면서 히로인이기도 하달까요. 〈{두근두근 문예부!}^(Doki Doki Literature Club!)〉의 패러디가 정말 잘 어울립니다.

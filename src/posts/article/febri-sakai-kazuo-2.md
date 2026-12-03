@@ -2,7 +2,7 @@
 title: 시리즈 디렉터 사카이 카즈오가 돌아보는 《걸즈 밴드 크라이》의 영상 제작 ②
 media: 페브리
 source: https://febri.jp/topics/girls-band-cry_int_02_02/
-author: 마에다 히사시 (前田久)
+author: '{마에다 히사시}^({{ja|前田久}})'
 authorURL: https://mae-9.hatenablog.com
 image: article/ep11_s011c185B_comp_v02_2400.png
 imageVerticalAlign: 40
