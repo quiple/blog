@@ -15,16 +15,14 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  size-adjust: 92.5%;
-  src: url('/fonts/LINESeedJP-Regular.woff2') format('woff2');
+  src: url('/fonts/LINESeedJPAstr-Regular.woff2') format('woff2');
 }
 @font-face {
   font-family: LINE Seed JP;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  size-adjust: 92.5%;
-  src: url('/fonts/LINESeedJP-Bold.woff2') format('woff2');
+  src: url('/fonts/LINESeedJPAstr-Bold.woff2') format('woff2');
 }
 :root {
   --font-sans-theme:
