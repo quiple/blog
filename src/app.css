@@ -13,15 +13,9 @@
 @font-face {
   font-family: LINE Seed JP;
   font-style: normal;
-  font-weight: 100;
-  font-display: swap;
-  src: url('/fonts/LINESeedJP-Thin.woff2') format('woff2');
-}
-@font-face {
-  font-family: LINE Seed JP;
-  font-style: normal;
   font-weight: 400;
   font-display: swap;
+  size-adjust: 92.5%;
   src: url('/fonts/LINESeedJP-Regular.woff2') format('woff2');
 }
 @font-face {
@@ -29,6 +23,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
+  size-adjust: 92.5%;
   src: url('/fonts/LINESeedJP-Bold.woff2') format('woff2');
 }
 :root {
