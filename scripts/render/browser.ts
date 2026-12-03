@@ -52,7 +52,10 @@ export function installRenderClock(options: {mediaUrl: string; duration: number;
   }
   let last = 0
   const layers = new Map<HTMLElement, string>()
-  const glyphs = new Map<HTMLElement, {canvas: HTMLCanvasElement; restore: () => void}>()
+  type Glyph = {canvas: HTMLCanvasElement; shadow: string | undefined; restore: () => void}
+  const glyphs = new Map<HTMLElement, Glyph>()
+  const shadowUpdates: Glyph[] = []
+  const floating = new Set<HTMLElement>()
   const cacheGlyph = (target: HTMLElement) => {
     if (glyphs.has(target) || target.childElementCount || !target.textContent) return
     const style = getComputedStyle(target)
@@ -102,6 +105,7 @@ export function installRenderClock(options: {mediaUrl: string; duration: number;
     target.style.position = 'relative'
     glyphs.set(target, {
       canvas,
+      shadow: undefined,
       restore: () => {
         spacer.replaceWith(text)
         canvas.remove()
@@ -112,7 +116,7 @@ export function installRenderClock(options: {mediaUrl: string; duration: number;
   window.__renderAnimations = (time: number) => {
     const delta = time - last
     last = time
-    const floating = new Set<HTMLElement>()
+    floating.clear()
     for (const animation of document.getAnimations()) {
       const known = states.has(animation)
       const running = known ? states.get(animation) : animation.playState === 'running'
@@ -155,11 +159,20 @@ export function installRenderClock(options: {mediaUrl: string; duration: number;
       }
       // Canvas pixels do not receive text-shadow. Match AMLL's single glow with
       // a drop shadow (its blur uses sigma, half the text-shadow blur radius).
-      const shadow = getComputedStyle(target).textShadow.match(/^(.*?) (-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px$/)
+      const shadow = getComputedStyle(target).textShadow
+      if (shadow !== glyph.shadow) {
+        glyph.shadow = shadow
+        shadowUpdates.push(glyph)
+      }
+    }
+    // Batch writes after the computed-style reads to avoid recalculating styles per glyph.
+    for (const glyph of shadowUpdates) {
+      const shadow = glyph.shadow!.match(/^(.*?) (-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px$/)
       glyph.canvas.style.filter = shadow
         ? `drop-shadow(${shadow[2]}px ${shadow[3]}px ${Number(shadow[4]) / 2}px ${shadow[1]})`
         : 'none'
     }
+    shadowUpdates.length = 0
     for (const [target, original] of layers) {
       if (!floating.has(target) && !glyphs.has(target)) {
         target.style.willChange = original

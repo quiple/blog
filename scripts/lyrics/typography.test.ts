@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {displaySong} from '../../src/lib/lyrics/typography.server.ts'
+import {displaySong, smartText} from '../../src/lib/lyrics/typography.server.ts'
 
 const words = [
   {text: 'I ', pronunciation: '아이'},
@@ -27,4 +27,9 @@ test('localized word pronunciations preserve source word boundaries', () => {
     song.lines[0].words?.map((word) => word.pronunciation),
     expected.map((ko) => ({ko})),
   )
+})
+
+test('converts dashes, spaced ellipses and backticks even without straight quotes', () => {
+  assert.equal(smartText('No -- wait . . . really?'), 'No — wait … really?')
+  assert.equal(smartText('He said ``no'), 'He said “no')
 })

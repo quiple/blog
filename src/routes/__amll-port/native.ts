@@ -12,6 +12,9 @@ class MeasuredNative extends Native {
   }
 }
 class MeasuredPort extends DocumentLyricPlayer {
+  measureLines() {
+    this.currentLyricGroups.forEach((_, index) => this.layoutCalculator.setLineHeight(index, 80))
+  }
   measureDots() {
     this.layoutState.interludeDotsSize = [80, 30]
   }
@@ -58,6 +61,7 @@ export async function compareNative() {
     for (const group of native.currentLyricGroups) native.lyricGroupSize.set(group, [800, 80])
     for (const group of port.currentLyricGroups) port.lyricGroupSize.set(group, [800, 80])
     native.measureLines()
+    port.measureLines()
     native.measureDots()
     port.measureDots()
     let assertions = 0

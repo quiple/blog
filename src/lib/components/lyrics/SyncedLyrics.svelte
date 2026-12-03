@@ -3,6 +3,7 @@
   import type {LocalizedLyricLine} from '#lib/lyrics/model.js'
   import {playbackTime, type Playback} from '#lib/lyrics/players.js'
   import {lyricRender} from '#lib/lyrics/render.js'
+  const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '])
   let {
     lines,
     sample,
@@ -69,6 +70,15 @@
         const inset = (line: HTMLElement) => lyricRender()?.anchorY?.(line) ?? Math.max(96, innerHeight * 0.18)
         // Preserve the requested 200ms lead for line transitions.
         const time = () => Math.max(0, playbackTime(sample, performance.now()) - offset + 200)
+        let origin: number | undefined
+        const lineTop = (line: HTMLElement, exactInterlude = false) =>
+          player.lineTop(line, exactInterlude, (origin ??= player.documentTop()))
+        let following = false
+        const setFollowing = (value: boolean) => {
+          if (following === value) return
+          following = value
+          host.dataset.following = value ? 'true' : 'false'
+        }
         const release = () => {
           anchor = undefined
           host.style.minHeight = ''
@@ -99,9 +109,7 @@
           if (anchor && active !== anchor.line) release()
           // Share the origin within this frame, but remeasure next frame so external
           // layout shifts and the export camera cannot leave stale coordinates.
-          let origin: number | undefined
-          const lineTop = (line: HTMLElement, exactInterlude = false) =>
-            player.lineTop(line, exactInterlude, (origin ??= player.documentTop()))
+          origin = undefined
           let nextPadding = padding
           if (!anchor && (spacingDirty || spacingVersion !== player.layoutVersion)) {
             spacingDirty = false
@@ -121,7 +129,7 @@
             else if (!visibleSince) visibleSince = now
             if (visibleSince && now - Math.max(lastInteraction, visibleSince) >= 1500) autoFollow = true
           }
-          host.dataset.following = String(playing && autoFollow)
+          setFollowing(playing && autoFollow)
           const target =
             !anchor && sample.playing && active && autoFollow ? lineTop(active, !!render) - inset(active) : undefined
           const reference = target !== undefined && active && render?.follow ? player.alignmentLine(active) : undefined
@@ -183,7 +191,7 @@
             playing = running
             if (playing) player.resume()
             else {
-              host.dataset.following = 'false'
+              setFollowing(false)
               player.pause()
             }
           }
@@ -198,7 +206,7 @@
           }
         }
         const manual = () => {
-          host.dataset.following = 'false'
+          setFollowing(false)
           release()
           autoFollow = false
           lastInteraction = performance.now()
@@ -215,11 +223,7 @@
           ownScrollUntil = 0
         }
         const key = (event: KeyboardEvent) => {
-          if (
-            !event.defaultPrevented &&
-            ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)
-          )
-            manual()
+          if (!event.defaultPrevented && scrollKeys.has(event.key)) manual()
         }
         const pointer = (event: PointerEvent) => {
           if (event.target === document.documentElement || event.target === document.body) manual()

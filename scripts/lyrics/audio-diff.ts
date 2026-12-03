@@ -10,55 +10,65 @@ function envelope(pcm: Float32Array) {
   }
   return result
 }
-function correlation(a: Float32Array, ai: number, b: Float32Array, bi: number, length: number, step = 1) {
+/** Reuse the reference window's statistics across all candidate offsets. */
+function prepareCorrelation(reference: Float32Array, start: number, length: number) {
   let x = 0,
-    y = 0,
-    xx = 0,
-    yy = 0,
-    xy = 0,
-    n = 0
-  for (let j = 0; j < length; j += step) {
-    const av = a[ai + j],
-      bv = b[bi + j]
-    x += av
-    y += bv
-    xx += av * av
-    yy += bv * bv
-    xy += av * bv
-    n++
+    xx = 0
+  for (let j = 0; j < length; j += 2) {
+    const sample = reference[start + j]
+    x += sample
+    xx += sample * sample
   }
-  const denominator = Math.sqrt(Math.max(0, (xx - (x * x) / n) * (yy - (y * y) / n)))
-  return denominator > 1e-10 ? (xy - (x * y) / n) / denominator : 0
+  const n = Math.ceil(length / 2)
+  const variance = xx - (x * x) / n
+  return (target: Float32Array, offset: number) => {
+    let y = 0,
+      yy = 0,
+      xy = 0
+    for (let j = 0; j < length; j += 2) {
+      const sample = target[offset + j]
+      y += sample
+      yy += sample * sample
+      xy += reference[start + j] * sample
+    }
+    const denominator = Math.sqrt(Math.max(0, variance * (yy - (y * y) / n)))
+    return denominator > 1e-10 ? (xy - (x * y) / n) / denominator : 0
+  }
 }
 export function compareAudio(reference: Float32Array, target: Float32Array) {
   const a = envelope(reference),
     b = envelope(target)
   const length = Math.min(800, Math.floor(Math.min(a.length, b.length) / 3))
   if (length < 200) throw new Error('비교하려면 양쪽에 최소 6초의 오디오가 필요합니다.')
+  const scores = new Float64Array(b.length - length + 1)
   type Match = {at: number; offset: number; score: number}
   function match(start: number): Match | undefined {
     let best = -1,
       bestIndex = 0
-    const scores: number[] = []
-    for (let i = 0; i <= b.length - length; i++) {
-      const score = correlation(a, start, b, i, length, 2)
-      scores.push(score)
+    const envelopeCorrelation = prepareCorrelation(a, start, length)
+    for (let i = 0; i < scores.length; i++) {
+      const score = envelopeCorrelation(b, i)
+      scores[i] = score
       if (score > best) {
         best = score
         bestIndex = i
       }
     }
-    const alternative = Math.max(-1, ...scores.filter((_, i) => Math.abs(i - bestIndex) > 50))
+    let alternative = -1
+    for (let i = 0; i < scores.length; i++) {
+      if (Math.abs(i - bestIndex) > 50) alternative = Math.max(alternative, scores[i])
+    }
     if (best < 0.65 || best - alternative < 0.025) return
     let fineScore = 0,
       fineIndex = bestIndex * hop
     const samples = length * hop
+    const pcmCorrelation = prepareCorrelation(reference, start * hop, samples)
     for (
       let i = Math.max(0, fineIndex - 160), end = Math.min(target.length - samples, fineIndex + 160);
       i <= end;
       i++
     ) {
-      const score = Math.abs(correlation(reference, start * hop, target, i, samples, 2))
+      const score = Math.abs(pcmCorrelation(target, i))
       if (score > fineScore) {
         fineScore = score
         fineIndex = i

@@ -1,21 +1,24 @@
-import {parseSongYaml} from './yaml.server'
-import {displaySong} from './typography.server'
+import type {PublishedSong} from './model.js'
 
-const entries = import.meta.glob<string>('/src/posts/lyric/*.{yaml,yml}', {
+export type SongMetadata = Pick<
+  PublishedSong,
+  'title' | 'titleTranslation' | 'year' | 'artist' | 'lang' | 'titleLang' | 'pubDate' | 'example'
+>
+
+const metadata = import.meta.glob<SongMetadata>('/src/posts/lyric/*.{yaml,yml}', {
   eager: true,
-  query: '?raw',
+  query: '?lyric-metadata',
   import: 'default',
 })
-const catalog = Object.entries(entries).map(([path, source]) => {
-  const slug = path
-    .split('/')
-    .at(-1)!
-    .replace(/\.ya?ml$/, '')
-  try {
-    return [slug, displaySong(parseSongYaml(source, slug))] as const
-  } catch (error) {
-    throw new Error(`${slug}: 가사 데이터를 읽지 못했습니다.`, {cause: error})
+
+export function indexBySlug<T>(entries: Record<string, T>): Map<string, T> {
+  const index = new Map<string, T>()
+  for (const [path, entry] of Object.entries(entries)) {
+    const slug = path.slice(path.lastIndexOf('/') + 1).replace(/\.ya?ml$/, '')
+    if (index.has(slug)) throw new Error('가사 파일의 슬러그가 중복됩니다.')
+    index.set(slug, entry)
   }
-})
-if (new Set(catalog.map(([slug]) => slug)).size !== catalog.length) throw new Error('가사 파일의 슬러그가 중복됩니다.')
-export const songs = Object.fromEntries(catalog)
+  return index
+}
+
+export const songMetadata = indexBySlug(metadata)

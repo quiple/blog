@@ -1,6 +1,6 @@
 import {isMap, isScalar, isSeq, parseDocument, YAMLMap} from 'yaml'
 import {mapYamlFields} from '../../src/lib/lyrics/yaml-fields.ts'
-import {parseSongYaml} from '../../src/lib/lyrics/yaml.server.ts'
+import {validateSongDocument} from '../../src/lib/lyrics/yaml.server.ts'
 import type {SongLine} from '../../src/lib/lyrics/model.ts'
 import type {ConversionMode, fromLRC} from './lrc.ts'
 
@@ -11,14 +11,19 @@ const normalize = (text: string) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '')
+
+let segmenter: Intl.Segmenter | undefined
+
 /** Split the existing spelling at imported syllable boundaries without replacing its text. */
 function splitOriginal(text: string, parts: string[]) {
-  if (text === parts.join('')) return parts
-  if (normalize(text) !== normalize(parts.join('')))
+  const imported = parts.join('')
+  if (text === imported) return parts
+  if (normalize(text) !== normalize(imported))
     throw Error('원문이 달라 음절을 대응시킬 수 없습니다. 원문을 확인하세요.')
   const boundaries = new Map<number, number>()
   let length = 0
-  for (const {segment, index} of new Intl.Segmenter(undefined, {granularity: 'grapheme'}).segment(text)) {
+  segmenter ??= new Intl.Segmenter(undefined, {granularity: 'grapheme'})
+  for (const {segment, index} of segmenter.segment(text)) {
     const normalized = normalize(segment)
     if (normalized) boundaries.set(length, index)
     length += normalized.length
@@ -42,8 +47,8 @@ export function updateLyricsYaml(
   mode: ConversionMode = 'auto',
   replaceText = false,
 ) {
-  const doc = parseDocument(source)
-  const original = parseSongYaml(source, '갱신 대상')
+  const doc = parseDocument(source, {version: '1.2', uniqueKeys: true})
+  const original = validateSongDocument(doc, '갱신 대상')
   const lines = doc.get('lines')
   if (!isSeq(lines) || lines.items.length !== converted.lines.length)
     throw Error('기존 곡과 변환 가사의 행 수가 다릅니다. 번역 대응을 확인하세요.')
@@ -60,25 +65,26 @@ export function updateLyricsYaml(
     const words = node.get('words')
     if (replaceText) {
       if (line.words) {
-        let oldOffset = 0
-        const oldWords = new Map(
-          old.words?.map((word, index) => {
-            const start = oldOffset
-            oldOffset += normalize(word.text).length
-            return [`${start}:${oldOffset}`, {word, index}] as const
-          }),
-        )
-        let offset = 0
         const imported = doc.createNode(mapYamlFields(line.words, 'write'))
         if (!isSeq(imported)) throw Error('단어 목록이 필요합니다.')
-        line.words.forEach((word, index) => {
-          const start = offset
-          offset += normalize(word.text).length
-          const match = normalize(old.text) === normalize(text) ? oldWords.get(`${start}:${offset}`) : undefined
-          const previous = match && isSeq(words) ? words.items[match.index] : undefined
-          const entry = imported.items[index]
-          if (isMap(previous) && isMap(entry) && previous.has('pr')) entry.set('pr', previous.get('pr', true))
-        })
+        if (isSeq(words) && old.words && normalize(old.text) === normalize(text)) {
+          const pronunciations = new Map<string, YAMLMap>()
+          let offset = 0
+          old.words.forEach((word, index) => {
+            const start = offset
+            offset += normalize(word.text).length
+            const node = words.items[index]
+            if (isMap(node)) pronunciations.set(`${start}:${offset}`, node)
+          })
+          offset = 0
+          line.words.forEach((word, index) => {
+            const start = offset
+            offset += normalize(word.text).length
+            const previous = pronunciations.get(`${start}:${offset}`)
+            const entry = imported.items[index]
+            if (previous?.has('pr') && isMap(entry)) entry.set('pr', previous.get('pr', true))
+          })
+        }
         node.set('words', imported)
         node.delete('text')
       } else {

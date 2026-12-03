@@ -21,6 +21,12 @@ void test('exports editable untimed paragraphs and preserves timed words', () =>
   })
   const xml = songTTML(song)
   const document = new DOMParser().parseFromString(xml, 'application/xml')
+  assert.equal(document.documentElement?.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'space'), 'preserve')
+  assert.equal(document.getElementsByTagName('body')[0].hasAttribute('dur'), false)
+  for (const div of document.getElementsByTagName('div')) {
+    assert.equal(div.hasAttribute('begin'), false)
+    assert.equal(div.hasAttribute('end'), false)
+  }
   for (const p of Array.from(document.getElementsByTagName('p'))) {
     assert.ok(p.hasAttribute('begin'))
     assert.ok(p.hasAttribute('end'))

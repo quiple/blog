@@ -83,9 +83,9 @@
       "after": "\tisInRenderRange(){return true;}"
     },
     {
-      "label": "Measure document rows",
-      "before": "var DomLyricPlayer = class extends LyricPlayerBase {",
-      "after": "var DomLyricPlayer = class extends LyricPlayerBase {\n    calcLayout(reason = LayoutReason.ConfigChange) {\n        this.currentLyricGroups.forEach((group, index) => {\n            group.show();\n            if (!this.lyricGroupSize.has(group)) this.lyricGroupSize.set(group, [group.element.clientWidth, group.element.clientHeight]);\n            this.layoutCalculator.setLineHeight(index, this.lyricGroupSize.get(group)[1]);\n        });\n        return super.calcLayout(reason);\n    }"
+      "label": "Mount document rows together and initialize heights once",
+      "before": "\t\tthis.layoutCalculator.initHeights(this.currentLyricGroups.length, this.defaultLineHeight);",
+      "after": "\t\tthis.layoutCalculator.initHeights(this.currentLyricGroups.length, this.defaultLineHeight);\n        const rows = document.createDocumentFragment();\n        for (const group of this.currentLyricGroups) rows.appendChild(group.element);\n        this.element.appendChild(rows);\n        for (let i = 0; i < this.currentLyricGroups.length; i++) {\n            const group = this.currentLyricGroups[i];\n            if (group.bgWrapper) this.resizeObserver.observe(group.bgWrapper);\n            group.show();\n            const size = [group.element.clientWidth, group.element.clientHeight];\n            this.lyricGroupSize.set(group, size);\n            this.layoutCalculator.setLineHeight(i, size[1]);\n        }"
     },
     {
       "label": "Use browser document scroll events",
@@ -146,6 +146,26 @@
       "label": "Per-line brightness layers",
       "before": "new LineBrightness(main, !this.lyricPlayer._getIsNonDynamic())",
       "after": "new LineBrightness(main, !this.isLineTimed)"
+    },
+    {
+      "label": "Share stationary spring solvers",
+      "before": "var Spring = class {",
+      "after": "function stationarySpringPosition() {\n    return this.targetPosition;\n}\nconst stationarySpringVelocity = () => 0;\nvar Spring = class {"
+    },
+    {
+      "label": "Reuse initial spring solvers",
+      "before": "\t\tthis.currentPosition = this.targetPosition;\n\t\tthis.currentSolver = () => this.targetPosition;\n\t\tthis.getV = () => 0;\n\t\tthis.getV2 = () => 0;",
+      "after": "\t\tthis.currentPosition = this.targetPosition;\n\t\tthis.currentSolver = stationarySpringPosition;\n\t\tthis.getV = stationarySpringVelocity;\n\t\tthis.getV2 = stationarySpringVelocity;"
+    },
+    {
+      "label": "Reuse settled spring solvers",
+      "before": "\t\tthis.currentPosition = targetPosition;\n\t\tthis.currentSolver = () => this.targetPosition;\n\t\tthis.getV = () => 0;\n\t\tthis.getV2 = () => 0;",
+      "after": "\t\tthis.currentPosition = targetPosition;\n\t\tthis.currentSolver = stationarySpringPosition;\n\t\tthis.getV = stationarySpringVelocity;\n\t\tthis.getV2 = stationarySpringVelocity;"
+    },
+    {
+      "label": "Skip settled springs until a change is queued",
+      "before": "\tupdate(delta = Duration.ZERO) {\n\t\tconst dt = Duration.asSecsF64(delta);",
+      "after": "\tupdate(delta = Duration.ZERO) {\n\t\tif (this.currentSolver === stationarySpringPosition && !this.queueParams && !this.queuePosition) return;\n\t\tconst dt = Duration.asSecsF64(delta);"
     }
   ]
 }

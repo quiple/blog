@@ -1,5 +1,5 @@
 import {getAllBlogContentMetadata} from '#lib/content.js'
-import {songs} from '#lib/lyrics/catalog.server.js'
+import {songMetadata} from '#lib/lyrics/catalog.server.js'
 import {absoluteUrl, toSitemapDateTime} from '#lib/seo.js'
 import {getImageUrl} from '#lib/utils.js'
 import type {RequestHandler} from './$types'
@@ -38,7 +38,7 @@ export const GET: RequestHandler = async () => {
       xmlElement('priority', '1.0'),
     ],
     [xmlElement('loc', absoluteUrl('/lyric'))],
-    ...Object.entries(songs)
+    ...[...songMetadata]
       .filter(([, song]) => !song.example)
       .map(([slug]) => [xmlElement('loc', absoluteUrl(`/lyric/${slug}`))]),
     ...posts.map((post) => {

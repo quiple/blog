@@ -8,6 +8,14 @@ export class DocumentLyricPlayer extends DomLyricPlayer {
   declare hasStarted: boolean
   declare interludeTop: number
   declare interlude: {startTime: number; endTime: number; anchorLineIndex: number; isNextDuet: boolean} | undefined
+  private lookupIndex = 0
+  private lookupTime = -Infinity
+
+  override rebuildLyricView(initialTime?: number) {
+    this.lookupIndex = 0
+    this.lookupTime = -Infinity
+    super.rebuildLyricView(initialTime)
+  }
 
   resetPlayback() {
     if (!this.hasStarted) return
@@ -16,10 +24,20 @@ export class DocumentLyricPlayer extends DomLyricPlayer {
   }
 
   activeLine(time: number) {
-    const group = this.currentLyricGroups.find(
-      (group) => group.mainLine.getLine().startTime <= time && time < group.mainLine.getLine().endTime,
-    )
-    return group?.mainLine.getElement() ?? (this.interlude ? this.interludeDots.getElement() : undefined)
+    if (Number.isFinite(time)) {
+      // Groups are sorted by start time. During forward playback, expired rows
+      // cannot become active again, even when intervals overlap.
+      if (time < this.lookupTime) this.lookupIndex = 0
+      this.lookupTime = time
+      while (this.lookupIndex < this.currentLyricGroups.length) {
+        const {mainLine} = this.currentLyricGroups[this.lookupIndex]
+        const {startTime, endTime} = mainLine.getLine()
+        if (startTime > time) break
+        if (time < endTime) return mainLine.getElement()
+        this.lookupIndex++
+      }
+    }
+    return this.interlude ? this.interludeDots.getElement() : undefined
   }
 
   documentTop() {

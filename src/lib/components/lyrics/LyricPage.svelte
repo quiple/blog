@@ -10,10 +10,10 @@
     lyricLanguages,
     toLyricLines,
     type LocalizedLyricLine,
-    type Song,
     type Source,
     type SourceKey,
   } from '#lib/lyrics/model.js'
+  import type {LyricPageSong} from '#lib/lyrics/page-data.js'
   import {playbackTime, stopped, type Playback, type PlaybackRequest} from '#lib/lyrics/players.js'
   import {canPlayTime, sourceOffset, switchPosition} from '#lib/lyrics/timeline.js'
   import MusicEmbed from './MusicEmbed.svelte'
@@ -30,7 +30,7 @@
     spotify: iconPath(spotifyIcon),
   }
 
-  let {song, sources, artists}: {song: Song; sources: Source[]; artists: Artist[]} = $props()
+  let {song, sources, artists}: {song: LyricPageSong; sources: Source[]; artists: Artist[]} = $props()
   let selected = $state<SourceKey | undefined>()
   let rendering = $state.raw<LyricRender>()
   const source = $derived(sources.find((item) => item.key === selected) ?? sources[0])

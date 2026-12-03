@@ -1,8 +1,10 @@
 import {TTMLGenerator, type LyricLine, type SubLyricContent} from '@applemusic-like-lyrics/ttml'
-import {DOMImplementation, DOMParser, XMLSerializer} from '@xmldom/xmldom'
+import {DOMImplementation, XMLSerializer, type Document} from '@xmldom/xmldom'
 import {milliseconds, type Annotation, type Song, type SongLine} from './model.ts'
 
 const tt = 'http://www.w3.org/ns/ttml'
+const domImplementation = new DOMImplementation()
+const serializer = new XMLSerializer()
 
 export function songTTML(song: Song, artists: string[] = []): string {
   const annotations = (value: Annotation | undefined): SubLyricContent[] =>
@@ -11,17 +13,42 @@ export function songTTML(song: Song, artists: string[] = []): string {
       text,
     }))
   function convert(line: SongLine): LyricLine {
-    const [startTime, endTime] = (line.time ?? [0, 0]).map(milliseconds)
+    const startTime = line.time ? milliseconds(line.time[0]) : 0
+    const endTime = line.time ? milliseconds(line.time[1]) : 0
     const romanizations = annotations(line.pronunciation)
-    const wordLanguages = new Set(
-      line.words?.flatMap((word) => annotations(word.pronunciation).map((part) => part.language!)),
-    )
-    for (const language of wordLanguages) {
-      const words = line.words!.flatMap((word) => {
-        const part = annotations(word.pronunciation).find((entry) => entry.language === language)
-        const [start, end] = word.time?.map(milliseconds) ?? [startTime, endTime]
-        return part ? [{text: part.text, startTime: start, endTime: end}] : []
-      })
+    const wordPronunciations = new Map<string, NonNullable<SubLyricContent['words']>>()
+    const words = line.words?.map((word) => {
+      const start = word.time ? milliseconds(word.time[0]) : startTime
+      const end = word.time ? milliseconds(word.time[1]) : endTime
+      const pronunciation = word.pronunciation
+      if (pronunciation !== undefined) {
+        for (const [language, text] of typeof pronunciation === 'string'
+          ? [['ko', pronunciation]]
+          : Object.entries(pronunciation)) {
+          const part = {text, startTime: start, endTime: end}
+          const parts = wordPronunciations.get(language)
+          if (parts) parts.push(part)
+          else wordPronunciations.set(language, [part])
+        }
+      }
+      const ruby = word.ruby
+      return {
+        text: word.text,
+        startTime: start,
+        endTime: end,
+        obscene: word.obscene,
+        emptyBeat: word.emptyBeat,
+        ruby:
+          typeof ruby === 'string'
+            ? [{text: ruby, startTime: start, endTime: end}]
+            : ruby?.map((part) => ({
+                text: part.text,
+                startTime: part.time ? milliseconds(part.time[0]) : start,
+                endTime: part.time ? milliseconds(part.time[1]) : end,
+              })),
+      }
+    })
+    for (const [language, words] of wordPronunciations) {
       const existing = romanizations.find((entry) => entry.language === language)
       if (existing) existing.words = words
       else romanizations.push({language, text: words.map((word) => word.text).join(' '), words})
@@ -33,26 +60,11 @@ export function songTTML(song: Song, artists: string[] = []): string {
       agentId: line.duet ? 'v2' : 'v1',
       translations: annotations(line.translation),
       romanizations,
-      words: line.words?.map((word) => {
-        const [start, end] = word.time?.map(milliseconds) ?? [startTime, endTime]
-        const ruby = typeof word.ruby === 'string' ? [{text: word.ruby}] : word.ruby
-        return {
-          text: word.text,
-          startTime: start,
-          endTime: end,
-          obscene: word.obscene,
-          emptyBeat: word.emptyBeat,
-          ruby: ruby?.map((part) => ({
-            text: part.text,
-            startTime: part.time ? milliseconds(part.time[0]) : start,
-            endTime: part.time ? milliseconds(part.time[1]) : end,
-          })),
-        }
-      }),
+      words,
       backgroundVocal: line.background ? convert(line.background) : undefined,
     }
   }
-  const xml = TTMLGenerator.generate(
+  return TTMLGenerator.generate(
     {
       metadata: {
         title: [song.title],
@@ -66,18 +78,27 @@ export function songTTML(song: Song, artists: string[] = []): string {
       },
       lines: song.lines.map(convert),
     },
-    {domImplementation: new DOMImplementation(), xmlSerializer: new XMLSerializer()},
+    {
+      domImplementation,
+      xmlSerializer: {
+        serializeToString(node) {
+          // The injected DOM implementation produces an xmldom document.
+          const doc = node as Document
+          const root = doc.documentElement!
+          root.setAttributeNS('http://www.w3.org/2000/xmlns/', 'xmlns', tt)
+          root.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve')
+          // Untimed paragraphs keep 0/0 for TTML editors. Remove container
+          // timing so paragraph offsets are interpreted as absolute times.
+          for (const body of root.getElementsByTagName('body')) {
+            body.removeAttribute('dur')
+            for (const div of body.getElementsByTagName('div')) {
+              div.removeAttribute('begin')
+              div.removeAttribute('end')
+            }
+          }
+          return serializer.serializeToString(doc)
+        },
+      },
+    },
   )
-  const doc = new DOMParser().parseFromString(xml, 'application/xml')
-  doc.documentElement!.setAttribute('xml:space', 'preserve')
-  // Untimed paragraphs retain 0/0 for TTML editor compatibility.
-  // Keep absolute lyric times: a timed div would offset its children's begin/end.
-  for (const element of Array.from(doc.getElementsByTagNameNS(tt, '*'))) {
-    if (element.localName === 'div') {
-      element.removeAttribute('begin')
-      element.removeAttribute('end')
-    }
-    if (element.localName === 'body') element.removeAttribute('dur')
-  }
-  return new XMLSerializer().serializeToString(doc)
 }

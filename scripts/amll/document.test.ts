@@ -204,6 +204,38 @@ void test('document adapter preserves native layout, annotations and mixed timin
           })
           assert.equal(layers.mounted, 60, 'all document rows remain mounted')
           assert.ok(layers.copies > 0 && layers.copies <= 5, 'brightness copies stay within the native window')
+          const activeLines = await page.evaluate(() => {
+            const p = (window as any).player
+            p.setOptimizeOptions({cleanUnintentionalOverlaps: false})
+            const row = (word: string, startTime: number, endTime: number) => ({
+              words: [{word, startTime, endTime}],
+              startTime,
+              endTime,
+              translatedLyric: '',
+              romanLyric: '',
+              isBG: false,
+              isDuet: false,
+            })
+            p.setLyricLines([row('First', 1000, 3000), row('Second', 2000, 4000), row('Last', 5000, 6000)])
+            const picked = [0, 1100, 2400, 3000, 4400, 5300, 7000, 2400, 5300].map(
+              (time) => p.activeLine(time)?.querySelector('[data-amll-role="main"]')?.textContent,
+            )
+            p.setLyricLines([row('Replacement', 5000, 6000)])
+            picked.push(p.activeLine(5300)?.querySelector('[data-amll-role="main"]')?.textContent)
+            return picked
+          })
+          assert.deepEqual(activeLines, [
+            undefined,
+            'First',
+            'First',
+            'Second',
+            undefined,
+            'Last',
+            undefined,
+            'First',
+            'Last',
+            'Replacement',
+          ])
           await page.evaluate(() => (window as any).player.dispose())
           assert.equal(await page.locator('.amll-lyric-player').count(), 0)
           assert.deepEqual(errors, [])

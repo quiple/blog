@@ -6,7 +6,7 @@ import {getCompiledContent} from '#lib/compiled-content.js'
 import OgImage from '#lib/components/og/post.svelte'
 import {blogArticles, blogFonts, blogPosts, parseMatter} from '#lib/content.js'
 import {songArtists} from '#lib/lyrics/artists.server.js'
-import {songs} from '#lib/lyrics/catalog.server.js'
+import {songMetadata} from '#lib/lyrics/catalog.server.js'
 import type {EntryGenerator, RequestHandler} from './$types'
 
 export const entries: EntryGenerator = () => {
@@ -18,7 +18,7 @@ export const entries: EntryGenerator = () => {
 
     return {category, slug}
   })
-  return [...posts, ...Object.keys(songs).map((slug) => ({category: 'lyric', slug}))]
+  return [...posts, ...Array.from(songMetadata.keys(), (slug) => ({category: 'lyric', slug}))]
 }
 
 export const prerender = import.meta.env.VITE_PRERENDER_OG_IMAGES === 'true'
@@ -45,7 +45,7 @@ function getResolvedFontOptions() {
 export const GET: RequestHandler = async ({params}) => {
   let props: ComponentProps<typeof OgImage>
   if (params.category === 'lyric') {
-    const song = Object.hasOwn(songs, params.slug) ? songs[params.slug] : undefined
+    const song = songMetadata.get(params.slug)
     if (!song) return new Response(null, {status: 404})
     const artists = songArtists(song.artist).map((artist) => artist.translation || artist.name)
     props = {

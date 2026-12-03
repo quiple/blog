@@ -4,10 +4,17 @@ import type {Root, Text} from 'mdast'
 import type {Annotation, Song, SongLine} from './model.ts'
 
 const processor = remark().use(smartypants)
+const smartPunctuation = /['"`]|--|\.(?:\s*\.){2}/u
 
 // Supply literal text nodes: lyrics are not Markdown. Keeping each word as a
 // node lets smartypants use the whole line's quote context without losing timing.
 export function smartTexts(values: string[], separators: string[] = []): string[] {
+  if (
+    !values.some((value) => smartPunctuation.test(value)) &&
+    !separators.some((value) => smartPunctuation.test(value))
+  )
+    return values
+
   const nodes: Text[] = values.map((value) => ({type: 'text', value}))
   const children: Text[] = []
   for (const [index, node] of nodes.entries()) {

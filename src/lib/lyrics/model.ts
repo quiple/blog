@@ -70,11 +70,12 @@ export type LyricLanguages = {lang?: string; pronunciationLang?: string}
 export type LocalizedLyricLine = LyricLine & LyricLanguages & {wordTimed?: boolean}
 export type Annotation = v.InferOutput<typeof annotationSchema>
 export type SongLine = BaseLine & {text: string; duet?: boolean; background?: SongLine}
+export type LyricDisplayLine = Omit<SongLine, 'text' | 'background'> & {text?: string; background?: LyricDisplayLine}
 export type Song = Omit<SongInput, 'title' | 'lines'> & {title: string; lines: SongLine[]}
 export type PublishedSong = Song & {pubDate: string}
 export type Provider = 'youtube' | 'spotify'
 export type SourceKey = 'youtubeMV' | 'youtubeAudio' | 'spotify'
-export type Source = {key: SourceKey; provider: Provider; label: string; url: string; id: string; embedUrl: string}
+export type Source = {key: SourceKey; provider: Provider; label: string; url: string; id: string}
 export function getSources(input: v.InferInput<typeof mediaSchema>): Source[] {
   const song = v.parse(mediaSchema, input)
   const sources: Source[] = []
@@ -89,7 +90,6 @@ export function getSources(input: v.InferInput<typeof mediaSchema>): Source[] {
         label: key === 'youtubeMV' ? 'YouTube 뮤비' : 'YouTube 음원',
         url: `https://www.youtube.com/watch?v=${value}`,
         id: value,
-        embedUrl: `https://www.youtube.com/embed/${value}`,
       })
     } else {
       sources.push({
@@ -98,7 +98,6 @@ export function getSources(input: v.InferInput<typeof mediaSchema>): Source[] {
         label: 'Spotify',
         url: `https://open.spotify.com/track/${value}`,
         id: `spotify:track:${value}`,
-        embedUrl: `https://open.spotify.com/embed/track/${value}?locale=ko`,
       })
     }
   }
@@ -107,18 +106,25 @@ export function getSources(input: v.InferInput<typeof mediaSchema>): Source[] {
 
 function normalizeLine(input: string | BaseLine, inheritedTime?: Time): SongLine {
   const line = typeof input === 'string' ? {text: input} : input
-  if (line.text === undefined && !line.words?.length) throw new Error('가사에는 text 또는 words가 필요합니다.')
-  const timedWords = line.words?.filter((word) => word.time)
-  const time =
-    line.time ??
-    (timedWords?.length
-      ? ([
-          Math.min(...timedWords.map((word) => word.time![0])),
-          Math.max(...timedWords.map((word) => word.time![1])),
-        ] as Time)
-      : inheritedTime)
+  if (!line.words) {
+    if (line.text === undefined) throw new Error('가사에는 text 또는 words가 필요합니다.')
+    return {...line, text: line.text, time: line.time ?? inheritedTime}
+  }
+  let time = line.time
+  if (!time) {
+    let first = Infinity
+    let last = 0
+    for (const word of line.words) {
+      if (!word.time) continue
+      first = Math.min(first, word.time[0])
+      last = Math.max(last, word.time[1])
+    }
+    time = first === Infinity ? inheritedTime : [first, last]
+  }
   let previousStart = -1
-  for (const word of line.words ?? []) {
+  let text = ''
+  for (const word of line.words) {
+    text += word.text
     const wordTime = word.time ?? time
     if (word.time && time && (word.time[0] < time[0] || word.time[1] > time[1] || word.time[0] < previousStart)) {
       throw new Error('단어는 줄 시간 범위 안에서 시작 시간 순서로 작성하세요.')
@@ -135,12 +141,11 @@ function normalizeLine(input: string | BaseLine, inheritedTime?: Time): SongLine
       if (ruby.time) previousRubyStart = ruby.time[0]
     }
   }
-  return {...line, text: line.words?.map((word) => word.text).join('') ?? line.text ?? '', time}
+  return {...line, text, time}
 }
 
 export function parseSong(input: unknown, slug = '제목 없음'): Song {
   const data = v.parse(songSchema, input)
-  getSources(data)
   let previousStart = -1
   const lines = data.lines.map((input) => {
     const line = normalizeLine(input)
@@ -161,12 +166,12 @@ export function annotationText(value: Annotation | undefined, language?: string)
   return (language ? value[language] : Object.values(value)[0]) ?? ''
 }
 
-export function lyricLanguages(lines: SongLine[], field: 'translation' | 'pronunciation'): string[] {
+export function lyricLanguages(lines: LyricDisplayLine[], field: 'translation' | 'pronunciation'): string[] {
   const languages = new Set<string>()
   function collectAnnotation(value: Annotation | undefined) {
     if (value && typeof value !== 'string') for (const language of Object.keys(value)) languages.add(language)
   }
-  function collect(line: SongLine) {
+  function collect(line: LyricDisplayLine) {
     collectAnnotation(line[field])
     if (field === 'pronunciation') for (const word of line.words ?? []) collectAnnotation(word.pronunciation)
     if (line.background) collect(line.background)
@@ -180,34 +185,49 @@ export function isTimed(line: LyricLine) {
 }
 
 export function toLyricLines(
-  lines: SongLine[],
+  lines: LyricDisplayLine[],
   pronunciationLanguage?: string,
   languages: LyricLanguages = {},
 ): LocalizedLyricLine[] {
-  function convert(line: SongLine, isBG: boolean, isDuet: boolean): LocalizedLyricLine {
-    const [start, end] = line.time ?? [0, 0]
-    const words: LyricWord[] = (line.words ?? [{text: line.text}]).map((word) => {
-      const [wordStart, wordEnd] = word.time ?? [start, end]
-      const ruby = typeof word.ruby === 'string' ? [{text: word.ruby}] : word.ruby
+  function convert(line: LyricDisplayLine, isBG: boolean, isDuet: boolean): LocalizedLyricLine {
+    const startTime = milliseconds(line.time?.[0] ?? 0)
+    const endTime = milliseconds(line.time?.[1] ?? 0)
+    const words: LyricWord[] = line.words?.map((word) => {
+      const wordStart = word.time ? milliseconds(word.time[0]) : startTime
+      const wordEnd = word.time ? milliseconds(word.time[1]) : endTime
+      const ruby =
+        typeof word.ruby === 'string'
+          ? [{word: word.ruby, startTime: wordStart, endTime: wordEnd}]
+          : word.ruby?.map((part) => ({
+              word: part.text,
+              startTime: part.time ? milliseconds(part.time[0]) : wordStart,
+              endTime: part.time ? milliseconds(part.time[1]) : wordEnd,
+            }))
       return {
         word: word.text,
-        startTime: milliseconds(wordStart),
-        endTime: milliseconds(wordEnd),
+        startTime: wordStart,
+        endTime: wordEnd,
         romanWord: annotationText(word.pronunciation, pronunciationLanguage),
-        ruby: ruby?.map((part) => ({
-          word: part.text,
-          startTime: milliseconds(part.time?.[0] ?? wordStart),
-          endTime: milliseconds(part.time?.[1] ?? wordEnd),
-        })),
+        ruby,
         obscene: word.obscene,
         emptyBeat: word.emptyBeat,
       }
-    })
+    }) ?? [
+      {
+        word: line.text ?? '',
+        startTime,
+        endTime,
+        romanWord: '',
+        ruby: undefined,
+        obscene: undefined,
+        emptyBeat: undefined,
+      },
+    ]
     return {
       words,
       wordTimed: line.words?.length === 1 && !!line.words[0].time,
-      startTime: milliseconds(start),
-      endTime: milliseconds(end),
+      startTime,
+      endTime,
       isBG,
       isDuet,
       lang: languages.lang,
