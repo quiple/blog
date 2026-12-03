@@ -13,14 +13,14 @@
 @font-face {
   font-family: LINE Seed JP;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 350;
   font-display: swap;
   src: url('/fonts/LINESeedJPAstr-Regular.woff2') format('woff2');
 }
 @font-face {
   font-family: LINE Seed JP;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   font-display: swap;
   src: url('/fonts/LINESeedJPAstr-Bold.woff2') format('woff2');
 }
