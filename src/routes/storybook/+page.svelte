@@ -4,7 +4,7 @@
 
   const weights = [200, 250, 300, 350, 400, 450, 500, 550, 600] as const
   const japaneseWeights = [
-    {name: 'Regular', value: 400},
+    {name: 'Regular', value: 350},
     {name: 'Bold', value: 700},
   ] as const
   let comparisonSize = $state(64)

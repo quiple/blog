@@ -32,3 +32,13 @@
     <TriangleAlertIcon class="size-4" />
   {/snippet}
 </Sonner>
+
+<style>
+  :global([data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-title]) {
+    font-weight: var(--font-weight-bold);
+  }
+
+  :global([data-sonner-toaster] [data-sonner-toast][data-styled='true'] :is([data-description], [data-button])) {
+    font-weight: var(--font-weight-normal);
+  }
+</style>

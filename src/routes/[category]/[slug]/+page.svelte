@@ -486,10 +486,10 @@
   @keyframes astr-weight-wave {
     0%,
     100% {
-      font-weight: 200;
+      font-weight: var(--font-weight-normal);
     }
     50% {
-      font-weight: 600;
+      font-weight: var(--font-weight-bold);
     }
   }
   :global(html:has(.hero.bg)) {
@@ -550,7 +550,7 @@
   }
   .astr-title span {
     font-variation-settings: 'opsz' 32;
-    animation: astr-weight-wave 3s ease-in-out calc(var(--astr-letter-index) * 0.5s - 3s) infinite both;
+    animation: astr-weight-wave 3s steps(1) calc(var(--astr-letter-index) * 0.5s - 3s) infinite both;
   }
   .hero.title.line h1 {
     @apply relative;
@@ -567,7 +567,7 @@
   @media (prefers-reduced-motion: reduce) {
     .astr-title span {
       animation: none;
-      font-weight: 400;
+      font-weight: var(--font-weight-normal);
     }
   }
 

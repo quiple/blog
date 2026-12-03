@@ -1,7 +1,8 @@
 @import url('https://cdn.jsdelivr.net/npm/@quiple/aster@1/fonts/webfonts/astr.css');
 
 :root {
-  --font-weight-bold: 600;
+  --font-weight-normal: 350;
+  --font-weight-bold: 700;
   --font-sans:
     Astr, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Hiragino Sans',
     'Noto Sans JP', Meiryo, sans-serif;
@@ -16,6 +17,16 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-weight: var(--font-weight-normal);
+}
+
+#__next :is(.font-normal, .font-medium, .gsc-upvote-button, .gsc-comments-count, .gsc-comments-count-separator) {
+  font-weight: var(--font-weight-normal);
+}
+
+#__next :is(.font-semibold, .font-bold, .team-mention, .user-mention, .BtnGroup-item--selected),
+#__next .markdown :is(b, strong, h1, h2, h3, h4, h5, h6, th) {
+  font-weight: var(--font-weight-bold);
 }
 
 .gsc-comments {
@@ -23,7 +34,7 @@ body {
 
   .gsc-header {
     .gsc-left-header {
-      font-weight: 500;
+      font-weight: var(--font-weight-normal);
 
       .gsc-comments-count {
         cursor: text;
@@ -161,7 +172,7 @@ button, .btn {
   padding: 0 10px !important;
   height: 32px;
   border-radius: 8px !important;
-  font-weight: 500;
+  font-weight: var(--font-weight-normal);
   display: inline-flex;
   justify-content: center;
   align-items: center;

@@ -146,6 +146,10 @@
   }
 }
 
+@theme {
+  --font-weight-normal: 350;
+}
+
 @theme inline {
   --font-sans: var(--font-sans-active);
   --font-serif: var(--font-serif-active);
@@ -208,13 +212,14 @@
     @apply border-border text-wrap underline-offset-[.15em] outline-ring/50;
   }
   html {
+    @apply font-normal;
     font-family: var(--font-sans-active);
   }
   :root :is(em, i) {
     font-family: var(--font-sans-emphasis-active);
   }
   body {
-    @apply bg-background font-normal text-foreground;
+    @apply bg-background text-foreground;
   }
   :lang(ja),
   :lang(zh) {
@@ -240,6 +245,7 @@
     clip: rect(0, 0, 0, 0);
     clip-path: polygon(0 0, 0 0, 0 0);
   }
+  b,
   strong {
     @apply font-bold;
   }
@@ -296,6 +302,12 @@
   h4 {
     @apply scroll-m-5.5 text-base font-bold md:text-lg lg:text-xl;
   }
+  h5,
+  h6,
+  dt,
+  th {
+    @apply font-bold;
+  }
   p {
     @apply my-3 text-base leading-6 sm:my-4 sm:leading-7 2xl:text-lg 2xl:leading-8;
   }
@@ -330,6 +342,12 @@
   }
   a {
     @apply scroll-m-5.5 decoration-muted-foreground transition hover:decoration-foreground;
+    font-weight: inherit;
+  }
+  kbd,
+  pre,
+  ol > li::marker {
+    @apply font-normal;
   }
   figcaption {
     @apply m-0;

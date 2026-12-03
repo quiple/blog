@@ -24,7 +24,7 @@ Asta Sans와 Inter의 자형과 기능을 그대로 유지하고 있기 때문�
 <p class="astr-preview-big font-light" contenteditable="plaintext-only" spellcheck="false" aria-label="Light 미리보기 문구"></p>
 
 <p class="astr-preview-title">Regular</p>
-<p class="astr-preview-big font-normal" contenteditable="plaintext-only" spellcheck="false" aria-label="Regular 미리보기 문구"></p>
+<p class="astr-preview-big font-[400]" contenteditable="plaintext-only" spellcheck="false" aria-label="Regular 미리보기 문구"></p>
 
 <p class="astr-preview-title">Medium</p>
 <p class="astr-preview-big font-medium" contenteditable="plaintext-only" spellcheck="false" aria-label="Medium 미리보기 문구"></p>
@@ -39,7 +39,7 @@ Asta Sans와 Inter의 자형과 기능을 그대로 유지하고 있기 때문�
 <p class="astr-preview-mid font-light" contenteditable="plaintext-only" spellcheck="false" aria-label="Light 미리보기 문구"></p>
 
 <p class="astr-preview-title">Regular</p>
-<p class="astr-preview-mid font-normal" contenteditable="plaintext-only" spellcheck="false" aria-label="Regular 미리보기 문구"></p>
+<p class="astr-preview-mid font-[400]" contenteditable="plaintext-only" spellcheck="false" aria-label="Regular 미리보기 문구"></p>
 
 <p class="astr-preview-title">Medium</p>
 <p class="astr-preview-mid font-medium" contenteditable="plaintext-only" spellcheck="false" aria-label="Medium 미리보기 문구"></p>
@@ -48,7 +48,7 @@ Asta Sans와 Inter의 자형과 기능을 그대로 유지하고 있기 때문�
 <p class="astr-preview-mid font-semibold" contenteditable="plaintext-only" spellcheck="false" aria-label="SemiBold 미리보기 문구"></p>
 
 <p class="astr-preview-title">Regular 16px</p>
-<div class="astr-preview">
+<div class="astr-preview font-[400]">
 1947\~1948년도의 시즌에 상연된 희곡 중에서 퓰리처상에는 테네시 윌리엄스(Tennessee Williams)의 『욕망이라는 이름의 전차(*A Streetcar Named Desire*)』가 선택되었다. 이 작품은 또한 뉴욕 극평가 서클상도 받고 있으며 이후 아메리카의 최고의 작품으로 되었다.
 
 테네시 윌리엄스는 1944\~1945년도의 시즌엔 『유리의 동물원(_The Glass Menagerie_)』이라는 희곡을 상연하여 일약 이름을 높였으며 동 작품은 브로드웨이의 초연부터 563회 공연이란 성공을 이루었다.
