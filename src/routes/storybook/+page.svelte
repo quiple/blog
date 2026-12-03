@@ -7,7 +7,7 @@
     {name: 'Regular', value: 400},
     {name: 'Bold', value: 700},
   ] as const
-  let comparisonSize = $state(32)
+  let comparisonSize = $state(64)
   let astrSample = $state('Ag 가나다')
   let japaneseSample = $state('あいう永')
   const sizes = [
@@ -93,7 +93,6 @@
                   <p class="mb-2 font-mono text-xs text-muted-foreground">Astr {weight}</p>
                   <p class="leading-relaxed whitespace-nowrap" style:font-size={`${comparisonSize}px`}>
                     <span class="astr-sample" lang="ko" style:font-weight={weight}>{astrSample}</span>
-                    <span aria-hidden="true">&#8194;</span>
                     <span class="line-seed-sample" lang="ja" style:font-weight={japaneseWeight.value}
                       >{japaneseSample}</span
                     >
