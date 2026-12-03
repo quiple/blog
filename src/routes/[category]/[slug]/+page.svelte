@@ -490,13 +490,14 @@
       transform: translate3d(0, 25svh, 0);
     }
   }
+  /* The title shows Astr's full variable weight range. */
   @keyframes astr-weight-wave {
     0%,
     100% {
-      font-weight: var(--font-weight-normal);
+      font-weight: 200;
     }
     50% {
-      font-weight: var(--font-weight-bold);
+      font-weight: 600;
     }
   }
   :global(html:has(.hero.bg)) {
@@ -557,7 +558,7 @@
   }
   .astr-title span {
     font-variation-settings: 'opsz' 32;
-    animation: astr-weight-wave 3s steps(1) calc(var(--astr-letter-index) * 0.5s - 3s) infinite both;
+    animation: astr-weight-wave 3s ease-in-out calc(var(--astr-letter-index) * 0.5s - 3s) infinite both;
   }
   .hero.title.line h1 {
     @apply relative;
