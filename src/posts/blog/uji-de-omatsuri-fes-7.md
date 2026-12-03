@@ -113,7 +113,9 @@ pubDate: 2026-04-22T01:45
 
 ::figure{src="photo/IMG_1255.HEIC"}
 
-::figure{src="photo/IMG_1260.HEIC" class="max-h-200"}
+:::figure{src="photo/IMG_1260.HEIC" class="max-h-200"}
+{멜론북스 오사카 닛폰바시점}^({{ja|メロンブックス大阪日本橋店}}).
+:::
 
 ::figure{src="photo/IMG_1262.HEIC" class="max-h-200"}
 
