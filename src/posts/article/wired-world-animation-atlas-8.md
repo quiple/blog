@@ -2,7 +2,7 @@
 title: "'역사가 없는' 곳에서 태어난 새로운 엔터테인먼트의 형태: 연상호 & 한국의 애니메이션"
 media: 와이어드.jp
 source: https://wired.jp/series/world-animation-atlas/08_yeon-sang-ho/
-author: '{도이 노부아키}^({{ja|土居伸彰}})'
+author: 도이 노부아키 (土居伸彰)
 authorURL: https://x.com/NddN
 origDate: 2017-10-17T19:00
 pubDate: 2026-02-09T22:03

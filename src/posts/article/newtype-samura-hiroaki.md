@@ -2,7 +2,7 @@
 title: 《파도여 들어다오》 원작자 사무라 히로아키 선생님 인터뷰 전편 "일하는 여성과 연애 이야기를 그리려 했다"
 media: 뉴타입
 source: https://webnewtype.com/report/staff/229060.html
-author: '{호소카와 요헤이}^({{ja|細川洋平}})'
+author: 호소카와 요헤이 (細川洋平)
 authorURL: https://x.com/pomihei
 origDate: 2020-04-02
 pubDate: 2026-02-09T00:48

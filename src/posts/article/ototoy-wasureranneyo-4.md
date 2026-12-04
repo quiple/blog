@@ -2,7 +2,7 @@
 title: 【와스레란네요, 모든 작품을 되돌아보다 vol.4】 ~내일 따위 아무래도 좋아 -- 고독한 하트의 방랑기~
 media: 오토토이
 source: https://ototoy.jp/feature/2024041802
-author: '{오카모토 타카유키}^({{ja|岡本貴之}})'
+author: 오카모토 타카유키 (岡本貴之)
 authorURL: https://x.com/smoky09
 image: article/wasure7.png
 imageForeground: fff

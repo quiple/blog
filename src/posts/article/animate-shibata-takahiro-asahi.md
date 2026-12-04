@@ -2,7 +2,7 @@
 title: \"작품도 곡도 오래 사랑받았으면 좋겠다\" 《담배 고양이》라서 탄생한 〈아무것도 없어〉와 〈연기와 블루〉 -- 와스레란네요 시바타 타카히로 × 네크라이토키 아사히가 말하는 작품과 음악이 '제대로 접착된다'는 것
 media: 애니메이트 타임즈
 source: https://www.animatetimes.com/news/details.php?id=1787721996
-author: '{사카이 마리}^({{ja|逆井マリ}})'
+author: 사카이 마리 (逆井マリ)
 authorURL: https://x.com/mari_sakasai
 image: article/2775ccae8d03bd3df3cf6a4b21f885126a8e803d0e79d9_51783384_8f109c017b08cdfaf93002e8b8fd2d5fe829ef2b.png
 imageVerticalAlign: 25

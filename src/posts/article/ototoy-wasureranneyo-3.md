@@ -2,7 +2,7 @@
 title: 【와스레란네요, 모든 작품을 되돌아보다 vol.3】 -- 몸부림치는 트라이 & 에러 시기
 media: 오토토이
 source: https://ototoy.jp/feature/2024041102
-author: '{오카모토 타카유키}^({{ja|岡本貴之}})'
+author: 오카모토 타카유키 (岡本貴之)
 authorURL: https://x.com/smoky09
 image: article/wasure5.png
 imageForeground: fff

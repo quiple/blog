@@ -2,7 +2,7 @@
 title: 오카자키 타이이쿠 'BASIN TECHNO' 특집
 media: 음악 나탈리
 source: https://natalie.mu/music/pp/okazakitaiiku
-author: '{나카노 메이코}^({{ja|中野明子}})'
+author: 나카노 메이코 (中野明子)
 authorURL: https://x.com/nmeiko
 image: article/header-bg1.png
 imageVerticalAlign: 30

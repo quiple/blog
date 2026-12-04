@@ -2,7 +2,7 @@
 title: 【와스레란네요, 모든 작품을 되돌아보다 vol.5】 ~기쁘게 해주고 싶어요 -- 스크랩 & 빌드 시기~
 media: 오토토이
 source: https://ototoy.jp/feature/2024042501
-author: '{오카모토 타카유키}^({{ja|岡本貴之}})'
+author: 오카모토 타카유키 (岡本貴之)
 authorURL: https://x.com/smoky09
 image: article/wasure8.png
 imageForeground: fff
