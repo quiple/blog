@@ -77,7 +77,7 @@
 </script>
 
 <div class="grid gap-3">
-  <div class="flex flex-wrap gap-2">
+  <div class="flex flex-wrap items-center gap-3">
     <input bind:this={fileInput} hidden type="file" accept=".iso" onchange={chooseFile} />
     <Button variant={downloadUrl ? 'outline' : 'default'} onclick={() => fileInput?.click()}>
       <FileUp data-icon="inline-start" aria-hidden="true" />
@@ -90,7 +90,7 @@
       </Button>
     {/if}
     {#if fileName}
-      <span class="text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
+      <span class="font-mono text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
     {/if}
   </div>
 
