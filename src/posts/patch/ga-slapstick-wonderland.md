@@ -23,4 +23,4 @@ ISO 전체의 해시가 다르더라도 게임 파일의 내용이 같으면 적
 
 패치 제작자는 법령이 허용하는 범위에서 패치의 적용 또는 사용으로 발생한 손해에 대해 책임을 지지 않습니다.
 
-PlayStation® Portable은 Sony Computer Entertainment Inc.의 등록상표입니다.
+'PlayStation®'은 Sony Interactive Entertainment Inc.의 등록상표입니다.
