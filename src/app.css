@@ -340,7 +340,7 @@
   p > small:only-child {
     @apply block;
   }
-  a {
+  a:not(:where(.not-prose, .not-prose *)) {
     @apply scroll-m-5.5 decoration-muted-foreground transition hover:decoration-foreground;
     font-weight: inherit;
   }
