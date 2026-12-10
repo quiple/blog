@@ -1,5 +1,5 @@
 ---
-title: GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND 한글 패치
+title: GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND 한국어 패치
 description: PSP판 GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND의 한국어 패치를 브라우저에서 적용할 수 있습니다.
 pubDate: 2026-12-11T06:45
 ---
