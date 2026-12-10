@@ -1,8 +1,17 @@
 <script lang="ts">
   import {onDestroy} from 'svelte'
+  import CircleAlert from '@lucide/svelte/icons/circle-alert'
+  import CircleCheck from '@lucide/svelte/icons/circle-check'
+  import Download from '@lucide/svelte/icons/download'
+  import FileUp from '@lucide/svelte/icons/file-up'
+  import LoaderCircle from '@lucide/svelte/icons/loader-circle'
+  import {Alert} from '#lib/components/ui/alert/index.js'
   import {Button} from '#lib/components/ui/button/index.js'
+  import * as Card from '#lib/components/ui/card/index.js'
+  import {Progress} from '#lib/components/ui/progress/index.js'
   import type {PatchMessage} from '#lib/ga-patch/patch-worker.js'
 
+  let fileInput: HTMLInputElement | undefined = $state()
   let fileName = $state('')
   let status = $state('')
   let progress = $state<number>()
@@ -67,27 +76,46 @@
   onDestroy(release)
 </script>
 
-<div class="not-prose my-6 grid gap-3 rounded-lg border p-4 sm:p-5">
-  <label
-    class="w-fit cursor-pointer rounded-md border px-3 py-2 text-sm font-medium focus-within:ring-2 focus-within:ring-ring hover:bg-accent"
-  >
-    원본 ISO 선택
-    <input class="sr-only" type="file" accept=".iso" onchange={chooseFile} />
-  </label>
-
-  {#if fileName}
-    <p class="text-sm wrap-anywhere text-muted-foreground">{fileName}</p>
-  {/if}
-  {#if status}
-    <p class:text-destructive={failed} role="status" class="text-sm">{status}</p>
-  {/if}
-  {#if progress !== undefined}
-    <progress class="h-2 w-full accent-primary" max="100" value={progress} aria-label="한글판 ISO 검증 진행률"
-    ></progress>
-  {/if}
-  {#if downloadUrl}
-    <div>
-      <Button href={downloadUrl} download="GA Slapstick WONDERLAND (Korean).iso">한글판 ISO 저장</Button>
+<Card.Root class="not-prose my-6">
+  <Card.Content class="grid gap-3">
+    <div class="flex flex-wrap gap-2">
+      <input bind:this={fileInput} hidden type="file" accept=".iso" onchange={chooseFile} />
+      <Button variant={downloadUrl ? 'outline' : 'default'} onclick={() => fileInput?.click()}>
+        <FileUp data-icon="inline-start" aria-hidden="true" />
+        원본 ISO 선택
+      </Button>
+      {#if downloadUrl}
+        <Button href={downloadUrl} download="GA Slapstick WONDERLAND (Korean).iso">
+          <Download data-icon="inline-start" aria-hidden="true" />
+          한글판 ISO 저장
+        </Button>
+      {/if}
     </div>
-  {/if}
-</div>
+
+    {#if fileName}
+      <span class="text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
+    {/if}
+
+    <div role="status" class:sr-only={!status || failed} class="flex items-center gap-2 text-sm">
+      {#if status && !failed}
+        {#if downloadUrl}
+          <CircleCheck class="size-4 shrink-0" aria-hidden="true" />
+        {:else}
+          <LoaderCircle class="size-4 shrink-0 motion-safe:animate-spin" aria-hidden="true" />
+        {/if}
+        {status}
+      {/if}
+    </div>
+
+    {#if failed}
+      <Alert variant="destructive">
+        <CircleAlert aria-hidden="true" />
+        <span>{status}</span>
+      </Alert>
+    {/if}
+
+    {#if progress !== undefined}
+      <Progress value={progress} aria-label="한글판 ISO 검증 진행률" />
+    {/if}
+  </Card.Content>
+</Card.Root>
