@@ -5,7 +5,7 @@ import {getCategoryName} from '#lib/utils.js'
 import type {PageServerLoad} from './$types'
 
 const PER_PAGE = 15
-const CATEGORIES = ['blog', 'article', 'font'] as const
+const CATEGORIES = ['blog', 'article', 'font', 'patch'] as const
 type Category = (typeof CATEGORIES)[number]
 
 function isCategory(category: string): category is Category {
