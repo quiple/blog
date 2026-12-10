@@ -13,7 +13,7 @@ const send = (message: PatchMessage) => self.postMessage(message)
 
 async function getAsset(name: string) {
   const response = await fetch(PATCH_ROUTE + '/' + name)
-  if (!response.ok) throw new Error('패치 데이터를 받아오지 못했습니다. 잠시 후에 다시 시도해 주세요.')
+  if (!response.ok) throw new Error('패치 데이터를 불러오지 못했습니다. 잠시 후에 다시 시도해 주세요.')
   return response
 }
 
@@ -70,7 +70,7 @@ async function patch(iso: File) {
     )
   }
 
-  send({type: 'progress', message: '한글 패치 데이터를 받아오고 있습니다.'})
+  send({type: 'progress', message: '한글 패치 데이터를 불러오고 있습니다.'})
   const response = await getAsset('changes.bin')
   if (!response.body) throw new Error('한글 패치 데이터를 읽을 수 없습니다.')
   const additions = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).blob()
