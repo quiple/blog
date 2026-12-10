@@ -70,9 +70,9 @@ async function patch(iso: File) {
     )
   }
 
-  send({type: 'progress', message: '한글 패치 데이터를 불러오고 있습니다.'})
+  send({type: 'progress', message: '한국어 패치 데이터를 불러오고 있습니다.'})
   const response = await getAsset('changes.bin')
-  if (!response.body) throw new Error('한글 패치 데이터를 읽을 수 없습니다.')
+  if (!response.body) throw new Error('한국어 패치 데이터를 읽을 수 없습니다.')
   const additions = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).blob()
   if (additions.size !== manifest.additionsSize) throw new Error('패치 데이터 크기가 맞지 않습니다.')
 
@@ -103,7 +103,7 @@ self.onmessage = ({data}: MessageEvent<File>) => {
   patch(data).catch((error: unknown) => {
     send({
       type: 'error',
-      message: error instanceof Error ? error.message : '한글 패치를 적용하는 동안 오류가 발생했습니다.',
+      message: error instanceof Error ? error.message : '한국어 패치를 적용하는 동안 오류가 발생했습니다.',
     })
   })
 }
