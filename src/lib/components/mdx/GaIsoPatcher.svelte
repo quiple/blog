@@ -34,10 +34,10 @@
     fileName = file.name
     failed = false
     progress = undefined
-    status = '원본 ISO를 읽고 있어요.'
+    status = '원본 ISO를 읽고 있습니다.'
 
     if (typeof Worker === 'undefined' || typeof DecompressionStream === 'undefined' || !globalThis.crypto?.subtle) {
-      showError('이 브라우저에서는 패치를 실행할 수 없어요. 최신 브라우저에서 이 글을 다시 열어 주세요.')
+      showError('이 브라우저에서는 패치를 실행할 수 없습니다. 최신 브라우저에서 이 글을 다시 열어 주세요.')
       return
     }
 
@@ -53,13 +53,13 @@
       } else {
         downloadUrl = URL.createObjectURL(data.output)
         progress = undefined
-        status = '패치를 적용했어요.'
+        status = '패치를 적용했습니다.'
         worker.terminate()
         worker = undefined
       }
     }
     instance.onerror = instance.onmessageerror = () => {
-      if (worker === instance) showError('패처를 실행하지 못했어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.')
+      if (worker === instance) showError('패처를 실행하지 못했습니다. 페이지를 새로 고침한 뒤 다시 시도해 주세요.')
     }
     instance.postMessage(file)
   }
