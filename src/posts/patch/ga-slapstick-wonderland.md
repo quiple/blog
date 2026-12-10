@@ -28,4 +28,4 @@ ISO 전체의 해시가 다르더라도 게임 파일의 내용이 같으면 적
 - GPT-6.2 Sol -- 번역
 - 이민서 -- 번역 검수 및 이미지 편집
 
-'PlayStation®'은 Sony Interactive Entertainment Inc.의 등록상표입니다.
+'PlayStation®’은 Sony Interactive Entertainment Inc.의 등록상표입니다.
