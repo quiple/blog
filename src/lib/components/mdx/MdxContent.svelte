@@ -8,6 +8,7 @@
     FontLicenseTable: () =>
       import('./FontLicenseTable.svelte').then((module) => module.default as unknown as MdxComponent),
     MdxImage: () => import('./MdxImage.svelte').then((module) => module.default as unknown as MdxComponent),
+    GaIsoPatcher: () => import('./GaIsoPatcher.svelte').then((module) => module.default as unknown as MdxComponent),
   }
   const componentPromises = new Map<string, Promise<MdxComponent>>()
 
