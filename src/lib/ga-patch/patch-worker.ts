@@ -7,7 +7,7 @@ export type PatchMessage =
   | {type: 'error'; message: string}
 
 const VERIFY_CONCURRENCY = 4
-const VERIFY_MESSAGE = '한글판 ISO가 올바르게 만들어졌는지 확인하고 있습니다.'
+const VERIFY_MESSAGE = '한국어판 ISO가 올바르게 만들어졌는지 확인하고 있습니다.'
 
 const send = (message: PatchMessage) => self.postMessage(message)
 
@@ -92,7 +92,7 @@ async function patch(iso: File) {
     output.size !== manifest.outputSize ||
     manifest.outputChecksums.length !== Math.ceil(output.size / CHECK_CHUNK_BYTES)
   ) {
-    throw new Error('한글판 ISO 크기가 맞지 않습니다.')
+    throw new Error('한국어판 ISO 크기가 맞지 않습니다.')
   }
 
   await verifyOutput(output, manifest.outputChecksums)
