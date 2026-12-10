@@ -1,6 +1,5 @@
 ---
 title: GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND 한국어 패치
-description: PSP판 GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND의 한국어 패치를 브라우저에서 적용할 수 있습니다.
 pubDate: 2026-12-11T06:45
 ---
 
@@ -19,3 +18,5 @@ ISO 전체의 해시가 다르더라도 게임 파일의 내용이 같으면 적
 ## 실행
 
 저장한 한글판 ISO를 PPSSPP에서 여세요. 이전에 만든 게임 설치 데이터가 있으면 그 데이터의 메뉴 이미지가 계속 표시될 수 있습니다.
+
+## 면책 조항
