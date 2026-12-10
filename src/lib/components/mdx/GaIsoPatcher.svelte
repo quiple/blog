@@ -85,7 +85,7 @@
         원본 ISO 선택
       </Button>
       {#if downloadUrl}
-        <Button href={downloadUrl} download="GA Slapstick WONDERLAND (Korean).iso">
+        <Button href={downloadUrl} download="GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND.iso">
           <Download data-icon="inline-start" aria-hidden="true" />
           한국어판 ISO 저장
         </Button>
