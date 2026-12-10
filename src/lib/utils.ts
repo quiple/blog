@@ -7,6 +7,8 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {ref?: 
 
 export function getCategoryName(category: string) {
   switch (category) {
+    case 'patch':
+      return '한국어 패치'
     case 'article':
       return '기사 번역'
     case 'font':
