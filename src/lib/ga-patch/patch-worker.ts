@@ -6,6 +6,9 @@ export type PatchMessage =
   | {type: 'ready'; output: Blob}
   | {type: 'error'; message: string}
 
+const VERIFY_CONCURRENCY = 4
+const VERIFY_MESSAGE = '한글판 ISO가 올바르게 만들어졌는지 확인하고 있어요.'
+
 const send = (message: PatchMessage) => self.postMessage(message)
 
 async function getAsset(name: string) {
@@ -14,11 +17,52 @@ async function getAsset(name: string) {
   return response
 }
 
+async function verifyOutput(output: Blob, checksums: readonly string[]) {
+  let checkedBytes = 0
+  let lastPercent = 0
+  let mismatch = false
+  send({type: 'progress', message: VERIFY_MESSAGE, percent: 0})
+
+  // Each lane holds at most one chunk while Web Crypto checks its digest.
+  async function verifyLane(lane: number) {
+    for (let index = lane; index < checksums.length && !mismatch; index += VERIFY_CONCURRENCY) {
+      const offset = index * CHECK_CHUNK_BYTES
+      const data = await output.slice(offset, offset + CHECK_CHUNK_BYTES).arrayBuffer()
+      if (mismatch) return
+
+      const hash = await crypto.subtle.digest('SHA-256', data)
+      if (mismatch) return
+
+      const checksum = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('')
+      if (checksum !== checksums[index]) {
+        mismatch = true
+        return
+      }
+
+      checkedBytes += data.byteLength
+      const percent = Math.floor((checkedBytes / output.size) * 100)
+      if (percent - lastPercent >= 5 || percent === 100) {
+        lastPercent = percent
+        send({type: 'progress', message: VERIFY_MESSAGE, percent})
+      }
+    }
+  }
+
+  await Promise.all(Array.from({length: VERIFY_CONCURRENCY}, (_, lane) => verifyLane(lane)))
+  if (mismatch) {
+    throw new Error(
+      '게임 ID와 버전은 맞지만 게임 파일 내용이 달라요. 수정되거나 손상되지 않은 원본 ISO를 선택해 주세요.',
+    )
+  }
+}
+
 async function patch(iso: File) {
   send({type: 'progress', message: '게임 ID와 버전을 확인하고 있어요.'})
-  const files = await readIsoFiles(iso)
+  const [files, manifest] = await Promise.all([
+    readIsoFiles(iso),
+    getAsset('manifest.json').then((response): Promise<PatchManifest> => response.json()),
+  ])
   const disc = await readDiscVersion(iso, files)
-  const manifest: PatchManifest = await (await getAsset('manifest.json')).json()
   if (manifest.format !== 1) throw new Error('지원하지 않는 패치 형식이에요.')
   if (disc.id !== manifest.disc.id || disc.version !== manifest.disc.version) {
     throw new Error(
@@ -51,21 +95,7 @@ async function patch(iso: File) {
     throw new Error('한글판 ISO 크기가 맞지 않아요.')
   }
 
-  const message = '한글판 ISO가 올바르게 만들어졌는지 확인하고 있어요.'
-  send({type: 'progress', message, percent: 0})
-  for (let index = 0; index < manifest.outputChecksums.length; index += 1) {
-    const offset = index * CHECK_CHUNK_BYTES
-    const data = await output.slice(offset, offset + CHECK_CHUNK_BYTES).arrayBuffer()
-    const hash = await crypto.subtle.digest('SHA-256', data)
-    const checksum = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('')
-    if (checksum !== manifest.outputChecksums[index]) {
-      throw new Error(
-        '게임 ID와 버전은 맞지만 게임 파일 내용이 달라요. 수정되거나 손상되지 않은 원본 ISO를 선택해 주세요.',
-      )
-    }
-    const percent = Math.floor(((offset + data.byteLength) / output.size) * 100)
-    send({type: 'progress', message, percent})
-  }
+  await verifyOutput(output, manifest.outputChecksums)
   send({type: 'ready', output})
 }
 
