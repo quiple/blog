@@ -17,6 +17,7 @@
   import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
   import {Input} from '#lib/components/ui/input/index.js'
   import * as Tabs from '#lib/components/ui/tabs/index.js'
+  import {POST_CATEGORIES} from '#lib/constants.js'
   import {setMode, userPrefersMode} from 'mode-watcher'
   import {setupViewTransition} from '#lib/view-transition.js'
 
@@ -39,9 +40,8 @@
     }
   }
 
-  const isPostPath = (pathname: string) =>
-    pathname.startsWith('/blog/') || pathname.startsWith('/article/') || pathname.startsWith('/font/')
-  const categoryPaths = new Set(['/blog', '/article', '/font', '/lyric'])
+  const isPostPath = (pathname: string) => POST_CATEGORIES.some((category) => pathname.startsWith(`/${category}/`))
+  const categoryPaths = new Set([...POST_CATEGORIES.map((category) => `/${category}`), '/lyric'])
   let usesWordmarkLogo = $derived(page.url.pathname === '/' || categoryPaths.has(page.url.pathname))
   let isPostPage = $derived(isPostPath(page.url.pathname))
   let overrideScrollY = $state<number | null>(null)

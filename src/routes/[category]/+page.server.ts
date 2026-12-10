@@ -1,24 +1,18 @@
 import {error} from '@sveltejs/kit'
+import {isPostCategory, type PostCategory} from '#lib/constants.js'
 import {getCachedProcessedMetadata, toListedPosts} from '#lib/server/cache.js'
 import {absoluteUrl} from '#lib/seo.js'
 import {getCategoryName} from '#lib/utils.js'
 import type {PageServerLoad} from './$types'
 
 const PER_PAGE = 15
-const CATEGORIES = ['blog', 'article', 'font', 'patch'] as const
-type Category = (typeof CATEGORIES)[number]
-
-function isCategory(category: string): category is Category {
-  return CATEGORIES.includes(category as Category)
-}
-
-function categoryCanonicalUrl(category: Category, page = 1) {
+function categoryCanonicalUrl(category: PostCategory, page = 1) {
   const canonicalURL = absoluteUrl(`/${category}`)
   return page > 1 ? `${canonicalURL}?p=${page}` : canonicalURL
 }
 
 export const load: PageServerLoad = async ({params, url}) => {
-  if (!isCategory(params.category)) error(404, 'Not found')
+  if (!isPostCategory(params.category)) error(404, 'Not found')
 
   const allPosts = await getCachedProcessedMetadata()
   const categoryPosts = allPosts.filter((post) => post.category === params.category)

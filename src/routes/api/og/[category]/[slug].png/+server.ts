@@ -4,20 +4,13 @@ import astrFontPath from '#lib/assets/fonts/AstrDisplay-SemiBold.otf?url'
 import plexSansJPFontPath from '#lib/assets/fonts/IBMPlexSansJP-Bold.otf?url'
 import {getCompiledContent} from '#lib/compiled-content.js'
 import OgImage from '#lib/components/og/post.svelte'
-import {blogArticles, blogFonts, blogPosts, parseMatter} from '#lib/content.js'
+import {getAllBlogContentMetadata, parseMatter, rawBlogContent} from '#lib/content.js'
 import {songArtists} from '#lib/lyrics/artists.server.js'
 import {songMetadata} from '#lib/lyrics/catalog.server.js'
 import type {EntryGenerator, RequestHandler} from './$types'
 
 export const entries: EntryGenerator = () => {
-  const allFiles = [...Object.keys(blogPosts), ...Object.keys(blogArticles), ...Object.keys(blogFonts)]
-
-  const posts = allFiles.map((filePath) => {
-    const category = filePath.split('/').at(-2) as string
-    const slug = filePath.split('/').at(-1)?.split('.')[0] as string
-
-    return {category, slug}
-  })
+  const posts = getAllBlogContentMetadata().map(({category, slug}) => ({category, slug}))
   return [...posts, ...Array.from(songMetadata.keys(), (slug) => ({category: 'lyric', slug}))]
 }
 
@@ -56,10 +49,10 @@ export const GET: RequestHandler = async ({params}) => {
     }
   } else {
     const matchPath = `/src/posts/${params.category}/${params.slug}.md`
-    const rawContent = blogPosts[matchPath] ?? blogArticles[matchPath] ?? blogFonts[matchPath]
+    const rawContent = rawBlogContent[matchPath]
     const compiledContent = getCompiledContent(matchPath)
     if (!rawContent || !compiledContent) return new Response(null, {status: 404})
-    const {data} = parseMatter(rawContent as string)
+    const {data} = parseMatter(rawContent)
     props = {
       title: compiledContent.title,
       category: params.category as string,

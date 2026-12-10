@@ -1,5 +1,5 @@
 import {BASE_URL} from '#lib/constants.js'
-import {blogArticles, blogFonts, blogPosts, getAllBlogContentMetadata, parseMatter} from '#lib/content.js'
+import {getAllBlogContentMetadata, parseMatter, rawBlogContent} from '#lib/content.js'
 import type {RequestHandler} from './$types'
 
 export const prerender = true
@@ -10,7 +10,7 @@ export const GET: RequestHandler = async () => {
   const postsMarkdown = allPosts
     .map((p) => {
       const matchPath = `/src/posts/${p.category}/${p.slug}.md`
-      const rawContent = (blogPosts[matchPath] ?? blogArticles[matchPath] ?? blogFonts[matchPath]) as string
+      const rawContent = rawBlogContent[matchPath]
       if (!rawContent) return ''
 
       const {content} = parseMatter(rawContent)

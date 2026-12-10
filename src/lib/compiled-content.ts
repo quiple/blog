@@ -4,26 +4,12 @@ interface CompiledPostContent {
   title: string
 }
 
-type CompiledContentMap = Record<string, CompiledPostContent>
-
-export const compiledBlogPosts = import.meta.glob('/src/posts/blog/*.md', {
+const compiledBlogContent = import.meta.glob<CompiledPostContent>('/src/posts/{blog,article,font,patch}/*.md', {
   query: '?compiled-post',
   import: 'default',
   eager: true,
-}) as CompiledContentMap
-
-export const compiledBlogArticles = import.meta.glob('/src/posts/article/*.md', {
-  query: '?compiled-post',
-  import: 'default',
-  eager: true,
-}) as CompiledContentMap
-
-export const compiledBlogFonts = import.meta.glob('/src/posts/font/*.md', {
-  query: '?compiled-post',
-  import: 'default',
-  eager: true,
-}) as CompiledContentMap
+})
 
 export function getCompiledContent(path: string) {
-  return compiledBlogPosts[path] ?? compiledBlogArticles[path] ?? compiledBlogFonts[path]
+  return compiledBlogContent[path]
 }

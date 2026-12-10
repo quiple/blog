@@ -1,5 +1,5 @@
 import {getCompiledContent} from '#lib/compiled-content.js'
-import {blogArticles, blogFonts, blogPosts, getAllBlogContentMetadata, parseMatter} from '#lib/content.js'
+import {getAllBlogContentMetadata, parseMatter, rawBlogContent} from '#lib/content.js'
 import type {ContentMetadata} from '#lib/content.js'
 
 export type ProcessedPost = ContentMetadata & {
@@ -17,10 +17,10 @@ export async function getCachedProcessedMetadata() {
   for (let i = 0; i < allPosts.length; i++) {
     const post = allPosts[i]
     const matchPath = `/src/posts/${post.category}/${post.slug}.md`
-    const rawContent = blogPosts[matchPath] ?? blogArticles[matchPath] ?? blogFonts[matchPath]
+    const rawContent = rawBlogContent[matchPath]
     const compiledContent = getCompiledContent(matchPath)
     if (!rawContent || !compiledContent) throw new Error(`Missing content for ${matchPath}`)
-    const {content} = parseMatter(rawContent as string)
+    const {content} = parseMatter(rawContent)
 
     post.title = compiledContent.title
     post.description ??= compiledContent.description

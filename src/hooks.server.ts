@@ -1,6 +1,7 @@
 import type {Handle} from '@sveltejs/kit/hooks'
 
-import {blogArticles, blogFonts, blogPosts, getAllBlogContentMetadata} from '#lib/content.js'
+import {GA_PATCH_POST} from '#lib/constants.js'
+import {getAllBlogContentMetadata, rawBlogContent} from '#lib/content.js'
 
 function createMarkdownResponse(content: string) {
   const tokens = Math.ceil(new TextEncoder().encode(content).length / 4)
@@ -31,6 +32,15 @@ export const handle: Handle = async ({event, resolve}) => {
   const isMarkdownAccept = accept?.includes('text/markdown')
   const isMarkdownExtension = pathname.endsWith('.md')
 
+  const cleanPathname = isMarkdownExtension ? pathname.slice(0, -3) : pathname
+  if (cleanPathname === GA_PATCH_POST.previousPath) {
+    const extension = isMarkdownExtension ? '.md' : ''
+    return new Response(null, {
+      status: 308,
+      headers: {location: `${GA_PATCH_POST.path}${extension}${event.url.search}`},
+    })
+  }
+
   if (isMarkdownAccept || isMarkdownExtension) {
     // 1. Root page (Index)
     if (pathname === '/' || pathname === '/index.html.md' || pathname === '/index.md') {
@@ -40,17 +50,8 @@ export const handle: Handle = async ({event, resolve}) => {
     }
 
     // 2. Post Detail Pages
-    const cleanPathname = isMarkdownExtension ? pathname.slice(0, -3) : pathname
-    const match = cleanPathname.match(/^\/(blog|article|font)\/([^/]+)$/)
-    if (match) {
-      const [, category, slug] = match
-      const matchPath = `/src/posts/${category}/${slug}.md`
-      const rawContent = blogPosts[matchPath] ?? blogArticles[matchPath] ?? blogFonts[matchPath]
-
-      if (rawContent) {
-        return createMarkdownResponse(rawContent as string)
-      }
-    }
+    const rawContent = rawBlogContent[`/src/posts${cleanPathname}.md`]
+    if (rawContent) return createMarkdownResponse(rawContent)
   }
 
   return resolve(event)

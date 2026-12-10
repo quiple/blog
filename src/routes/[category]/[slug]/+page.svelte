@@ -6,6 +6,7 @@
   import {Badge} from '#lib/components/ui/badge/index.js'
   import * as Tooltip from '#lib/components/ui/tooltip/index.js'
 
+  import {GA_PATCH_POST} from '#lib/constants.js'
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
   import {astrPreviewTextPools} from '#lib/astr-preview-texts.js'
   import {getCategoryName, getImageUrl} from '#lib/utils.js'
@@ -21,6 +22,9 @@
   let {data}: PageProps = $props()
 
   const {transition} = setupViewTransition()
+  const discussionTerm = $derived(
+    data.relativeURL === GA_PATCH_POST.path ? GA_PATCH_POST.previousPath.slice(1) : undefined,
+  )
   const isContainTwitter = $derived(data.contentHtml.search(/\btwitter-tweet\b/g) !== -1)
   const isArticle = $derived(data.category === 'article')
   const isFont = $derived(data.category === 'font')
@@ -450,7 +454,7 @@
     {#if isContainTwitter}
       <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     {/if}
-    <LazyGiscus />
+    <LazyGiscus term={discussionTerm} />
   </article>
   <div class="flex-1">
     <Toc title="목차" selector="article">

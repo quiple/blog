@@ -2,8 +2,9 @@
   import {browser} from '$app/env'
   import type {Component} from 'svelte'
 
+  let {term}: {term?: string} = $props()
   let container = $state<HTMLElement>()
-  let Giscus = $state<Component | null>(null)
+  let Giscus = $state<Component<{term?: string}> | null>(null)
 
   $effect(() => {
     if (!browser || !container || Giscus) return
@@ -42,6 +43,6 @@
 
 <div bind:this={container}>
   {#if Giscus}
-    <Giscus />
+    <Giscus {term} />
   {/if}
 </div>

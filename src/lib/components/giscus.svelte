@@ -3,6 +3,7 @@
   import {onMount} from 'svelte'
   import {mode} from 'mode-watcher'
 
+  let {term}: {term?: string} = $props()
   let fontFamilyMode = $state<'theme' | 'system'>('theme')
 
   onMount(() => {
@@ -35,8 +36,8 @@
   repoId="R_kgDOSFIVTQ"
   category="Announcements"
   categoryId="DIC_kwDOSFIVTc4C7DcS"
-  mapping="pathname"
-  term="Welcome to @giscus/svelte component!"
+  mapping={term ? 'specific' : 'pathname'}
+  term={term ?? ''}
   reactionsEnabled="0"
   emitMetadata="0"
   inputPosition="bottom"

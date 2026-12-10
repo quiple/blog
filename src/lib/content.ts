@@ -2,19 +2,7 @@ import matter from 'gray-matter'
 import * as v from 'valibot'
 import {BASE_URL} from './constants'
 
-export const blogPosts = import.meta.glob('/src/posts/blog/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-})
-
-export const blogArticles = import.meta.glob('/src/posts/article/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-})
-
-export const blogFonts = import.meta.glob('/src/posts/font/*.md', {
+export const rawBlogContent = import.meta.glob<string>('/src/posts/{blog,article,font,patch}/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -81,7 +69,7 @@ export const blogFontMetadataSchema = v.object({
 
 // --- Generic metadata helpers ---
 
-function getMetadataFromMatter<T extends v.ObjectEntries>(
+function parseMetadata<T extends v.ObjectEntries>(
   schema: v.ObjectSchema<T, undefined>,
   category: string,
   slug: string,
@@ -95,81 +83,23 @@ function getMetadataFromMatter<T extends v.ObjectEntries>(
 }
 
 export function getPostMetadataFromMatter(category: string, slug: string, data: {[key: string]: unknown}) {
-  return getMetadataFromMatter(blogPostMetadataSchema, category, slug, data)
+  if (category === 'article') return parseMetadata(blogArticleMetadataSchema, category, slug, data)
+  if (category === 'font') return parseMetadata(blogFontMetadataSchema, category, slug, data)
+  return parseMetadata(blogPostMetadataSchema, category, slug, data)
 }
 
-export function getArticleMetadataFromMatter(category: string, slug: string, data: {[key: string]: unknown}) {
-  return getMetadataFromMatter(blogArticleMetadataSchema, category, slug, data)
-}
+export type ContentMetadata = ReturnType<typeof getPostMetadataFromMatter> & {media?: string}
 
-export function getFontMetadataFromMatter(category: string, slug: string, data: {[key: string]: unknown}) {
-  return getMetadataFromMatter(blogFontMetadataSchema, category, slug, data)
-}
-
-export type Post = ReturnType<typeof getPostMetadataFromMatter>
-export type Article = ReturnType<typeof getArticleMetadataFromMatter>
-export type Font = ReturnType<typeof getFontMetadataFromMatter>
-export type ContentMetadata = (Post | Article | Font) & {media?: string}
-
-let postsMetadata: Post[] | undefined
-let articlesMetadata: Article[] | undefined
-let fontsMetadata: Font[] | undefined
 let allContentMetadata: ContentMetadata[] | undefined
 
-// --- Generic content list builder ---
-
-function getContentMetadata<T>(
-  globEntries: Record<string, unknown>,
-  metadataFn: (category: string, slug: string, data: {[key: string]: unknown}) => T,
-) {
-  return Object.entries(globEntries)
-    .map(([filePath, rawContent]) => {
-      const {data} = parseMatter(rawContent as string)
-      const category = filePath.split('/').at(-2) as string
-      const slug = filePath.split('/').at(-1)?.split('.')[0] as string
-
-      return metadataFn(category, slug, data)
-    })
-    .sort((a, b) => {
-      const aDate = (a as {pubDate: string}).pubDate
-      const bDate = (b as {pubDate: string}).pubDate
-      return Date.parse(`${bDate.valueOf()}+09:00`) - Date.parse(`${aDate.valueOf()}+09:00`)
-    })
-}
-
-export function getBlogPostsMetadata() {
-  return (postsMetadata ??= getContentMetadata(blogPosts, getPostMetadataFromMatter))
-}
-
-export function getBlogArticlesMetadata() {
-  return (articlesMetadata ??= getContentMetadata(blogArticles, getArticleMetadataFromMatter))
-}
-
-export function getBlogFontsMetadata() {
-  return (fontsMetadata ??= getContentMetadata(blogFonts, getFontMetadataFromMatter))
-}
-
 export function getAllBlogContentMetadata() {
-  if (allContentMetadata) return allContentMetadata
-
-  const posts = getBlogPostsMetadata().map((p) => ({
-    ...p,
-    origDate: p.origDate,
-    media: undefined as string | undefined,
-  }))
-  const articles = getBlogArticlesMetadata().map((a) => ({
-    ...a,
-    origDate: a.origDate,
-    media: a.media,
-  }))
-  const fonts = getBlogFontsMetadata().map((f) => ({
-    ...f,
-    origDate: f.origDate,
-    media: undefined as string | undefined,
-  }))
-
-  allContentMetadata = [...posts, ...articles, ...fonts].sort(
-    (a, b) => Date.parse(`${b.pubDate.valueOf()}+09:00`) - Date.parse(`${a.pubDate.valueOf()}+09:00`),
-  )
+  allContentMetadata ??= Object.entries(rawBlogContent)
+    .map(([filePath, rawContent]) => {
+      const [, , , category, filename] = filePath.split('/')
+      const slug = filename.slice(0, -3)
+      const {data} = parseMatter(rawContent)
+      return {media: undefined, ...getPostMetadataFromMatter(category, slug, data)}
+    })
+    .sort((a, b) => Date.parse(`${b.pubDate}+09:00`) - Date.parse(`${a.pubDate}+09:00`))
   return allContentMetadata
 }
