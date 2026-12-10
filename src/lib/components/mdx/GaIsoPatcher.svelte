@@ -87,7 +87,7 @@
       {#if downloadUrl}
         <Button href={downloadUrl} download="GA Slapstick WONDERLAND (Korean).iso">
           <Download data-icon="inline-start" aria-hidden="true" />
-          한글판 ISO 저장
+          한국어판 ISO 저장
         </Button>
       {/if}
     </div>
@@ -115,7 +115,7 @@
     {/if}
 
     {#if progress !== undefined}
-      <Progress value={progress} aria-label="한글판 ISO 검증 진행률" />
+      <Progress value={progress} aria-label="한국어판 ISO 검증 진행률" />
     {/if}
   </Card.Content>
 </Card.Root>
