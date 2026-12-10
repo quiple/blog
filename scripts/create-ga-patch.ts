@@ -30,7 +30,7 @@ if (
   disc.id !== patchedDisc.id ||
   disc.version !== patchedDisc.version
 ) {
-  throw new Error('원본과 한글판 모두 ULJM05672 디스크 버전 1.01이어야 합니다.')
+  throw new Error('원본과 한국어판 모두 ULJM05672 디스크 버전 1.01이어야 합니다.')
 }
 
 const files: string[] = []
@@ -145,7 +145,7 @@ async function* patchFile(source: IsoFile, targetSize: number, index: number) {
 async function* collectChanges() {
   for (const [path, target] of [...patchedFiles].sort(([, left], [, right]) => left.offset - right.offset)) {
     if (!target.size) continue
-    if (target.offset < targetOffset) throw new Error('한글판 ISO에 겹치는 파일 범위가 있습니다.')
+    if (target.offset < targetOffset) throw new Error('한국어판 ISO에 겹치는 파일 범위가 있습니다.')
     for await (const padding of readTarget(target.offset - targetOffset)) yield addLiteral(padding)
     const source = originalFiles.get(path)
     if (source) {
