@@ -80,12 +80,12 @@
   <div class="flex flex-wrap items-center gap-3">
     <input bind:this={fileInput} hidden type="file" accept=".iso" onchange={chooseFile} />
     <Button variant={downloadUrl ? 'outline' : 'default'} onclick={() => fileInput?.click()}>
-      <FileUp data-icon="inline-start" aria-hidden="true" />
+      <FileUp aria-hidden="true" />
       원본 ISO 선택
     </Button>
     {#if downloadUrl}
       <Button href={downloadUrl} download="GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND.iso">
-        <Download data-icon="inline-start" aria-hidden="true" />
+        <Download aria-hidden="true" />
         한국어판 ISO 저장
       </Button>
     {/if}
