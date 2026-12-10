@@ -76,46 +76,44 @@
   onDestroy(release)
 </script>
 
-<Card.Root class="not-prose my-6">
-  <Card.Content class="grid gap-3">
-    <div class="flex flex-wrap gap-2">
-      <input bind:this={fileInput} hidden type="file" accept=".iso" onchange={chooseFile} />
-      <Button variant={downloadUrl ? 'outline' : 'default'} onclick={() => fileInput?.click()}>
-        <FileUp data-icon="inline-start" aria-hidden="true" />
-        원본 ISO 선택
+<div class="grid gap-3">
+  <div class="flex flex-wrap gap-2">
+    <input bind:this={fileInput} hidden type="file" accept=".iso" onchange={chooseFile} />
+    <Button variant={downloadUrl ? 'outline' : 'default'} onclick={() => fileInput?.click()}>
+      <FileUp data-icon="inline-start" aria-hidden="true" />
+      원본 ISO 선택
+    </Button>
+    {#if downloadUrl}
+      <Button href={downloadUrl} download="GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND.iso">
+        <Download data-icon="inline-start" aria-hidden="true" />
+        한국어판 ISO 저장
       </Button>
+    {/if}
+  </div>
+
+  {#if fileName}
+    <span class="text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
+  {/if}
+
+  <div role="status" class:sr-only={!status || failed} class="flex items-center gap-2 text-sm">
+    {#if status && !failed}
       {#if downloadUrl}
-        <Button href={downloadUrl} download="GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND.iso">
-          <Download data-icon="inline-start" aria-hidden="true" />
-          한국어판 ISO 저장
-        </Button>
+        <CircleCheck class="size-4 shrink-0" aria-hidden="true" />
+      {:else}
+        <LoaderCircle class="size-4 shrink-0 motion-safe:animate-spin" aria-hidden="true" />
       {/if}
-    </div>
-
-    {#if fileName}
-      <span class="text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
+      {status}
     {/if}
+  </div>
 
-    <div role="status" class:sr-only={!status || failed} class="flex items-center gap-2 text-sm">
-      {#if status && !failed}
-        {#if downloadUrl}
-          <CircleCheck class="size-4 shrink-0" aria-hidden="true" />
-        {:else}
-          <LoaderCircle class="size-4 shrink-0 motion-safe:animate-spin" aria-hidden="true" />
-        {/if}
-        {status}
-      {/if}
-    </div>
+  {#if failed}
+    <Alert variant="destructive">
+      <CircleAlert aria-hidden="true" />
+      <span>{status}</span>
+    </Alert>
+  {/if}
 
-    {#if failed}
-      <Alert variant="destructive">
-        <CircleAlert aria-hidden="true" />
-        <span>{status}</span>
-      </Alert>
-    {/if}
-
-    {#if progress !== undefined}
-      <Progress value={progress} aria-label="한국어판 ISO 검증 진행률" />
-    {/if}
-  </Card.Content>
-</Card.Root>
+  {#if progress !== undefined}
+    <Progress value={progress} aria-label="한국어판 ISO 검증 진행률" />
+  {/if}
+</div>
