@@ -89,11 +89,10 @@
         한국어판 ISO 저장
       </Button>
     {/if}
+    {#if fileName}
+      <span class="text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
+    {/if}
   </div>
-
-  {#if fileName}
-    <span class="text-sm wrap-anywhere text-muted-foreground">{fileName}</span>
-  {/if}
 
   <div role="status" class:sr-only={!status || failed} class="flex items-center gap-2 text-sm">
     {#if status && !failed}
