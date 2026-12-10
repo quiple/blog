@@ -22,6 +22,7 @@
     "lint:fix": "oxlint --type-aware --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
+    "update:ga-patch": "node scripts/create-ga-patch.ts ../ga-slapstick-wonderland/build/original.iso ../ga-slapstick-wonderland/build/modded.iso",
     "sync-images": "node --env-file-if-exists=.env.local scripts/sync-image-sizes.ts",
     "obfuscate-fonts": "node scripts/obfuscate-fonts.ts",
     "pron": "node pron.ts",
