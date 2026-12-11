@@ -3,7 +3,7 @@ title: GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND 한국어 �
 pubDate: 2026-12-11T06:45
 ---
 
-PlayStation® Portable용 게임 《{GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND}^({{ja|GA 芸術科アートデザインクラス Slapstick WONDERLAND}})》의 비공식 한국어 패치입니다.
+PlayStation® Portable용 게임 《GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND({{ja|GA 芸術科アートデザインクラス Slapstick WONDERLAND}})》의 비공식 한국어 패치입니다.
 
 ## 패치 적용
 
