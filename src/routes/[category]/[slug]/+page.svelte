@@ -547,12 +547,6 @@
     font-family: Astr, sans-serif;
     font-feature-settings: normal;
   }
-  :global(article .astr-preview :is(em, i, .ruby-italic rt)) {
-    font-family: InterVariable, Inter, Astr, sans-serif;
-  }
-  :global(article .astr-preview .ruby-italic rt) {
-    font-style: italic;
-  }
   :global(article .astr-preview-big) {
     @apply mx-0 mt-[-0.25em]! max-w-full cursor-text overflow-x-auto overflow-y-hidden px-4 text-[10vw]! leading-tight! whitespace-nowrap text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-6 sm:tracking-tight xl:px-8;
   }
