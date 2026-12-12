@@ -157,6 +157,7 @@
                   src={src1x}
                   use:lazyImage={src1x}
                   srcset={isPixelImage ? undefined : `${src1x} 1x, ${src2x} 2x`}
+                  data-post-thumbnail={isPixelImage ? undefined : post.relativeURL}
                   loading="lazy"
                   decoding="async"
                 />

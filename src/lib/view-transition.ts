@@ -21,6 +21,7 @@ type NavigationCallback = (event: NavigationEvent) => void
 const beforeTransitionCallbacks = new Set<NavigationCallback>()
 const afterNavigationCallbacks = new Set<NavigationCallback>()
 const transitionFinishedCallbacks = new Set<() => void>()
+const transitionThumbnails = new WeakMap<ViewTransition, HTMLCanvasElement>()
 let navigationHookRegistered = false
 
 function isReturningToPostList(navigation: OnNavigate) {
@@ -69,6 +70,30 @@ function addTransitionCleanup(cleanup: () => void) {
   return trackedCleanup
 }
 
+function capturePostThumbnail(navigation: OnNavigate) {
+  if (navigation.to?.route.id !== '/[category]/[slug]') return
+
+  const path = CSS.escape(navigation.to.url.pathname)
+  const image = document.querySelector<HTMLImageElement>(`img[data-post-thumbnail="${path}"]`)
+  if (!image?.complete || !image.naturalWidth || !image.naturalHeight) return
+
+  // Copy the ready thumbnail at its native size so the new page can paint it immediately.
+  const thumbnail = document.createElement('canvas')
+  thumbnail.width = image.naturalWidth
+  thumbnail.height = image.naturalHeight
+  thumbnail.setAttribute('aria-hidden', 'true')
+  const context = thumbnail.getContext('2d')
+  if (!context) return
+  context.drawImage(image, 0, 0)
+  return thumbnail
+}
+
+export function takeTransitionThumbnail(transition: ViewTransition) {
+  const thumbnail = transitionThumbnails.get(transition)
+  transitionThumbnails.delete(transition)
+  return thumbnail
+}
+
 function registerNavigationHook() {
   if (!browser || navigationHookRegistered) return
 
@@ -86,11 +111,14 @@ function registerNavigationHook() {
     return new Promise<void>((resolve) => {
       if (!fadeOnly) dispatch(beforeTransitionCallbacks, navigation)
 
+      const thumbnail = fadeOnly ? undefined : capturePostThumbnail(navigation)
       const viewTransition = document.startViewTransition!(async () => {
         resolve()
         await navigation.complete
         if (!fadeOnly) dispatch(afterNavigationCallbacks, navigation)
       })
+
+      if (thumbnail) transitionThumbnails.set(viewTransition, thumbnail)
 
       fadeTransition = fadeOnly ? viewTransition : undefined
 

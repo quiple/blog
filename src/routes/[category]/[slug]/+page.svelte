@@ -17,7 +17,7 @@
   import 'remark-github-alerts/styles/github-colors-dark-class.css'
   import 'remark-github-alerts/styles/github-base.css'
   import Toc from '#lib/components/mdx/Toc.svelte'
-  import {setupViewTransition} from '#lib/view-transition.js'
+  import {setupViewTransition, takeTransitionThumbnail} from '#lib/view-transition.js'
 
   let {data}: PageProps = $props()
 
@@ -138,11 +138,21 @@
 
   const revealImage: Action<HTMLImageElement, boolean> = (node, animate) => {
     let cancelled = false
-    const fallback = node.parentElement?.querySelector<HTMLElement>('.hero-image-fallback')
+    const fallback = node.parentElement?.querySelector<HTMLImageElement>('.hero-image-fallback')
     const releaseLayer = () => node.style.removeProperty('will-change')
     // Only SPA navigation needs a crossfade; the initial hero must paint without hydration.
     const viewTransition = animate ? document.activeViewTransition : undefined
+    let thumbnail = viewTransition ? takeTransitionThumbnail(viewTransition) : undefined
+    const releaseThumbnail = () => {
+      thumbnail?.remove()
+      thumbnail = undefined
+    }
     if (viewTransition) node.classList.replace('opacity-100', 'opacity-0')
+    if (thumbnail) {
+      thumbnail.style.objectPosition = node.style.objectPosition
+      node.parentElement?.prepend(thumbnail)
+      void fallback?.decode().then(releaseThumbnail, () => {})
+    }
 
     const reveal = async () => {
       if (!animate) {
@@ -172,7 +182,10 @@
         }
         // The decoded full image now covers the preview. Stop carrying both
         // full-viewport image surfaces through the parallax animation.
-        if (!cancelled && fallback) fallback.style.visibility = 'hidden'
+        if (!cancelled) {
+          if (fallback) fallback.style.visibility = 'hidden'
+          releaseThumbnail()
+        }
       } finally {
         releaseLayer()
       }
@@ -183,6 +196,7 @@
       destroy() {
         cancelled = true
         if (fallback) fallback.style.removeProperty('visibility')
+        releaseThumbnail()
         releaseLayer()
       },
     }
@@ -525,7 +539,8 @@
       animation-range: 0 var(--hero-height);
     }
   }
-  .hero.bg .hero-image-inner img {
+  .hero.bg .hero-image-inner img,
+  .hero.bg .hero-image-inner > :global(canvas) {
     @apply absolute inset-0 block size-full object-cover;
   }
   .hero.title {
