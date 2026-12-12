@@ -19,7 +19,6 @@
   import * as Tabs from '#lib/components/ui/tabs/index.js'
   import {POST_CATEGORIES} from '#lib/constants.js'
   import {setMode, userPrefersMode} from 'mode-watcher'
-  import {setupViewTransition} from '#lib/view-transition.js'
 
   let query = $state('')
   let inputElement = $state<HTMLInputElement | null>(null)
@@ -30,14 +29,10 @@
 
   const setFontFamilyMode = (mode: 'theme' | 'system') => {
     fontFamilyMode = mode
+    localStorage.setItem(fontFamilyStorageKey, mode)
 
-    if (mode === 'system') {
-      document.documentElement.dataset.fontFamily = 'system'
-      localStorage.setItem(fontFamilyStorageKey, mode)
-    } else {
-      delete document.documentElement.dataset.fontFamily
-      localStorage.setItem(fontFamilyStorageKey, mode)
-    }
+    if (mode === 'system') document.documentElement.dataset.fontFamily = 'system'
+    else delete document.documentElement.dataset.fontFamily
   }
 
   const isPostPath = (pathname: string) => POST_CATEGORIES.some((category) => pathname.startsWith(`/${category}/`))
@@ -83,10 +78,9 @@
     headerClassName === 'hero' &&
       (heroForeground?.toLowerCase() === '#fff' || heroForeground?.toLowerCase() === '#ffffff'),
   )
-  const {transition} = setupViewTransition()
 
   const onKeydown = (e: KeyboardEvent) => {
-    if (e.key === 'Enter' && inputElement && document.activeElement === inputElement) {
+    if (e.key === 'Enter') {
       const trimmed = query.trim()
       goto(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search')
     }
@@ -106,38 +100,21 @@
   })
 
   $effect(() => {
-    if (!tracksHeaderScroll || !isPostPage || !hasHero) return
+    if (!tracksHeaderScroll || !isPostPage) return
 
-    const hero = document.querySelector('.hero.bg')
-
-    if (!hero) return
+    const hero = hasHero
+    const target = document.querySelector(hero ? '.hero.bg' : 'article h1')
+    if (!target) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        isHeroVisible = entry.isIntersecting
+        if (hero) isHeroVisible = entry.isIntersecting
+        else isH1Visible = entry.isIntersecting
       },
-      {rootMargin: '-42px 0px 0px 0px'},
+      {rootMargin: hero ? '-42px 0px 0px' : '0px'},
     )
-
-    observer.observe(hero)
-
+    observer.observe(target)
     return () => observer.disconnect()
-  })
-
-  $effect(() => {
-    if (!tracksHeaderScroll || !isPostPage || hasHero) return
-
-    const h1 = document.querySelector('article h1')
-    if (h1) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          isH1Visible = entry.isIntersecting
-        },
-        {threshold: 0},
-      )
-      observer.observe(h1)
-      return () => observer.disconnect()
-    }
   })
 
   beforeNavigate((nav) => {
@@ -162,9 +139,11 @@
     navigatingFromNonPostToPost = false
     clearTimeout(overrideTimer)
 
-    overrideTimer = setTimeout(() => {
-      overrideScrollY = null
-    }, 100)
+    if (overrideScrollY !== null) {
+      overrideTimer = setTimeout(() => {
+        overrideScrollY = null
+      }, 100)
+    }
   })
 
   onMount(() => {
@@ -186,12 +165,9 @@
   onDestroy(() => clearTimeout(overrideTimer))
 </script>
 
-<svelte:window on:keydown={onKeydown} />
-
 <header
   class={headerClassName}
   class:grade-down-logo={usesHeroGradeDownLogo}
-  use:transition={'header'}
   style:--hero-foreground={heroForeground ?? undefined}
   style:--outline-color={heroOutline ?? undefined}
 >
@@ -204,7 +180,7 @@
         aria-label="홈"
         style={`--svg-outline: url("${svgOutline}"); --svg-grade-down: url("${svgGradeDown}"); --wordmark: url("${wordmark}"); --wordmark-grade-down: url("${wordmarkGradeDown}")`}
       >
-        <span class="logo-symbol" use:transition={'header-logo-symbol'}>
+        <span class="logo-symbol">
           <Q class="q-logo size-full" />
           <span
             class="q-logo-grade-down absolute inset-0 hidden bg-current mask-(--svg-grade-down) mask-contain mask-center mask-no-repeat"
@@ -218,7 +194,7 @@
           {/if}
         </span>
         {#if usesWordmarkLogo}
-          <span class="wordmark-rest" aria-hidden="true" use:transition={'header-wordmark-rest'}>
+          <span class="wordmark-rest" aria-hidden="true">
             <span class="wordmark-image wordmark-light"></span>
             <span class="wordmark-image wordmark-grade-down hidden"></span>
           </span>
@@ -262,6 +238,7 @@
                 class="z-50 pl-7"
                 bind:value={query}
                 bind:ref={inputElement}
+                onkeydown={onKeydown}
                 placeholder="검색"
                 aria-label="검색"
               />
@@ -324,6 +301,7 @@
 <style>
   @reference '#app.css';
   header {
+    view-transition-name: header;
     @apply pointer-events-none relative top-0 z-30 py-4 [print-color-adjust:exact] sm:py-6 md:sticky print:text-(--hero-foreground);
   }
   header.hero,
@@ -370,7 +348,11 @@
     @apply pointer-events-auto relative -m-1 flex items-center self-center rounded-l-[22px] rounded-tr-[22px] rounded-br-[12px] p-1 text-primary transition before:mask-size-[54px];
   }
   header section .logo .logo-symbol {
+    view-transition-name: header-logo-symbol;
     @apply relative block size-9 shrink-0;
+  }
+  header section .logo .wordmark-rest {
+    view-transition-name: header-wordmark-rest;
   }
   header section .logo .wordmark-symbol,
   header section .logo .wordmark-rest {

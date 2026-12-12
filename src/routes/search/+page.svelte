@@ -1,27 +1,15 @@
 <script lang="ts">
   import Search from '@lucide/svelte/icons/search'
   import {goto} from '$app/navigation'
-  import PostPagination from '#lib/components/post-pagination.svelte'
   import PostList from '#lib/components/post-list.svelte'
   import {Input} from '#lib/components/ui/input/index.js'
-  import {isGoingForward, isRoutePagination, type NavigationLike} from '#lib/navigation.js'
   import {absoluteUrl} from '#lib/seo.js'
-  import {setupViewTransition} from '#lib/view-transition.js'
   import {onDestroy} from 'svelte'
   import type {PageProps} from './$types'
 
   let {data}: PageProps = $props()
   let searchInput = $derived(data.searchQuery ?? '')
   let debounceTimer: ReturnType<typeof setTimeout>
-
-  const {transition, classes} = setupViewTransition()
-
-  const isPagination = (navigation: NavigationLike) => isRoutePagination(navigation, '/search')
-
-  classes(({navigation}) => {
-    if (!isPagination(navigation)) return
-    return isGoingForward(navigation) ? ['paginate-forward'] : ['paginate-backward']
-  })
 
   function submitSearch() {
     const trimmed = searchInput.trim()
@@ -69,20 +57,10 @@
 
   {#if !data.searchQuery}
     <p class="empty-state">검색어를 입력해 주세요.</p>
-  {:else if data.matches && data.matches.length > 0}
+  {:else if data.posts.length > 0}
     <p class="result-count">{data.totalCount}개의 검색 결과</p>
 
-    <PostList posts={data.matches} {isPagination} {transition} />
-
-    <PostPagination
-      totalPages={data.totalPages}
-      perPage={data.perPage}
-      currentPage={data.currentPage}
-      onPageChange={(page: number) => {
-        window.scrollTo(0, 0)
-        goto(`/search?q=${encodeURIComponent(data.searchQuery)}&p=${page}`)
-      }}
-    />
+    <PostList {...data} />
   {:else}
     <p class="empty-state">검색 결과가 없습니다.</p>
   {/if}

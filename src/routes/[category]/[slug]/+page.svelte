@@ -1,5 +1,4 @@
 <script lang="ts">
-  import {onMount} from 'svelte'
   import GitHubDownloadButton from '#lib/components/github-download-button.svelte'
   import LazyGiscus from '#lib/components/lazy-giscus.svelte'
   import MdxContent from '#lib/components/mdx/MdxContent.svelte'
@@ -9,7 +8,7 @@
   import {GA_PATCH_POST} from '#lib/constants.js'
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
   import {astrPreviewTextPools} from '#lib/astr-preview-texts.js'
-  import {getCategoryName, getImageUrl, getPostThumbnail} from '#lib/utils.js'
+  import {formatPostDate, getCategoryName, getPostThumbnail, getResponsiveImage} from '#lib/utils.js'
   import {mode} from 'mode-watcher'
   import type {Action} from 'svelte/action'
   import type {PageProps} from './$types'
@@ -17,28 +16,28 @@
   import 'remark-github-alerts/styles/github-colors-dark-class.css'
   import 'remark-github-alerts/styles/github-base.css'
   import Toc from '#lib/components/mdx/Toc.svelte'
-  import {setupViewTransition} from '#lib/view-transition.js'
+  import {isLowPowerDevice} from '#lib/view-transition.js'
 
   let {data}: PageProps = $props()
 
-  const {transition} = setupViewTransition()
   const discussionTerm = $derived(
     data.relativeURL === GA_PATCH_POST.path ? GA_PATCH_POST.previousPath.slice(1) : undefined,
   )
-  const isContainTwitter = $derived(data.contentHtml.search(/\btwitter-tweet\b/g) !== -1)
+  const hasTweets = $derived(data.contentHtml.includes('class="twitter-tweet"'))
   const isArticle = $derived(data.category === 'article')
   const isFont = $derived(data.category === 'font')
-  const isAstr = $derived(data.category === 'font' && data.slug === 'astr')
+  const isAstr = $derived(isFont && data.slug === 'astr')
   const isPixelImage = $derived(data.imageType === 'pixel')
 
-  const imageMobile = $derived(data.image ? getImageUrl(data.image, isPixelImage ? {original: true} : {w: 1280}) : '')
-  const imageDesktop = $derived(data.image ? getImageUrl(data.image, isPixelImage ? {original: true} : {w: 2560}) : '')
-  const image4K = $derived(data.image ? getImageUrl(data.image, isPixelImage ? {original: true} : {w: 3840}) : '')
-  const heroSrcset = $derived(
-    isPixelImage ? undefined : `${imageMobile} 1280w, ${imageDesktop} 2560w, ${image4K} 3840w`,
+  const heroImage = $derived(
+    data.image
+      ? isPixelImage
+        ? getPostThumbnail(data.image, true)
+        : getResponsiveImage(data.image, 2560, [1280, 2560, 3840])
+      : undefined,
   )
   const heroPreview = $derived(data.image && !isPixelImage ? getPostThumbnail(data.image) : undefined)
-  const hasHero = $derived(Boolean(imageMobile) || isAstr)
+  const hasHero = $derived(Boolean(heroImage) || isAstr)
   const heroForeground = $derived(isAstr ? '#fff' : `#${data.imageForeground?.toString() ?? '09090b'}`)
   const outlineColor = $derived(data.outline ? `#${data.outline.toString()}` : undefined)
   const categoryBadgeStyle = $derived(
@@ -70,10 +69,10 @@
       frame = requestAnimationFrame(() => {
         frame = 0
         for (const {selector, texts} of astrPreviewGroups) {
-          const elements = [...node.querySelectorAll<HTMLElement>(selector)]
+          const elements = node.querySelectorAll<HTMLElement>(selector)
           if (!elements.length || texts.length < elements.length || new Set(texts).size !== texts.length) continue
 
-          const next = shuffle(texts).slice(0, elements.length)
+          const next = shuffle(texts)
           elements.forEach((element, index) => (element.textContent = next[index]))
         }
       })
@@ -93,12 +92,9 @@
 
   const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
   const manageHeroParallax: Action<HTMLElement> = (node) => {
-    const desktop = window.matchMedia('(min-width: 768px)')
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const navigatorInfo = navigator as Navigator & {deviceMemory?: number; hardwareConcurrency?: number}
-    const lowPowerDevice =
-      (navigatorInfo.deviceMemory !== undefined && navigatorInfo.deviceMemory <= 2) ||
-      (navigatorInfo.hardwareConcurrency !== undefined && navigatorInfo.hardwareConcurrency <= 2)
+    if (isLowPowerDevice() || !CSS.supports('animation-timeline: scroll()')) return
+
+    const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
     let observer: IntersectionObserver | undefined
 
     const setActive = (active: boolean) => node.classList.toggle('parallax-active', active)
@@ -107,7 +103,7 @@
       observer = undefined
       setActive(false)
 
-      if (!desktop.matches || reducedMotion.matches || lowPowerDevice) return
+      if (!media.matches) return
       if (!('IntersectionObserver' in window)) {
         setActive(true)
         return
@@ -122,43 +118,39 @@
     }
 
     update()
-    desktop.addEventListener('change', update)
-    reducedMotion.addEventListener('change', update)
+    media.addEventListener('change', update)
 
     return {
       destroy() {
         observer?.disconnect()
-        desktop.removeEventListener('change', update)
-        reducedMotion.removeEventListener('change', update)
+        media.removeEventListener('change', update)
         setActive(false)
       },
     }
   }
 
   const revealImage: Action<HTMLImageElement, boolean> = (node, animate) => {
+    if (!animate) return
+
     let cancelled = false
     const fallback = node.parentElement?.querySelector<HTMLImageElement>('.hero-image-fallback')
     const releaseLayer = () => node.style.removeProperty('will-change')
     // Only SPA navigation needs a crossfade; the initial hero must paint without hydration.
-    const viewTransition = animate ? document.activeViewTransition : undefined
+    const viewTransition = document.activeViewTransition
     if (viewTransition) node.classList.replace('opacity-100', 'opacity-0')
 
     const reveal = async () => {
-      if (!animate) {
-        node.classList.replace('opacity-0', 'opacity-100')
-        return
-      }
-
       try {
         try {
           await node.decode()
         } catch {
           if (!node.complete || node.naturalWidth === 0) return
         }
-        await viewTransition?.finished.catch(() => {})
         if (cancelled) return
-
         if (viewTransition) {
+          await viewTransition.finished.catch(() => {})
+          if (cancelled) return
+
           node.style.willChange = 'opacity'
           await nextFrame()
           await nextFrame()
@@ -187,18 +179,14 @@
     }
   }
   const ogImageUrl = $derived(absoluteUrl(`/api/og/${data.category}/${data.slug}.png`))
-  const articleImageUrl = $derived(imageDesktop ? absoluteUrl(imageDesktop) : ogImageUrl)
+  const articleImageUrl = $derived(heroImage ? absoluteUrl(heroImage.src) : ogImageUrl)
   const publishedDate = $derived(data.origDate ?? data.pubDate)
-  const publishedDateIso = $derived(toKstDateTime(publishedDate) ?? toKstDateTime(data.pubDate))
   const modifiedDateIso = $derived(toKstDateTime(data.pubDate))
-  const publishedDateObj = $derived(
-    typeof publishedDate === 'object' ? (publishedDate as Date) : new Date(`${publishedDate}+09:00`),
-  )
+  const publishedDateIso = $derived(toKstDateTime(data.origDate) ?? modifiedDateIso)
+  const publishedDateObj = $derived(publishedDate instanceof Date ? publishedDate : new Date(`${publishedDate}+09:00`))
 
-  const formattedDate = $derived(new Intl.DateTimeFormat('ko-KR', {dateStyle: 'long'}).format(publishedDateObj))
-  const formattedDateTime = $derived(
-    new Intl.DateTimeFormat('ko-KR', {dateStyle: 'long', timeStyle: 'short'}).format(publishedDateObj),
-  )
+  const formattedDate = $derived(formatPostDate(publishedDateObj))
+  const formattedDateTime = $derived(formatPostDate(publishedDateObj, true))
   const jsonLd = $derived(
     stringifyJsonLd({
       '@context': 'https://schema.org',
@@ -226,7 +214,7 @@
         ? {
             '@type': 'Organization',
             name: data.media,
-            ...(data.source ? {url: `${new URL(data.source).protocol}//${new URL(data.source).hostname}`} : {}),
+            ...(data.source ? {url: new URL(data.source).origin} : {}),
           }
         : {
             '@type': 'Organization',
@@ -243,61 +231,27 @@
   )
 
   const jsonLdScript = $derived(`<script type="application/ld+json">${jsonLd}</sc` + `ript>`)
-  const viewTransitionStyle = $derived(`
-    <style>
-      ::view-transition-group(post-title-${data.slug}),
-      ::view-transition-group(post-metadata-${data.slug}) {
-        z-index: 10;
-      }
-      ::view-transition-group(post-category-${data.slug}) {
-        z-index: 20;
-      }
-      ::view-transition-old(post-image-${data.slug}) {
-        --zoom-in-opacity: 1;
-        animation-name: zoom-in;
-      }
-      ::view-transition-new(post-image-${data.slug}) {
-        --zoom-in-opacity: 0;
-        animation-name: zoom-in;
-      }
-    </style>
-  `)
-
-  onMount(() => {
-    let cleanupImages: (() => void) | undefined
-
-    if (isContainTwitter) {
-      const tweets = document.querySelectorAll('.twitter-tweet')
-
-      for (let i = 0; i < tweets.length; i++) {
-        ;(tweets[i] as HTMLElement).dataset.theme = mode.current
-      }
+  function prepareArticle(article: HTMLElement) {
+    if (hasTweets) {
+      article.querySelectorAll<HTMLElement>('.twitter-tweet').forEach((tweet) => (tweet.dataset.theme = mode.current))
     }
 
-    const article = document.querySelector('article')
-    if (article) {
-      const markImageLoaded = (image: HTMLImageElement) => {
-        image.classList.remove('opacity-0')
-        image.classList.add('opacity-100')
-        image.closest('.mdx-image-frame')?.classList.remove('bg-muted', 'animate-pulse')
-      }
-      const handleImageLoad = (event: Event) => {
-        if (event.target instanceof HTMLImageElement) {
-          markImageLoaded(event.target)
-        }
-      }
-
-      article.addEventListener('load', handleImageLoad, true)
-      article.querySelectorAll<HTMLImageElement>('.mdx-image-frame img').forEach((image) => {
-        if (image.complete && image.naturalWidth > 0) markImageLoaded(image)
-      })
-      cleanupImages = () => article.removeEventListener('load', handleImageLoad, true)
+    const showImage = (image: HTMLImageElement) => {
+      const frame = image.closest('.mdx-image-frame')
+      if (!frame) return
+      image.classList.replace('opacity-0', 'opacity-100')
+      frame.classList.remove('bg-muted', 'animate-pulse')
+    }
+    const handleLoad = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) showImage(event.target)
     }
 
-    return () => {
-      cleanupImages?.()
-    }
-  })
+    article.addEventListener('load', handleLoad, true)
+    article.querySelectorAll<HTMLImageElement>('.mdx-image-frame img').forEach((image) => {
+      if (image.complete && image.naturalWidth) showImage(image)
+    })
+    return {destroy: () => article.removeEventListener('load', handleLoad, true)}
+  }
 </script>
 
 <svelte:head>
@@ -330,12 +284,11 @@
   <link rel="canonical" href={data.canonicalURL} />
   <link rel="alternate" type="text/markdown" href={`${data.canonicalURL}.md`} />
   {@html jsonLdScript}
-  {@html viewTransitionStyle}
 </svelte:head>
 
 {#snippet metadata(isOutline: boolean = false)}
   <div class="metadata">
-    <span class="-ml-px inline-flex shrink-0" use:transition={`post-category-${data.slug}`}>
+    <span class="-ml-px inline-flex shrink-0">
       <Badge href={`/${data.category}`} class="no-underline!" variant="secondary" style={categoryBadgeStyle}
         >{getCategoryName(data.category)}</Badge
       >
@@ -345,7 +298,6 @@
       style={isOutline
         ? `--content: '${data.media ? `${data.media} · ` : ''}${data.author ? `${data.author} · ` : ''}${formattedDate}'`
         : null}
-      use:transition={`post-metadata-${data.slug}`}
     >
       {#if data.media}
         <a target="_blank" rel="nofollow noreferrer noopener" href={data.source}>
@@ -355,8 +307,8 @@
         <a target="_blank" rel="nofollow noreferrer noopener" href={data.authorURL}
           >{data.author}
         </a>&#8194;&middot;&#8194;
-      {/if}{#if typeof publishedDate === 'object'}
-        <time datetime={(publishedDate as Date).toISOString().split('T')[0]}>
+      {/if}{#if publishedDate instanceof Date}
+        <time datetime={publishedDate.toISOString().split('T')[0]}>
           {formattedDate}
         </time>
       {:else}
@@ -376,9 +328,9 @@
 {/snippet}
 
 {#if hasHero}
-  <div class={['hero bg', isAstr && 'astr']} use:transition={`post-image-${data.slug}`}>
-    {#if imageMobile}
-      <div class="hero-image-inner" use:manageHeroParallax>
+  <div class={['hero bg', isAstr && 'astr']}>
+    {#if heroImage}
+      <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} use:manageHeroParallax>
         {#if heroPreview}
           <svg width="0" height="0" class="absolute" aria-hidden="true">
             <filter id="hero-preview-blur" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -396,23 +348,21 @@
             loading="eager"
             decoding="async"
             draggable="false"
-            style:object-position={`center ${data.imageVerticalAlign ?? 50}%`}
           />
         {/if}
         {#key data.slug}
           <img
             class="hero-image-full opacity-100 transition-opacity"
             class:pixel-image={isPixelImage}
-            src={imageDesktop}
-            srcset={heroSrcset}
-            sizes={heroSrcset ? '100vw' : undefined}
+            sizes={heroImage.srcset ? '100vw' : undefined}
+            srcset={heroImage.srcset}
+            src={heroImage.src}
             alt=""
             aria-hidden="true"
             loading="eager"
             decoding="async"
             fetchpriority="high"
             draggable="false"
-            style:object-position={`center ${data.imageVerticalAlign ?? 50}%`}
             use:revealImage={!isPixelImage}
           />
         {/key}
@@ -426,13 +376,13 @@
   >
     <div>
       {#if isAstr}
-        <h1 class="astr-title mb-3!" aria-label={data.title} use:transition={`post-title-${data.slug}`}>
+        <h1 class="astr-title mb-3!" aria-label={data.title}>
           {#each Array.from(data.title) as character, index}
             <span aria-hidden="true" style:--astr-letter-index={index}>{character}</span>
           {/each}
         </h1>
       {:else}
-        <h1 class="mb-3!" use:transition={`post-title-${data.slug}`} style={`--content: '${data.title}'`}>
+        <h1 class="mb-3!" style={`--content: '${data.title}'`}>
           {data.title}
         </h1>
       {/if}
@@ -443,9 +393,9 @@
 
 <section class="flex lg:gap-6 xl:gap-12 2xl:gap-18">
   <div class="flex-1"></div>
-  <article use:randomizeAstrPreviews={isAstr}>
+  <article use:prepareArticle use:randomizeAstrPreviews={isAstr}>
     {#if !hasHero}
-      <h1 class="mb-3!" use:transition={`post-title-${data.slug}`}>{data.title}</h1>
+      <h1 class="mb-3!">{data.title}</h1>
       {@render metadata()}
     {/if}
 
@@ -457,7 +407,7 @@
 
     <MdxContent html={data.contentHtml} />
 
-    {#if isContainTwitter}
+    {#if hasTweets}
       <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     {/if}
     <LazyGiscus term={discussionTerm} />
@@ -475,16 +425,6 @@
 
 <style>
   @reference '#app.css';
-  @keyframes -global-zoom-in {
-    from {
-      opacity: var(--zoom-in-opacity);
-      height: 5.5rem;
-    }
-    to {
-      opacity: calc(1 - var(--zoom-in-opacity));
-      height: var(--hero-height);
-    }
-  }
   @keyframes hero-parallax {
     from {
       transform: translate3d(0, 0, 0);
@@ -514,6 +454,7 @@
     @apply absolute! inset-0 [print-color-adjust:exact];
   }
   .hero.bg {
+    view-transition-name: var(--post-image, post-image);
     @apply inner-b-border -z-10 h-(--hero-height) w-[calc(100vw-var(--scrollbar-width))] overflow-hidden print:h-[56.25vw];
     contain: paint;
   }
@@ -533,6 +474,7 @@
   }
   .hero.bg .hero-image-inner img {
     @apply absolute inset-0 block size-full object-cover;
+    object-position: center var(--image-y);
   }
   .hero-image-fallback {
     filter: url(#hero-preview-blur);
@@ -549,7 +491,14 @@
   .metadata {
     @apply flex flex-wrap items-center gap-x-2 gap-y-1;
   }
+  h1 {
+    view-transition-name: var(--post-title, post-title);
+  }
+  .metadata > span:first-child {
+    view-transition-name: var(--post-category, post-category);
+  }
   .metadata-content {
+    view-transition-name: var(--post-metadata, post-metadata);
     @apply relative min-w-0;
   }
   .hero.title > div .metadata-content a {

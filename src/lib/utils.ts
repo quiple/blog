@@ -5,6 +5,16 @@ export type WithoutChildren<T> = T extends {children?: any} ? Omit<T, 'children'
 export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {ref?: U | null}
 
+let dateFormatter: Intl.DateTimeFormat | undefined
+let dateTimeFormatter: Intl.DateTimeFormat | undefined
+
+export function formatPostDate(date: Date, includeTime = false) {
+  const formatter = includeTime
+    ? (dateTimeFormatter ??= new Intl.DateTimeFormat('ko-KR', {dateStyle: 'long', timeStyle: 'short'}))
+    : (dateFormatter ??= new Intl.DateTimeFormat('ko-KR', {dateStyle: 'long'}))
+  return formatter.format(date)
+}
+
 export function getCategoryName(category: string) {
   switch (category) {
     case 'patch':
@@ -42,10 +52,19 @@ export function getImageUrl(
   return `${baseUrl}/api/img/${encodedPath}${parts.length ? `?${parts.join('&')}` : ''}`
 }
 
+export function getResponsiveImage(path: string, width: number, widths: readonly number[]) {
+  const url = getImageUrl(path)
+  return {
+    src: `${url}?w=${width}`,
+    srcset: widths.map((w) => `${url}?w=${w} ${w}w`).join(', '),
+  }
+}
+
 // Keep the entire frame for the hero. Only the list crops this preview to a square with object-fit.
 export function getPostThumbnail(path: string, isPixelImage = false) {
   if (isPixelImage) return {src: getImageUrl(path, {original: true}), srcset: undefined}
 
-  const src = getImageUrl(path, {h: 88})
-  return {src, srcset: `${src} 1x, ${getImageUrl(path, {h: 176})} 2x`}
+  const url = getImageUrl(path)
+  const src = `${url}?h=88`
+  return {src, srcset: `${src} 1x, ${url}?h=176 2x`}
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import TextAlignStartIcon from '@lucide/svelte/icons/text-align-start'
-  import {afterNavigate, pushState} from '$app/navigation'
+  import {afterNavigate, goto} from '$app/navigation'
   import {onMount} from 'svelte'
   import type {Snippet} from 'svelte'
 
@@ -32,11 +32,9 @@
   let enabled = $state(false)
   let headings = $state.raw<Heading[]>([])
   let activeIds = $state<string[]>([])
-  let railItems = $state.raw<RailItem[]>([])
   let railPath = $state('')
   let railLength = $state(0)
-  let railStops = $state<Record<string, RailStop>>({})
-  let railElement = $state<SVGPathElement | null>(null)
+  let railStops = $state.raw<Record<string, RailStop>>({})
   let tocList = $state<HTMLUListElement | null>(null)
   const sameHeadings = (next: Heading[]) =>
     next.length === headings.length &&
@@ -48,13 +46,12 @@
         heading.level === headings[index]?.level,
     )
 
-  const ensureId = (element: HTMLElement, index: number, usedIds: Set<string>) => {
+  const ensureId = (element: HTMLElement, text: string, index: number, usedIds: Set<string>) => {
     let id = element.id
 
     if (!id) {
       const base =
-        element.innerText
-          .trim()
+        text
           .toLowerCase()
           .replace(/\s+/g, '-')
           .replace(/[^a-z0-9가-힣-]/g, '')
@@ -64,7 +61,7 @@
 
       let suffix = 2
 
-      while (usedIds.has(id) || (document.getElementById(id) && document.getElementById(id) !== element)) {
+      while (usedIds.has(id) || document.getElementById(id)) {
         id = `${base}-${suffix++}`
       }
       element.id = id
@@ -86,15 +83,13 @@
     }
 
     const usedIds = new Set<string>()
-    const elements = Array.from(
-      root.querySelectorAll('h2:not(.toc-exclude):not(.sr-only), h3:not(.toc-exclude):not(.sr-only)'),
-    ) as HTMLElement[]
-    const next = elements.map((element, index) => ({
-      id: ensureId(element, index, usedIds),
-      text: element.innerText.trim(),
-      level: Number(element.tagName.slice(1)),
-      element,
-    }))
+    const elements = root.querySelectorAll<HTMLElement>(
+      'h2:not(.toc-exclude):not(.sr-only), h3:not(.toc-exclude):not(.sr-only)',
+    )
+    const next = Array.from(elements, (element, index) => {
+      const text = element.innerText.trim()
+      return {id: ensureId(element, text, index, usedIds), text, level: Number(element.tagName.slice(1)), element}
+    })
 
     if (!sameHeadings(next)) headings = next
   }
@@ -132,17 +127,17 @@
     let disposed = false
     let headingTops: number[] = []
     let previousItems: RailItem[] = []
+    const firstLevel = minLevel
+    const rows = list.children
 
     activeIds = []
-    railItems = []
+    railStops = {}
+    railLength = 0
     railPath = ''
 
     const sameIds = (next: string[]) =>
       next.length === activeIds.length && next.every((id, index) => id === activeIds[index])
-    const hasPendingComponents = () =>
-      (Array.from(root.querySelectorAll('[data-mdx-component]')) as HTMLElement[]).some(
-        (placeholder) => !placeholder.hasChildNodes(),
-      )
+    const hasPendingComponents = () => root.querySelector('[data-mdx-component]:empty') !== null
 
     const updateActive = () => {
       activeFrame = 0
@@ -179,20 +174,18 @@
     const measureRail = () => {
       layoutFrame = 0
 
-      const rows = Array.from(list.querySelectorAll<HTMLElement>('li[data-toc-id]'))
-
       if (rows.length !== currentHeadings.length) return
 
       const listRect = list.getBoundingClientRect()
-      const minLevel = Math.min(...currentHeadings.map(({level}) => level))
+      const scrollY = window.scrollY
 
-      headingTops = currentHeadings.map(({element}) => element.getBoundingClientRect().top + window.scrollY)
+      headingTops = currentHeadings.map(({element}) => element.getBoundingClientRect().top + scrollY)
 
-      const nextItems = rows.map((row, index) => {
+      const nextItems = Array.from(rows, (row, index) => {
         const rect = row.getBoundingClientRect()
         return {
           id: currentHeadings[index].id,
-          x: RAIL_X + (currentHeadings[index].level - minLevel) * LEVEL_OFFSET,
+          x: RAIL_X + (currentHeadings[index].level - firstLevel) * LEVEL_OFFSET,
           top: rect.top - listRect.top + RAIL_INSET,
           bottom: rect.bottom - listRect.top - RAIL_INSET,
         }
@@ -217,28 +210,33 @@
 
       previousItems = nextItems
 
+      // Vertical segments have a known length. Only measure a curve when the heading level changes.
+      const stops: Record<string, RailStop> = Object.create(null)
       let path = ''
-      const first = nextItems[0]
-
-      if (first) {
-        path = `M ${first.x} ${first.top} L ${first.x} ${first.bottom}`
-        for (let index = 1; index < nextItems.length; index++) {
-          const previous = nextItems[index - 1]
-          const current = nextItems[index]
-
-          if (previous.x === current.x) {
-            path += ` L ${current.x} ${current.bottom}`
-          } else {
-            const middle = (previous.bottom + current.top) / 2
-            path += ` C ${previous.x} ${middle}, ${current.x} ${middle}, ${current.x} ${current.top}`
-            path += ` L ${current.x} ${current.bottom}`
-          }
+      let length = 0
+      let curve: SVGPathElement | undefined
+      for (const [index, item] of nextItems.entries()) {
+        const previous = nextItems[index - 1]
+        if (!previous) {
+          path = `M ${item.x} ${item.top}`
+        } else if (previous.x === item.x) {
+          length += item.top - previous.bottom
+        } else {
+          const middle = (previous.bottom + item.top) / 2
+          const bend = `C ${previous.x} ${middle}, ${item.x} ${middle}, ${item.x} ${item.top}`
+          curve ??= document.createElementNS('http://www.w3.org/2000/svg', 'path')
+          curve.setAttribute('d', `M ${previous.x} ${previous.bottom} ${bend}`)
+          length += curve.getTotalLength()
+          path += ` ${bend}`
         }
+        const start = length
+        length += item.bottom - item.top
+        stops[item.id] = {start, end: length}
+        path += ` L ${item.x} ${item.bottom}`
       }
-
-      railItems = nextItems
+      railStops = stops
+      railLength = length
       railPath = path
-      scheduleActive()
     }
 
     const scheduleLayout = () => {
@@ -301,46 +299,6 @@
     }
   })
 
-  $effect(() => {
-    const path = railElement
-    const pathData = railPath
-    const items = railItems
-    if (!path || !pathData || items.length === 0) {
-      railLength = 0
-      railStops = {}
-      return
-    }
-
-    const frame = requestAnimationFrame(() => {
-      const length = path.getTotalLength()
-      const distanceAtY = (targetY: number) => {
-        let start = 0
-        let end = length
-
-        for (let index = 0; index < 24; index++) {
-          const middle = (start + end) / 2
-          if (path.getPointAtLength(middle).y < targetY) start = middle
-          else end = middle
-        }
-
-        return (start + end) / 2
-      }
-
-      railLength = length
-      railStops = Object.fromEntries(
-        items.map((item) => [
-          item.id,
-          {
-            start: distanceAtY(item.top),
-            end: distanceAtY(item.bottom),
-          },
-        ]),
-      )
-    })
-
-    return () => cancelAnimationFrame(frame)
-  })
-
   const minLevel = $derived(headings.length ? Math.min(...headings.map(({level}) => level)) : 2)
   const activeIdSet = $derived(new Set(activeIds))
   const activeRange = $derived.by(() => {
@@ -366,7 +324,6 @@
     <div class="relative">
       <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
         <path
-          bind:this={railElement}
           d={railPath}
           fill="none"
           stroke="var(--border)"
@@ -401,14 +358,14 @@
                   ? 'text-primary hover:text-foreground'
                   : 'text-muted-foreground hover:text-foreground',
               ]}
-              onclick={(event) => {
+              onclick={async (event) => {
                 event.preventDefault()
 
                 const target = document.getElementById(heading.id)
 
                 if (!target) return
 
-                pushState(`#${heading.id}`, {})
+                await goto(`#${heading.id}`, {shallow: true})
                 target.scrollIntoView({behavior: 'smooth'})
               }}
             >

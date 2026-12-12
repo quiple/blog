@@ -411,6 +411,49 @@
   mix-blend-mode: normal;
 }
 
+/* Keep unrelated posts separate when following a link inside an article. */
+:root.switching-posts {
+  --post-title: previous-post-title;
+  --post-category: previous-post-category;
+  --post-metadata: previous-post-metadata;
+  --post-image: previous-post-image;
+}
+
+::view-transition-group(post-title),
+::view-transition-group(post-metadata) {
+  z-index: 10;
+}
+::view-transition-group(post-category) {
+  z-index: 20;
+}
+
+::view-transition-group(post-image) {
+  --image-from: 5.5rem;
+  --image-to: var(--hero-height);
+}
+:root:has(.transitioning-post)::view-transition-group(post-image) {
+  --image-from: var(--hero-height);
+  --image-to: 5.5rem;
+}
+:root:has(.hero.bg, .transitioning-post)::view-transition-old(post-image) {
+  --image-opacity: 1;
+  animation-name: post-image;
+}
+::view-transition-new(post-image) {
+  --image-opacity: 0;
+  animation-name: post-image;
+}
+@keyframes post-image {
+  from {
+    opacity: var(--image-opacity);
+    height: var(--image-from);
+  }
+  to {
+    opacity: calc(1 - var(--image-opacity));
+    height: var(--image-to);
+  }
+}
+
 @utility post-list-item {
   @apply hover-bg-muted -mr-2 -ml-3.25 flex flex-col rounded-[1rem] py-2 pr-2 pl-3.25 before:rounded-[1rem];
 }

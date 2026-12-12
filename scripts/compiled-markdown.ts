@@ -20,7 +20,7 @@ import {parseRenderedLanguageTemplate} from '../src/lib/language-template.ts'
 import {generateDescription, processTitle} from '../src/lib/markdown.ts'
 import {mdxHandlers, preprocessMdx} from '../src/lib/mdx.ts'
 import remarkRuby from '../src/lib/remark-ruby.ts'
-import {getImageUrl} from '../src/lib/utils.ts'
+import {getResponsiveImage} from '../src/lib/utils.ts'
 import {cn} from 'cn'
 
 const COMPILED_MARKDOWN_QUERY = '?compiled-post'
@@ -114,10 +114,6 @@ function imageFrameHtml({
   })}></span>`
 }
 
-function generateSrcSet(src: string) {
-  return IMAGE_WIDTHS.map((width) => `${getImageUrl(src, {w: width})} ${width}w`).join(', ')
-}
-
 function rehypeRubyLanguageTemplates() {
   return (tree: HastRoot) => {
     visit(tree, 'element', (node, _index, parent) => {
@@ -172,8 +168,7 @@ function rehypeImageSizes(isProduction: boolean) {
             type: 'element',
             tagName: 'img',
             properties: {
-              src: getImageUrl(srcClean, {w: 1344}),
-              srcset: generateSrcSet(srcClean),
+              ...getResponsiveImage(srcClean, 1344, IMAGE_WIDTHS),
               sizes: loading === 'lazy' ? `auto, ${DEFAULT_SIZES}` : DEFAULT_SIZES,
               alt: imageProperties.alt,
               width,
@@ -207,19 +202,15 @@ function figure() {
 
       const data = node.data || (node.data = {})
       const attributes = node.attributes || {}
-      const srcClean = attributes.src?.replace('\\_', '_') || ''
-      const src = getImageUrl(srcClean, {w: 1344})
-      const srcset = generateSrcSet(srcClean)
-      const sizes = attributes.sizes || DEFAULT_SIZES
       const id = attributes.id
       const className = attributes.class ?? ''
-      const sizeInfo = imageSizeMap[srcClean]
-      const widthValue = attributes.width || sizeInfo?.width || ''
-      const heightValue = attributes.height || sizeInfo?.height || ''
-
       let content = ''
 
       if (node.name === 'figure') {
+        const srcClean = attributes.src?.replace('\\_', '_') || ''
+        const sizeInfo = imageSizeMap[srcClean]
+        const widthValue = attributes.width || sizeInfo?.width
+        const heightValue = attributes.height || sizeInfo?.height
         const hasWidthClass = widthClassRegex.test(className)
         const maxHeight = className.match(maxHeightClassRegex)?.[1]
         const hasHeightClass = Boolean(maxHeight)
@@ -232,9 +223,8 @@ function figure() {
           : `not-prose mx-auto block max-w-full ${hasHeightClass ? 'w-fit' : 'w-full'}`
 
         content = imageFrameHtml({
-          src,
-          srcset,
-          sizes,
+          ...getResponsiveImage(srcClean, 1344, IMAGE_WIDTHS),
+          sizes: attributes.sizes || DEFAULT_SIZES,
           alt: attributes.alt ?? '',
           width: widthValue || undefined,
           height: heightValue || undefined,

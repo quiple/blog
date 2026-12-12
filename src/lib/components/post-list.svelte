@@ -1,95 +1,36 @@
 <script lang="ts">
   import {navigating} from '$app/state'
+  import PostPagination from '#lib/components/post-pagination.svelte'
   import {Badge} from '#lib/components/ui/badge/index.js'
   import {Skeleton} from '#lib/components/ui/skeleton/index.js'
-  import type {NavigationLike} from '#lib/navigation.js'
+  import {POSTS_PER_PAGE} from '#lib/constants.js'
   import type {ListedPost} from '#lib/server/cache.js'
-  import {getCategoryName, getPostThumbnail} from '#lib/utils.js'
-  import type {setupViewTransition} from '#lib/view-transition.js'
-  import type {Action} from 'svelte/action'
+  import {formatPostDate, getCategoryName, getPostThumbnail} from '#lib/utils.js'
 
   let {
     posts,
-    isPagination,
-    transition,
+    currentPage,
+    totalPages,
+    searchQuery,
     showCategory = true,
   }: {
     posts: ListedPost[]
-    isPagination: (navigation: NavigationLike) => boolean
-    transition: ReturnType<typeof setupViewTransition>['transition']
+    currentPage: number
+    totalPages: number
+    searchQuery?: string
     showCategory?: boolean
   } = $props()
 
-  const dateFormatter = new Intl.DateTimeFormat('ko-KR', {dateStyle: 'long'})
-  const paginationSkeletons = Array.from({length: 15})
+  const isPagination = $derived(navigating.from && navigating.from.url.pathname === navigating.to?.url.pathname)
 
-  function postTransition(slug: string, part: 'category' | 'title' | 'image' | 'metadata') {
-    return {
-      name: `post-${part}-${slug}`,
-      shouldApply: ({navigation}: {navigation: NavigationLike}) =>
-        !isPagination(navigation) && navigation.to?.params?.slug === slug,
-      applyImmediately: ({navigation}: {navigation: NavigationLike}) =>
-        !isPagination(navigation) && navigation.from?.params?.slug === slug,
-    }
-  }
-
-  const transitionStyles = $derived.by(() => {
-    const rules = posts
-      .filter((post) => post.image)
-      .map(
-        ({slug}) => `
-          ::view-transition-group(post-title-${slug}),
-          ::view-transition-group(post-metadata-${slug}) { z-index: 10; }
-          ::view-transition-group(post-category-${slug}) { z-index: 20; }
-          ::view-transition-old(post-image-${slug}) { --zoom-out-opacity: 1; animation-name: zoom-out; }
-          ::view-transition-new(post-image-${slug}) { --zoom-out-opacity: 0; animation-name: zoom-out; }
-        `,
-      )
-      .join('')
-
-    return rules ? `<style>${rules}</style>` : ''
-  })
-
-  const lazyImage: Action<HTMLImageElement, string> = (node, src) => {
-    let timeoutId: ReturnType<typeof setTimeout>
-
-    function handleLoad() {
+  function revealThumbnail(node: HTMLImageElement) {
+    const show = () => {
       node.classList.remove('opacity-0')
-      node.parentElement?.classList.remove('animate-pulse')
-
-      // Remove bg-muted after transition completes to prevent color mixing if image has transparency
-      timeoutId = setTimeout(() => {
-        node.parentElement?.classList.remove('bg-muted')
-      }, 500)
+      node.parentElement?.classList.remove('animate-pulse', 'bg-muted')
     }
 
-    function initLoad(url: string) {
-      clearTimeout(timeoutId)
-      node.src = url
-      // If already cached and loaded
-      if (node.complete && node.naturalWidth !== 0) {
-        handleLoad()
-      } else {
-        node.onload = handleLoad
-      }
-    }
-
-    initLoad(src)
-
-    return {
-      update(newSrc) {
-        if (newSrc !== src) {
-          src = newSrc
-          node.classList.add('opacity-0')
-          node.parentElement?.classList.add('animate-pulse', 'bg-muted')
-          initLoad(src)
-        }
-      },
-      destroy() {
-        clearTimeout(timeoutId)
-        node.onload = null
-      },
-    }
+    if (node.complete && node.naturalWidth) show()
+    else node.addEventListener('load', show, {once: true})
   }
 </script>
 
@@ -114,13 +55,13 @@
   </li>
 {/snippet}
 
-<ul class="relative z-10 flex flex-col gap-1" use:transition={'post-list'}>
-  {#if navigating && isPagination(navigating)}
-    {#each paginationSkeletons as _}
+<ul class="relative z-10 flex flex-col gap-1" style:view-transition-name="post-list">
+  {#if isPagination}
+    {#each {length: POSTS_PER_PAGE} as _}
       {@render skeletonItem()}
     {/each}
   {:else}
-    {#each posts as post}
+    {#each posts as post (post.relativeURL)}
       {@const displayDate =
         post.origDate instanceof Date ? post.origDate : new Date(`${post.origDate ?? post.pubDate}+09:00`)}
       <li>
@@ -129,22 +70,20 @@
             <div class="grow">
               <div class="mb-1 flex items-center gap-1">
                 {#if showCategory}
-                  <div class="-ml-px flex shrink-0 items-center" use:transition={postTransition(post.slug, 'category')}>
+                  <div class="category -ml-px flex shrink-0 items-center">
                     <Badge variant="secondary" class="bg-zinc-950/5 dark:bg-zinc-50/9"
                       >{getCategoryName(post.category)}</Badge
                     >
                   </div>
                 {/if}
-                <strong class="line-clamp-1 grow break-all" use:transition={postTransition(post.slug, 'title')}
-                  >{post.title}</strong
-                >
+                <strong class="line-clamp-1 grow break-all">{post.title}</strong>
               </div>
               <p class="mb-1 line-clamp-3 text-sm text-chart-4 dark:text-chart-1">{post.description}</p>
             </div>
             {#if post.image}
               {@const isPixelImage = post.imageType === 'pixel'}
               {@const thumbnail = getPostThumbnail(post.image, isPixelImage)}
-              <div class="img animate-pulse bg-muted" use:transition={postTransition(post.slug, 'image')}>
+              <div class="img animate-pulse bg-muted">
                 <img
                   alt=""
                   width="88"
@@ -155,7 +94,7 @@
                   ]}
                   srcset={thumbnail.srcset}
                   src={thumbnail.src}
-                  use:lazyImage={thumbnail.src}
+                  use:revealThumbnail
                   loading="lazy"
                   decoding="async"
                 />
@@ -163,9 +102,9 @@
             {/if}
           </div>
           <div class="mt-px flex items-start justify-between gap-2">
-            <small class="text-muted-foreground" use:transition={postTransition(post.slug, 'metadata')}>
+            <small class="text-muted-foreground">
               {#if post.media}
-                {post.media}&#8194;&middot;&#8194;{/if}{dateFormatter.format(displayDate)}
+                {post.media}&#8194;&middot;&#8194;{/if}{formatPostDate(displayDate)}
             </small>
           </div>
         </a>
@@ -174,12 +113,14 @@
   {/if}
 </ul>
 
-{@html transitionStyles}
+<PostPagination {currentPage} {totalPages} {searchQuery} />
 
 <style>
   @reference '#app.css';
   .list-item .img {
-    @apply relative size-22 shrink-0 overflow-hidden rounded-md bg-cover bg-center shadow-xs;
+    @apply relative size-22 shrink-0 overflow-hidden rounded-md shadow-xs;
+    /* Keep the placeholder under transparent images until the fade completes. */
+    transition: background-color 0s 500ms;
   }
   .list-item .img.animate-pulse {
     box-shadow: none;
@@ -188,14 +129,16 @@
     @apply rounded-[inherit] inner-border;
   }
 
-  @keyframes -global-zoom-out {
-    from {
-      opacity: var(--zoom-out-opacity);
-      height: var(--hero-height);
-    }
-    to {
-      opacity: calc(1 - var(--zoom-out-opacity));
-      height: 5.5rem;
-    }
+  .list-item:global(.transitioning-post) .category {
+    view-transition-name: post-category;
+  }
+  .list-item:global(.transitioning-post) strong {
+    view-transition-name: post-title;
+  }
+  .list-item:global(.transitioning-post) .img {
+    view-transition-name: post-image;
+  }
+  .list-item:global(.transitioning-post) small {
+    view-transition-name: post-metadata;
   }
 </style>

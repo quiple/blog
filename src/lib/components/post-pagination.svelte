@@ -2,48 +2,36 @@
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import MoreHorizontalIcon from '@lucide/svelte/icons/more-horizontal'
+  import {goto} from '$app/navigation'
   import {Button} from '#lib/components/ui/button/index.js'
 
-  type PageItem = {type: 'page'; value: number; key: string} | {type: 'ellipsis'; key: string}
+  function getPageItems(page: number, total: number) {
+    if (total < 9) return Array.from({length: total}, (_, i) => i + 1)
 
-  function getPageItems(page: number, totalPages: number, siblingCount = 2): PageItem[] {
-    const pagesToShow = new Set([1, totalPages])
-    const firstItemWithSiblings = 3 + siblingCount
-    const lastItemWithSiblings = totalPages - 2 - siblingCount
-
-    if (firstItemWithSiblings > lastItemWithSiblings) {
-      for (let value = 2; value <= totalPages - 1; value++) pagesToShow.add(value)
-    } else if (page < firstItemWithSiblings) {
-      for (let value = 2; value <= Math.min(firstItemWithSiblings, totalPages); value++) pagesToShow.add(value)
-    } else if (page > lastItemWithSiblings) {
-      for (let value = totalPages - 1; value >= Math.max(lastItemWithSiblings, 2); value--) pagesToShow.add(value)
-    } else {
-      for (let value = Math.max(page - siblingCount, 2); value <= Math.min(page + siblingCount, totalPages); value++) {
-        pagesToShow.add(value)
-      }
-    }
-
-    const items: PageItem[] = []
-    let lastPage = 0
-    for (const value of [...pagesToShow].sort((a, b) => a - b)) {
-      if (value - lastPage > 1) items.push({type: 'ellipsis', key: `ellipsis-${lastPage}`})
-      items.push({type: 'page', value, key: `page-${value}`})
-      lastPage = value
-    }
+    const first = page < 5 ? 2 : page > total - 4 ? total - 4 : page - 2
+    const last = page < 5 ? 5 : page > total - 4 ? total - 1 : page + 2
+    const items: (number | 'left' | 'right')[] = [1]
+    if (first > 2) items.push('left')
+    for (let i = first; i <= last; i++) items.push(i)
+    if (last < total - 1) items.push('right')
+    items.push(total)
     return items
   }
 
   let {
-    totalPages,
-    perPage,
     currentPage,
-    onPageChange,
+    totalPages,
+    searchQuery,
   }: {
-    totalPages: number
-    perPage: number
     currentPage: number
-    onPageChange: (page: number) => void
+    totalPages: number
+    searchQuery?: string
   } = $props()
+
+  function onPageChange(page: number) {
+    window.scrollTo(0, 0)
+    goto(searchQuery ? `?q=${encodeURIComponent(searchQuery)}&p=${page}` : `?p=${page}`)
+  }
 
   const pages = $derived(getPageItems(currentPage, totalPages))
 </script>
@@ -63,9 +51,9 @@
           <span>이전</span>
         </Button>
       </li>
-      {#each pages as page (page.key)}
+      {#each pages as page (page)}
         <li>
-          {#if page.type === 'ellipsis'}
+          {#if typeof page !== 'number'}
             <span class="flex size-8 items-center justify-center" aria-hidden="true">
               <MoreHorizontalIcon class="size-4" />
               <span class="sr-only">생략된 페이지</span>
@@ -73,13 +61,13 @@
           {:else}
             <Button
               size="icon"
-              variant={currentPage === page.value ? 'outline' : 'ghost'}
-              class={currentPage === page.value ? 'pointer-events-none' : undefined}
-              aria-label={`${page.value}페이지로 이동`}
-              aria-current={currentPage === page.value ? 'page' : undefined}
-              onclick={() => onPageChange(page.value)}
+              variant={currentPage === page ? 'outline' : 'ghost'}
+              class={currentPage === page ? 'pointer-events-none' : undefined}
+              aria-label={`${page}페이지로 이동`}
+              aria-current={currentPage === page ? 'page' : undefined}
+              onclick={() => onPageChange(page)}
             >
-              {page.value}
+              {page}
             </Button>
           {/if}
         </li>

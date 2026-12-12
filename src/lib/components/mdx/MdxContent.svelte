@@ -36,31 +36,24 @@
 
   $effect(() => {
     if (!container) return
+    const placeholders = container.querySelectorAll<HTMLElement>('[data-mdx-component]')
+    if (!placeholders.length) return
+
     let cancelled = false
     const mountedComponents: ReturnType<typeof mount>[] = []
-    const placeholders = [...container.querySelectorAll<HTMLElement>('[data-mdx-component]')]
 
     async function mountComponents() {
-      const names = [
-        ...new Set(placeholders.map((element) => element.dataset.mdxComponent).filter(Boolean)),
-      ] as string[]
-      const loadedComponents = new Map(
-        await Promise.all(
-          names.map(async (name) => {
-            const promise = loadComponent(name)
-            return [name, promise ? await promise : undefined] as const
-          }),
-        ),
+      const components = await Promise.all(
+        Array.from(placeholders, (el) => loadComponent(el.dataset.mdxComponent ?? '')),
       )
       if (cancelled) return
 
-      for (const el of placeholders) {
-        const name = el.dataset.mdxComponent
-        if (!name) continue
-
-        const Component = loadedComponents.get(name)
+      for (const [index, el] of placeholders.entries()) {
+        const Component = components[index]
         if (!Component) {
-          console.warn(`[MDX] Unknown component: "${name}". Register it in src/lib/components/mdx/MdxContent.svelte`)
+          console.warn(
+            `[MDX] Unknown component: "${el.dataset.mdxComponent}". Register it in src/lib/components/mdx/MdxContent.svelte`,
+          )
           continue
         }
 
