@@ -380,6 +380,13 @@
     {#if imageMobile}
       <div class="hero-image-inner" use:manageHeroParallax>
         {#if heroPreview}
+          <svg width="0" height="0" class="absolute" aria-hidden="true">
+            <filter id="hero-preview-blur" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="8" edgeMode="duplicate" />
+              <!-- Preserve the edges without zooming in when the browser ignores edgeMode. -->
+              <feComposite in2="SourceGraphic" operator="atop" />
+            </filter>
+          </svg>
           <img
             class="hero-image-fallback"
             srcset={heroPreview.srcset}
@@ -526,6 +533,9 @@
   }
   .hero.bg .hero-image-inner img {
     @apply absolute inset-0 block size-full object-cover;
+  }
+  .hero-image-fallback {
+    filter: url(#hero-preview-blur);
   }
   .hero.title {
     @apply top-(--header-height) z-10 mx-auto flex h-[calc(var(--hero-height)-var(--header-height))] w-[calc(36rem+2rem)] max-w-full items-end justify-center px-4 sm:w-[calc(36rem+4rem)] sm:px-8 md:top-0 md:left-1/2 md:mx-0 md:h-(--hero-height) md:w-xl md:-translate-x-1/2 md:px-0 md:2xl:w-2xl print:h-[calc(56.25vw-var(--header-height))] print:md:h-[56.25vw];
