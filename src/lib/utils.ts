@@ -41,3 +41,11 @@ export function getImageUrl(
 
   return `${baseUrl}/api/img/${encodedPath}${parts.length ? `?${parts.join('&')}` : ''}`
 }
+
+// Keep the entire frame for the hero. Only the list crops this preview to a square with object-fit.
+export function getPostThumbnail(path: string, isPixelImage = false) {
+  if (isPixelImage) return {src: getImageUrl(path, {original: true}), srcset: undefined}
+
+  const src = getImageUrl(path, {h: 88})
+  return {src, srcset: `${src} 1x, ${getImageUrl(path, {h: 176})} 2x`}
+}

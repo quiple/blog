@@ -9,7 +9,7 @@
   import {GA_PATCH_POST} from '#lib/constants.js'
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
   import {astrPreviewTextPools} from '#lib/astr-preview-texts.js'
-  import {getCategoryName, getImageUrl} from '#lib/utils.js'
+  import {getCategoryName, getImageUrl, getPostThumbnail} from '#lib/utils.js'
   import {mode} from 'mode-watcher'
   import type {Action} from 'svelte/action'
   import type {PageProps} from './$types'
@@ -17,7 +17,7 @@
   import 'remark-github-alerts/styles/github-colors-dark-class.css'
   import 'remark-github-alerts/styles/github-base.css'
   import Toc from '#lib/components/mdx/Toc.svelte'
-  import {setupViewTransition, takeTransitionThumbnail} from '#lib/view-transition.js'
+  import {setupViewTransition} from '#lib/view-transition.js'
 
   let {data}: PageProps = $props()
 
@@ -37,8 +37,7 @@
   const heroSrcset = $derived(
     isPixelImage ? undefined : `${imageMobile} 1280w, ${imageDesktop} 2560w, ${image4K} 3840w`,
   )
-  const thumbnail1x = $derived(data.image ? getImageUrl(data.image, isPixelImage ? {original: true} : {h: 88}) : '')
-  const thumbnail2x = $derived(data.image ? getImageUrl(data.image, isPixelImage ? {original: true} : {h: 176}) : '')
+  const heroPreview = $derived(data.image && !isPixelImage ? getPostThumbnail(data.image) : undefined)
   const hasHero = $derived(Boolean(imageMobile) || isAstr)
   const heroForeground = $derived(isAstr ? '#fff' : `#${data.imageForeground?.toString() ?? '09090b'}`)
   const outlineColor = $derived(data.outline ? `#${data.outline.toString()}` : undefined)
@@ -142,17 +141,7 @@
     const releaseLayer = () => node.style.removeProperty('will-change')
     // Only SPA navigation needs a crossfade; the initial hero must paint without hydration.
     const viewTransition = animate ? document.activeViewTransition : undefined
-    let thumbnail = viewTransition ? takeTransitionThumbnail(viewTransition) : undefined
-    const releaseThumbnail = () => {
-      thumbnail?.remove()
-      thumbnail = undefined
-    }
     if (viewTransition) node.classList.replace('opacity-100', 'opacity-0')
-    if (thumbnail) {
-      thumbnail.style.objectPosition = node.style.objectPosition
-      node.parentElement?.prepend(thumbnail)
-      void fallback?.decode().then(releaseThumbnail, () => {})
-    }
 
     const reveal = async () => {
       if (!animate) {
@@ -182,10 +171,7 @@
         }
         // The decoded full image now covers the preview. Stop carrying both
         // full-viewport image surfaces through the parallax animation.
-        if (!cancelled) {
-          if (fallback) fallback.style.visibility = 'hidden'
-          releaseThumbnail()
-        }
+        if (!cancelled && fallback) fallback.style.visibility = 'hidden'
       } finally {
         releaseLayer()
       }
@@ -196,7 +182,6 @@
       destroy() {
         cancelled = true
         if (fallback) fallback.style.removeProperty('visibility')
-        releaseThumbnail()
         releaseLayer()
       },
     }
@@ -394,11 +379,11 @@
   <div class={['hero bg', isAstr && 'astr']} use:transition={`post-image-${data.slug}`}>
     {#if imageMobile}
       <div class="hero-image-inner" use:manageHeroParallax>
-        {#if !isPixelImage}
+        {#if heroPreview}
           <img
             class="hero-image-fallback"
-            src={thumbnail1x}
-            srcset={`${thumbnail1x} 1x, ${thumbnail2x} 2x`}
+            srcset={heroPreview.srcset}
+            src={heroPreview.src}
             alt=""
             aria-hidden="true"
             loading="eager"
@@ -539,8 +524,7 @@
       animation-range: 0 var(--hero-height);
     }
   }
-  .hero.bg .hero-image-inner img,
-  .hero.bg .hero-image-inner > :global(canvas) {
+  .hero.bg .hero-image-inner img {
     @apply absolute inset-0 block size-full object-cover;
   }
   .hero.title {

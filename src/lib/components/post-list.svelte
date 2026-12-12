@@ -4,7 +4,7 @@
   import {Skeleton} from '#lib/components/ui/skeleton/index.js'
   import type {NavigationLike} from '#lib/navigation.js'
   import type {ListedPost} from '#lib/server/cache.js'
-  import {getCategoryName, getImageUrl} from '#lib/utils.js'
+  import {getCategoryName, getPostThumbnail} from '#lib/utils.js'
   import type {setupViewTransition} from '#lib/view-transition.js'
   import type {Action} from 'svelte/action'
 
@@ -143,8 +143,7 @@
             </div>
             {#if post.image}
               {@const isPixelImage = post.imageType === 'pixel'}
-              {@const src1x = getImageUrl(post.image, isPixelImage ? {original: true} : {w: 88, h: 88, fit: 'cover'})}
-              {@const src2x = getImageUrl(post.image, isPixelImage ? {original: true} : {w: 176, h: 176, fit: 'cover'})}
+              {@const thumbnail = getPostThumbnail(post.image, isPixelImage)}
               <div class="img animate-pulse bg-muted" use:transition={postTransition(post.slug, 'image')}>
                 <img
                   alt=""
@@ -154,10 +153,9 @@
                     'absolute inset-0 size-full object-cover opacity-0 transition-opacity',
                     isPixelImage && 'pixel-image',
                   ]}
-                  src={src1x}
-                  use:lazyImage={src1x}
-                  srcset={isPixelImage ? undefined : `${src1x} 1x, ${src2x} 2x`}
-                  data-post-thumbnail={isPixelImage ? undefined : post.relativeURL}
+                  srcset={thumbnail.srcset}
+                  src={thumbnail.src}
+                  use:lazyImage={thumbnail.src}
                   loading="lazy"
                   decoding="async"
                 />
