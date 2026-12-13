@@ -1,0 +1,13 @@
+diff --git a/internal/ingest/ingest.go b/internal/ingest/ingest.go
+index 124ae43..83e19d8 100644
+--- a/internal/ingest/ingest.go
++++ b/internal/ingest/ingest.go
+@@ -11,0 +12 @@ import (
++	"os"
+@@ -208 +209,5 @@ func ClientIP(r *http.Request, trustProxy bool) netip.Addr {
+-		for _, hdr := range []string{"CF-Connecting-IP", "X-Real-IP", "X-Forwarded-For"} {
++		headers := []string{"CF-Connecting-IP", "X-Real-IP", "X-Forwarded-For"}
++		if os.Getenv("FLY_APP_NAME") != "" {
++			headers = []string{"Fly-Client-IP"}
++		}
++		for _, hdr := range headers {

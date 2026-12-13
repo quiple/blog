@@ -1,0 +1,32 @@
+# Build from tinytraffic v0.3.3 after applying fly-client-ip.patch with git apply --unidiff-zero.
+app = "quiple-stats"
+primary_region = "nrt"
+kill_signal = "SIGTERM"
+kill_timeout = 15
+
+[env]
+  TT_ADDR = "0.0.0.0:8080"
+  TT_DATA_DIR = "/data"
+  TT_MEMORY_LIMIT = "256MB"
+  TT_TRUST_PROXY = "true"
+
+[mounts]
+  source = "tinytraffic_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+
+[[http_service.checks]]
+  method = "GET"
+  path = "/healthz"
+  grace_period = "15s"
+  interval = "30s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
