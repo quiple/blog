@@ -127,7 +127,7 @@ lines:
         pr: 더
         time: [39, 39.16]
       - text: 'dew '
-        pr: 듀
+        pr: 두
         time: [39.16, 39.48]
       - text: drops
         pr: 드롭스
