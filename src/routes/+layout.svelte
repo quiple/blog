@@ -56,6 +56,9 @@
   main :global(section) :global(article) :global(figure) {
     @apply mx-auto flex w-fit max-w-full min-w-0 flex-col items-start [blockquote_&]:mx-0;
   }
+  main :global(section) :global(article) :global(figure:has(> .twitter-tweet)) {
+    @apply w-full max-w-[550px];
+  }
   main :global(section) :global(article) :global(figure > figcaption) {
     @apply w-full max-w-full min-w-0;
   }
