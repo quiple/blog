@@ -18,6 +18,7 @@
   let downloadUrl = $state('')
   let failed = $state(false)
   let worker: Worker | undefined
+  let trackedDownloadUrl = ''
 
   function release() {
     worker?.terminate()
@@ -31,6 +32,12 @@
     progress = undefined
     failed = true
     status = message
+  }
+
+  function trackDownload() {
+    if (!downloadUrl || trackedDownloadUrl === downloadUrl) return
+    trackedDownloadUrl = downloadUrl
+    window.tinytraffic?.('GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND 한국어 패치 적용 후 저장')
   }
 
   function chooseFile(event: Event & {currentTarget: HTMLInputElement}) {
@@ -84,7 +91,11 @@
       원본 ISO 선택
     </Button>
     {#if downloadUrl}
-      <Button href={downloadUrl} download="GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND.iso">
+      <Button
+        href={downloadUrl}
+        download="GA 예술과 아트 디자인 클래스 Slapstick WONDERLAND.iso"
+        onclick={trackDownload}
+      >
         <Download aria-hidden="true" />
         한국어판 ISO 저장
       </Button>
