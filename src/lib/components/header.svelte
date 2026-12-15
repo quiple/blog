@@ -228,7 +228,7 @@
           align="end"
           preventScroll={false}
           onOpenAutoFocus={onMenuOpenAutoFocus}
-          class={['[--bits-floating-anchor-width:auto]', hasMenuSearch && 'header-menu-with-search']}
+          class="header-dropdown [--bits-floating-anchor-width:auto]"
         >
           {#if hasMenuSearch}
             <div class="relative m-(--header-menu-search-margin) flex items-center">
@@ -312,7 +312,7 @@
   header.hero :global(.menu) {
     @apply hover:border-white/15 hover:bg-white/15 hover:text-(--hero-foreground) aria-expanded:border-white/15 aria-expanded:bg-white/15 aria-expanded:text-(--hero-foreground);
   }
-  :global(.header-menu-with-search) {
+  :global(.header-dropdown) {
     --header-menu-padding: --spacing(1);
     --header-menu-search-margin: --spacing(1.5);
     @apply control-corners-4/lg;
