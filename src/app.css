@@ -482,5 +482,19 @@
 }
 
 @utility post-list-item {
-  @apply hover-bg-muted -mr-2 -ml-3.25 flex flex-col rounded-[1rem] py-2 pr-2 pl-3.25 before:rounded-[1rem];
+  --post-list-inset: --spacing(2);
+  --post-list-radius: 1rem;
+  @apply hover-bg-muted -mr-2 -ml-3.25 flex flex-col py-(--post-list-inset) pr-(--post-list-inset) pl-3.25;
+  border-radius: var(--post-list-radius);
+  corner-shape: squircle;
+
+  &::before {
+    border-radius: inherit;
+    corner-shape: inherit;
+  }
+
+  @supports (corner-shape: squircle) {
+    /* Balance the old round profiles while sharing a centre with the thumbnail. */
+    --post-list-radius: 1.63rem;
+  }
 }
