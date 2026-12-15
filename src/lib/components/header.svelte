@@ -23,6 +23,7 @@
   let query = $state('')
   let inputElement = $state<HTMLInputElement | null>(null)
   let menuOpen = $state(false)
+  let hasMenuSearch = $derived(page.url.pathname !== '/search')
   let fontFamilyMode = $state<'theme' | 'system'>('theme')
   let overrideTimer: ReturnType<typeof setTimeout> | undefined
   const fontFamilyStorageKey = 'font-family'
@@ -87,7 +88,7 @@
   }
 
   const onMenuOpenAutoFocus = (event: Event) => {
-    if (page.url.pathname === '/search') return
+    if (!hasMenuSearch) return
 
     event.preventDefault()
     requestAnimationFrame(() => inputElement?.focus({preventScroll: true}))
@@ -227,10 +228,10 @@
           align="end"
           preventScroll={false}
           onOpenAutoFocus={onMenuOpenAutoFocus}
-          class="[--bits-floating-anchor-width:auto]"
+          class={['[--bits-floating-anchor-width:auto]', hasMenuSearch && 'header-menu-with-search']}
         >
-          {#if page.url.pathname !== '/search'}
-            <div class="relative m-1.5 flex items-center">
+          {#if hasMenuSearch}
+            <div class="relative m-(--header-menu-search-margin) flex items-center">
               <Search class="absolute left-2 size-4" />
               <Input
                 type="search"
@@ -310,6 +311,15 @@
   }
   header.hero :global(.menu) {
     @apply hover:border-white/15 hover:bg-white/15 hover:text-(--hero-foreground) aria-expanded:border-white/15 aria-expanded:bg-white/15 aria-expanded:text-(--hero-foreground);
+  }
+  :global(.header-menu-with-search) {
+    --header-menu-padding: --spacing(1);
+    --header-menu-search-margin: --spacing(1.5);
+    @apply control-corners-4/lg;
+    padding: var(--header-menu-padding);
+    border-radius: calc(
+      var(--control-radius, var(--radius-lg)) + var(--header-menu-padding) + var(--header-menu-search-margin)
+    );
   }
   header.hero .logo,
   header.hero :global(.menu),
