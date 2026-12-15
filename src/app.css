@@ -270,11 +270,13 @@
 }
 
 @utility squircle-* {
-  border-radius: --value(--radius-*);
+  --squircle-radius: --value(--radius-*, [length]);
+  border-radius: var(--squircle-radius);
 
   @supports (corner-shape: squircle) {
     /* Match the round corner's 45-degree point. */
-    border-radius: calc(--value(--radius-*) * 1.84);
+    --squircle-radius: calc(--value(--radius-*, [length]) * 1.84);
+    --squircle-radius: calc(--value(--radius-*, [length]) * --modifier([number]));
     corner-shape: squircle;
   }
 }
@@ -483,18 +485,12 @@
 
 @utility post-list-item {
   --post-list-inset: --spacing(2);
-  --post-list-radius: 1rem;
-  @apply hover-bg-muted -mr-2 -ml-3.25 flex flex-col py-(--post-list-inset) pr-(--post-list-inset) pl-3.25;
-  border-radius: var(--post-list-radius);
-  corner-shape: squircle;
+  --post-list-thumbnail-radius: calc(var(--squircle-radius) - var(--post-list-inset));
+  /* Balance the old round profiles while sharing a centre with the thumbnail. */
+  @apply hover-bg-muted -mr-2 -ml-3.25 flex flex-col squircle-[1rem]/[1.63] py-(--post-list-inset) pr-(--post-list-inset) pl-3.25;
 
   &::before {
     border-radius: inherit;
     corner-shape: inherit;
-  }
-
-  @supports (corner-shape: squircle) {
-    /* Balance the old round profiles while sharing a centre with the thumbnail. */
-    --post-list-radius: 1.63rem;
   }
 }

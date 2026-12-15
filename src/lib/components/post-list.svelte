@@ -118,9 +118,7 @@
 <style>
   @reference '#app.css';
   .list-item :global(.img) {
-    @apply relative size-22 shrink-0 overflow-hidden shadow-xs;
-    border-radius: calc(var(--post-list-radius) - var(--post-list-inset));
-    corner-shape: squircle;
+    @apply relative size-22 shrink-0 overflow-hidden squircle-[length:var(--post-list-thumbnail-radius)]/[1] shadow-xs;
     /* Keep the placeholder under transparent images until the fade completes. */
     transition: background-color 0s 500ms;
   }
