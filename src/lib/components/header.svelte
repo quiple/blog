@@ -309,7 +309,7 @@
     @apply text-(--hero-foreground);
   }
   header.hero :global(.menu) {
-    @apply hover:border-white/10 hover:bg-white/10 hover:text-(--hero-foreground) aria-expanded:border-white/10 aria-expanded:bg-white/10 aria-expanded:text-(--hero-foreground);
+    @apply hover:border-white/15 hover:bg-white/15 hover:text-(--hero-foreground) aria-expanded:border-white/15 aria-expanded:bg-white/15 aria-expanded:text-(--hero-foreground);
   }
   header.hero .logo,
   header.hero :global(.menu),
