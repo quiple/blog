@@ -214,7 +214,7 @@
             <Button
               {...props}
               class="menu"
-              size="icon"
+              size="icon-lg"
               variant="ghost"
               aria-label="메뉴"
               style={`--svg-outline: url("${menu}")`}
@@ -390,7 +390,7 @@
     @apply invisible -my-1 line-clamp-2 w-[calc((100%-36px-1rem-36rem)/2-1.5rem)] leading-5.5 font-bold text-pretty break-keep opacity-0 transition-all lg:visible lg:opacity-100 2xl:w-[calc((100%-36px-1rem-42rem)/2-1.5rem)];
   }
   header section :global(.menu) {
-    @apply pointer-events-auto relative size-9 before:mask-size-[24px] print:hidden;
+    @apply pointer-events-auto relative before:mask-size-[24px] print:hidden;
   }
   header section .logo,
   header section :global(.menu) {

@@ -269,6 +269,32 @@
   @apply container mx-auto w-full px-4 sm:px-8 md:px-12 lg:px-16;
 }
 
+@utility squircle-* {
+  border-radius: --value(--radius-*);
+
+  @supports (corner-shape: squircle) {
+    /* Match the round corner's 45-degree point. */
+    border-radius: calc(--value(--radius-*) * 1.84);
+    corner-shape: squircle;
+  }
+}
+
+@utility control-corners-* {
+  border-radius: --modifier(--radius-*, [length]);
+  corner-shape: superellipse(1.2);
+
+  @supports (corner-shape: squircle) and (opacity: calc(1px / 1px)) {
+    &:not(:where([data-slot='button-group'] *)) {
+      --control-radius: --spacing(--value(number));
+      --control-round-radius: --modifier(--radius-*, [length]);
+      /* Match the round corner's diagonal cut at the larger radius. */
+      --control-corner-cut: calc(0.2928932188 * var(--control-round-radius) / var(--control-radius));
+      border-radius: var(--control-radius);
+      corner-shape: superellipse(log(calc(-0.6931471806 / log(1 - var(--control-corner-cut))), 2));
+    }
+  }
+}
+
 @utility inner-border {
   @apply outline -outline-offset-1 outline-foreground/13 dark:outline-foreground/10.5;
 }

@@ -289,9 +289,9 @@
 {#snippet metadata(isOutline: boolean = false)}
   <div class="metadata">
     <span class="-ml-px inline-flex shrink-0">
-      <Badge href={`/${data.category}`} class="no-underline!" variant="secondary" style={categoryBadgeStyle}
-        >{getCategoryName(data.category)}</Badge
-      >
+      <Badge href={`/${data.category}`} class="no-underline!" variant="secondary" style={categoryBadgeStyle}>
+        {getCategoryName(data.category)}
+      </Badge>
     </span>
     <span
       class="metadata-content"
@@ -304,8 +304,8 @@
           {data.media}
         </a>&#8194;&middot;&#8194;
       {/if}{#if data.author}
-        <a target="_blank" rel="nofollow noreferrer noopener" href={data.authorURL}
-          >{data.author}
+        <a target="_blank" rel="nofollow noreferrer noopener" href={data.authorURL}>
+          {data.author}
         </a>&#8194;&middot;&#8194;
       {/if}{#if publishedDate instanceof Date}
         <time datetime={publishedDate.toISOString().split('T')[0]}>
@@ -564,7 +564,7 @@
   }
 
   :global(.mdx-image-frame) {
-    @apply relative block overflow-hidden rounded-lg;
+    @apply relative block overflow-hidden squircle-lg;
     content-visibility: auto;
     contain-intrinsic-size: auto 24rem;
   }

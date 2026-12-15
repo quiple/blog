@@ -168,7 +168,7 @@
     class="group block h-full outline-none"
     style="perspective: 1000px;"
   >
-    <div use:tilt class="card-dynamic h-full rounded-xl border bg-card">
+    <div use:tilt class="card-dynamic h-full squircle-xl border bg-card">
       <Card.Root
         class="flex h-full flex-col border-none bg-transparent shadow-none group-focus-visible:ring-2 group-focus-visible:ring-ring"
       >

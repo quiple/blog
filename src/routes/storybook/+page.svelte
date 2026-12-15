@@ -79,7 +79,7 @@
 
     <div class="grid gap-4 md:grid-cols-2">
       {#each japaneseWeights as japaneseWeight}
-        <section aria-labelledby={`line-seed-weight-${japaneseWeight.value}`} class="min-w-0 rounded-xl border">
+        <section aria-labelledby={`line-seed-weight-${japaneseWeight.value}`} class="min-w-0 squircle-xl border">
           <div class="border-b px-4 py-3">
             <h3 id={`line-seed-weight-${japaneseWeight.value}`} class="font-bold">
               LINE Seed JP {japaneseWeight.value}
@@ -93,9 +93,9 @@
                   <p class="mb-2 font-mono text-xs text-muted-foreground">Astr {weight}</p>
                   <p class="leading-relaxed whitespace-nowrap" style:font-size={`${comparisonSize}px`}>
                     <span class="astr-sample" lang="ko" style:font-weight={weight}>{astrSample}</span>
-                    <span class="line-seed-sample" lang="ja" style:font-weight={japaneseWeight.value}
-                      >{japaneseSample}</span
-                    >
+                    <span class="line-seed-sample" lang="ja" style:font-weight={japaneseWeight.value}>
+                      {japaneseSample}
+                    </span>
                   </p>
                 </div>
               {/each}

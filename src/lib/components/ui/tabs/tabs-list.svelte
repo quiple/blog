@@ -6,7 +6,7 @@
     variants: {
       variant: {
         default:
-          'cn-tabs-list-variant-default items-stretch rounded-(--tabs-list-radius) bg-muted [--tabs-list-radius:var(--radius-lg)] [--tabs-trigger-radius:calc(var(--tabs-list-radius)-var(--tabs-list-padding))]',
+          'cn-tabs-list-variant-default items-stretch rounded-(--tabs-list-radius) bg-muted [--tabs-list-radius:var(--radius-lg)] [--tabs-trigger-radius:calc(var(--control-radius,var(--tabs-list-radius))-var(--tabs-list-padding))] group-data-horizontal/tabs:control-corners-4/lg',
         line: 'cn-tabs-list-variant-line items-center gap-1 rounded-none bg-transparent [--tabs-trigger-radius:var(--radius-md)]',
       },
     },

@@ -50,7 +50,7 @@
       bind:value={searchInput}
       oninput={handleSearch}
       onkeydown={handleKeydown}
-      class="z-50 h-12 bg-background pl-11 text-lg md:text-xl dark:bg-card"
+      class="z-50 h-12 control-corners-6/lg bg-background pl-11 text-lg md:text-xl dark:bg-card"
       autofocus
     />
   </div>
