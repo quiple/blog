@@ -10,7 +10,7 @@ pubDate: 2026-04-22T14:22
 ::figure{src="photo/IMG_2392.HEIC"}
 
 :::figure{src="photo/IMG_2393.HEIC"}
-인천국제공항에 주기한 티웨이항공 TW241편 HL8306기. 포켓몬스터 컬래버레이션 '피카츄제트 TW' 도장이다.
+인천국제공항에 주기된 티웨이항공 TW241편 HL8306기. 포켓몬스터 컬래버레이션 '피카츄제트 TW' 도장이다.
 :::
 
 ::figure{src="photo/IMG_2396.HEIC"}
