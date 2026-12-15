@@ -36,7 +36,7 @@
 
 {#snippet skeletonItem()}
   <li>
-    <div class="pointer-events-none! post-list-item list-item py-2">
+    <div class="pointer-events-none! post-list-item list-item">
       <div class="flex gap-4">
         <div class="grow">
           <Skeleton class="mt-1 mb-2 h-4 w-3/5" />
@@ -46,7 +46,7 @@
             <Skeleton class="h-3.5 w-5/6" />
           </div>
         </div>
-        <Skeleton class="img size-22" />
+        <Skeleton class="img" />
       </div>
       <div class="mt-px flex items-start justify-between gap-2">
         <Skeleton class="my-[3.2px] h-[12.8px] w-1/4" />
@@ -71,9 +71,9 @@
               <div class="mb-1 flex items-center gap-1">
                 {#if showCategory}
                   <div class="category -ml-px flex shrink-0 items-center">
-                    <Badge variant="secondary" class="bg-zinc-950/5 dark:bg-zinc-50/9"
-                      >{getCategoryName(post.category)}</Badge
-                    >
+                    <Badge variant="secondary" class="bg-zinc-950/5 dark:bg-zinc-50/9">
+                      {getCategoryName(post.category)}
+                    </Badge>
                   </div>
                 {/if}
                 <strong class="line-clamp-1 grow break-all">{post.title}</strong>
@@ -117,12 +117,14 @@
 
 <style>
   @reference '#app.css';
-  .list-item .img {
-    @apply relative size-22 shrink-0 overflow-hidden rounded-md shadow-xs;
+  .list-item :global(.img) {
+    @apply relative size-22 shrink-0 overflow-hidden shadow-xs;
+    border-radius: calc(var(--post-list-radius) - var(--post-list-inset));
+    corner-shape: squircle;
     /* Keep the placeholder under transparent images until the fade completes. */
     transition: background-color 0s 500ms;
   }
-  .list-item .img.animate-pulse {
+  .list-item :global(.img.animate-pulse) {
     box-shadow: none;
   }
   .list-item .img > img {
