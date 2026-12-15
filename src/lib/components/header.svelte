@@ -308,9 +308,8 @@
   header.title-hidden {
     @apply text-(--hero-foreground);
   }
-  header.hero :global(Button),
-  header.title-hidden :global(Button) {
-    @apply hover:bg-(--hero-foreground)/5 hover:text-(--hero-foreground);
+  header.hero :global(.menu) {
+    @apply hover:border-white/10 hover:bg-white/10 hover:text-(--hero-foreground) aria-expanded:border-white/10 aria-expanded:bg-white/10 aria-expanded:text-(--hero-foreground);
   }
   header.hero .logo,
   header.hero :global(.menu),
