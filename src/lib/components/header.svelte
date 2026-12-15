@@ -231,7 +231,7 @@
           class="header-dropdown [--bits-floating-anchor-width:auto]"
         >
           {#if hasMenuSearch}
-            <div class="relative m-(--header-menu-search-margin) flex items-center">
+            <div class="relative m-(--header-menu-item-padding) flex items-center">
               <Search class="absolute left-2 size-4" />
               <Input
                 type="search"
@@ -248,7 +248,7 @@
           <DropdownMenu.Item onclick={() => goto('/lyric')}>가사 번역</DropdownMenu.Item>
           <DropdownMenu.Item onclick={() => goto('/font-generator')}>비트맵 폰트 이미지 생성기</DropdownMenu.Item>
           <DropdownMenu.Separator />
-          <div class="flex items-center justify-between px-1.5 py-1 text-sm">
+          <div class="header-menu-setting">
             색상 테마
             <Tabs.Root value={userPrefersMode.current ?? 'system'}>
               <Tabs.List>
@@ -282,7 +282,7 @@
               </Tabs.List>
             </Tabs.Root>
           </div>
-          <div class="flex items-center justify-between px-1.5 py-1 text-sm">
+          <div class="header-menu-setting">
             폰트 패밀리
             <Tabs.Root value={fontFamilyMode}>
               <Tabs.List>
@@ -314,12 +314,39 @@
   }
   :global(.header-dropdown) {
     --header-menu-padding: --spacing(1);
-    --header-menu-search-margin: --spacing(1.5);
+    --header-menu-item-padding: --spacing(1.5);
+    --header-menu-radius: calc(
+      var(--control-radius, var(--radius-lg)) + var(--header-menu-padding) + var(--header-menu-item-padding)
+    );
     @apply control-corners-4/lg;
     padding: var(--header-menu-padding);
-    border-radius: calc(
-      var(--control-radius, var(--radius-lg)) + var(--header-menu-padding) + var(--header-menu-search-margin)
-    );
+    border-radius: var(--header-menu-radius);
+  }
+  :global(.header-dropdown > [data-slot='dropdown-menu-item']:first-child) {
+    --menu-item-top-radius: calc(var(--header-menu-radius) - var(--header-menu-padding));
+    /* Leave room for both radii so the browser does not scale the corners down. */
+    min-height: calc(var(--menu-item-top-radius) + var(--radius-md));
+    border-top-left-radius: var(--menu-item-top-radius);
+    border-top-right-radius: var(--menu-item-top-radius);
+    corner-top-left-shape: inherit;
+    corner-top-right-shape: inherit;
+  }
+  .header-menu-setting {
+    @apply flex items-center justify-between px-(--header-menu-item-padding) py-(--header-menu-padding) text-sm;
+  }
+  .header-menu-setting:last-child {
+    --menu-corner-offset: calc(var(--header-menu-item-padding) - var(--header-menu-padding));
+  }
+  .header-menu-setting:last-child :global([data-slot='tabs-list']) {
+    --menu-corner-radius: var(--control-radius, var(--tabs-list-radius));
+  }
+  .header-menu-setting:last-child :global([data-slot='tabs-trigger']:last-child) {
+    --menu-corner-radius: var(--tabs-trigger-radius);
+  }
+  .header-menu-setting:last-child :global(:is([data-slot='tabs-list'], [data-slot='tabs-trigger']:last-child)) {
+    /* The right inset is larger than the bottom inset. Split the vertical radius to fit the control. */
+    border-top-right-radius: var(--menu-corner-radius) calc(var(--menu-corner-radius) - var(--menu-corner-offset));
+    border-bottom-right-radius: var(--menu-corner-radius) calc(var(--menu-corner-radius) + var(--menu-corner-offset));
   }
   header.hero .logo,
   header.hero :global(.menu),
