@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @plugin '@tailwindcss/typography';
+@plugin '../scripts/rounded-corners.ts';
 
 @custom-variant dark {
   @media not print {
