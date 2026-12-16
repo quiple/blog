@@ -184,8 +184,8 @@
     return entry
       ? entry.group === entry.label
         ? entry.label
-        : `${entry.group} – ${entry.label}`
-      : '한글 완성자 – 2,350자'
+        : `${entry.group} — ${entry.label}`
+      : '한글 완성자 — 2,350자'
   })
 
   // ── State ───────────────────────────────────────────────────────────
@@ -722,8 +722,10 @@
           2,350자: <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/KSC/KSX1001.TXT"
             target="_blank"
-            rel="noopener noreferrer">KS X 1001</a
-          >의 모든 한글 완성자.
+            rel="noopener noreferrer"
+          >
+            KS X 1001
+          </a>의 모든 한글 완성자.
         </li>
         <li>
           2,355자: KS X 1001의 모든 한글 완성자에
@@ -731,9 +733,9 @@
           5자가 추가된 집합.
         </li>
         <li>
-          2,780자: <a href="https://github.com/adobe-type-tools/Adobe-KR" target="_blank" rel="noopener noreferrer"
-            >Adobe-KR-0</a
-          >의 모든 한글 완성자. KS X 1001의 2,350자를 포함합니다.
+          2,780자: <a href="https://github.com/adobe-type-tools/Adobe-KR" target="_blank" rel="noopener noreferrer">
+            Adobe-KR-0
+          </a>의 모든 한글 완성자. KS X 1001의 2,350자를 포함합니다.
         </li>
         <li>
           4,358자: Adobe-KR-0과 Adobe-KR-1의 모든 한글 완성자. KS X 1001,
@@ -745,13 +747,17 @@
           <a
             href="https://www.unicode.org/L2/L2018/18011-info-kps9566-2011.pdf"
             target="_blank"
-            rel="noopener noreferrer">KPS 9566</a
-          >,
+            rel="noopener noreferrer"
+          >
+            KPS 9566
+          </a>,
           <a
             href="https://ccjktype.fonts.adobe.com/wp-content/uploads/2014/12/gb12052-uni.txt"
             target="_blank"
-            rel="noopener noreferrer">GB/T 12052</a
-          >의 모든 한글 완성자를 포함합니다.
+            rel="noopener noreferrer"
+          >
+            GB/T 12052
+          </a>의 모든 한글 완성자를 포함합니다.
         </li>
         <li>11,172자: 현대 한글의 모든 완성자.</li>
       </ul>
@@ -761,23 +767,28 @@
           KS 4,888자: <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/KSC/KSX1001.TXT"
             target="_blank"
-            rel="noopener noreferrer">KS X 1001</a
-          >의 모든 한자.
+            rel="noopener noreferrer"
+          >
+            KS X 1001
+          </a>의 모든 한자.
         </li>
         <li>
           JIS 2,965자: <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/JIS0208.TXT"
             target="_blank"
-            rel="noopener noreferrer">JIS X 0208</a
-          >의 제1수준 한자.
+            rel="noopener noreferrer"
+          >
+            JIS X 0208
+          </a>의 제1수준 한자.
         </li>
         <li>JIS 6,355자: JIS X 0208의 제1·제2수준 한자.</li>
       </ul>
       <h2>Adobe-KR</h2>
       <ul>
         <li>
-          <a href="https://github.com/adobe-type-tools/Adobe-KR" target="_blank" rel="noopener noreferrer">Adobe-KR-9</a
-          >의 유니코드 문자 중 선택한 보충까지의 문자. 앞선 보충을 모두 포함하며 보충 6은 제외합니다.
+          <a href="https://github.com/adobe-type-tools/Adobe-KR" target="_blank" rel="noopener noreferrer">
+            Adobe-KR-9
+          </a>의 유니코드 문자 중 선택한 보충까지의 문자. 앞선 보충을 모두 포함하며 보충 6은 제외합니다.
         </li>
         <li>같은 문자에 대응하는 글리프 변형이나 유니코드 문자로 표현할 수 없는 글리프는 별도로 포함하지 않습니다.</li>
       </ul>
@@ -792,8 +803,10 @@
           Shift_JIS: <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/JIS0201.TXT"
             target="_blank"
-            rel="noopener noreferrer">JIS X 0201</a
-          >과 JIS X 0208을 포함하는 문자 집합. 로마자와 기호 등을 포함합니다.
+            rel="noopener noreferrer"
+          >
+            JIS X 0201
+          </a>과 JIS X 0208을 포함하는 문자 집합. 로마자와 기호 등을 포함합니다.
         </li>
         <li>제1수준 한자만 포함: Shift_JIS에서 JIS X 0208의 제2수준 한자 3,390자를 제외한 문자 집합.</li>
       </ul>
