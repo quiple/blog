@@ -19,7 +19,7 @@ export const load: PageServerLoad = ({params, url}) => {
   )
   const {currentPage, totalPages} = page
   const categoryName = getCategoryName(params.category)
-  const title = `${categoryName}${currentPage > 1 ? ` – ${currentPage}페이지` : ''} — quiple`
+  const title = `${categoryName}${currentPage > 1 ? ` — ${currentPage}페이지` : ''} — quiple`
 
   return {
     categoryName,
