@@ -1,6 +1,6 @@
 <script lang="ts">
   import GitHubDownloadButton from '#lib/components/github-download-button.svelte'
-  import LazyGiscus from '#lib/components/lazy-giscus.svelte'
+  import Giscus from '#lib/components/giscus.svelte'
   import MdxContent from '#lib/components/mdx/MdxContent.svelte'
   import {Badge} from '#lib/components/ui/badge/index.js'
   import * as Tooltip from '#lib/components/ui/tooltip/index.js'
@@ -410,7 +410,9 @@
     {#if hasTweets}
       <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     {/if}
-    <LazyGiscus term={discussionTerm} />
+    {#key data.relativeURL}
+      <Giscus term={discussionTerm} />
+    {/key}
   </article>
   <div class="flex-1">
     <Toc title="목차" selector="article">

@@ -1,4 +1,10 @@
-@import url('https://cdn.jsdelivr.net/npm/@quiple/aster@1/fonts/webfonts/astr.css');
+@font-face {
+  font-family: Astr;
+  font-style: normal;
+  font-weight: 200 600;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@quiple/aster@1/fonts/webfonts/Astr[opsz,wght].woff2') format('woff2-variations');
+}
 
 @font-face {
   font-family: LINE Seed JP;
@@ -28,6 +34,7 @@
   --control-height: 2rem;
   --control-max-radius: calc(var(--control-height) / 2);
   --button-radius: 0.5rem;
+  --avatar-indent: 38px;
   font-feature-settings: var(--default-font-feature-settings);
 }
 
@@ -81,31 +88,27 @@ body {
     }
   }
 
-  .gsc-timeline {
-    .gsc-comment {
-      .gsc-reply-box {
-        padding: .75rem 0 0 38px;
-        button {
-          background-color: var(--secondary);
-          color: var(--secondary-foreground);
-          --button-radius: var(--radius);
-          padding: 4px 10px !important;
+  .gsc-timeline .gsc-comment .gsc-reply-box {
+    padding: .75rem 0 0 var(--avatar-indent);
+    button {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      --button-radius: var(--radius);
+      padding: 4px 10px !important;
 
-          @supports (corner-shape: squircle) {
-            --button-radius: var(--control-max-radius);
-            --button-corner-shape: superellipse(1.78);
-          }
-        }
+      @supports (corner-shape: squircle) {
+        --button-radius: var(--control-max-radius);
+        --button-corner-shape: superellipse(1.78);
       }
     }
   }
 }
 
-.gsc-comment-header {
+:is(.gsc-comment-header, .gsc-reply-content) {
   padding: 0;
 }
 .gsc-reply-header {
-  padding: 5px 0 5px 0;
+  padding: 5px 0;
   margin: 0;
 }
 
@@ -129,9 +132,8 @@ body {
   }
 }
 
-.gsc-comment-content,
-.gsc-reply {
-  padding: 0 0 0 38px;
+:is(.gsc-comment-content, .gsc-reply) {
+  padding: 0 0 0 var(--avatar-indent);
 }
 .gsc-reply {
   padding-bottom: .5rem;
@@ -140,8 +142,7 @@ body {
   }
 }
 
-.gsc-comment-footer,
-.gsc-reply-footer {
+:is(.gsc-comment-footer, .gsc-reply-footer, .gsc-comment-box-textarea-extras) {
   display: none;
 }
 
@@ -165,7 +166,7 @@ body {
   }
 
   .gsc-comment & {
-    margin: .75rem 0 0 38px;
+    margin: .75rem 0 0 var(--avatar-indent);
   }
 
   :is(.gsc-comment-box-tabs, .gsc-comment-box-bottom) {
@@ -249,18 +250,8 @@ button.link-secondary {
   text-decoration: none;
 }
 
-.gsc-comment-box-textarea-extras {
-  display: none;
-}
-
-.gsc-comment-content,
-.gsc-reply-content {
-  p {
-    margin-bottom: .75em;
-  }
-}
-.gsc-reply-content {
-  padding: 0;
+:is(.gsc-comment-content, .gsc-reply-content) p {
+  margin-bottom: .75em;
 }
 
 #__next .gsc-comment > .rounded-md,

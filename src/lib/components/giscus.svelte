@@ -1,49 +1,71 @@
 <script lang="ts">
   import Giscus from '@giscus/svelte'
-  import {onMount} from 'svelte'
   import {mode} from 'mode-watcher'
 
   let {term}: {term?: string} = $props()
-  let fontFamilyMode = $state<'theme' | 'system'>('theme')
+  let visible = $state(false)
+  let systemFont = $state(false)
+  const theme = $derived(
+    `https://quiple.dev/giscus/${mode.current === 'dark' ? 'dark' : 'light'}${systemFont ? '-system' : ''}.css`,
+  )
 
-  onMount(() => {
+  function loadWhenNear(container: HTMLDivElement) {
     const root = document.documentElement
-    const updateFontFamilyMode = () => {
-      fontFamilyMode = root.dataset.fontFamily === 'system' ? 'system' : 'theme'
+    let fontObserver: MutationObserver | undefined
+
+    function show() {
+      const updateFont = () => (systemFont = root.dataset.fontFamily === 'system')
+      updateFont()
+      fontObserver = new MutationObserver(updateFont)
+      fontObserver.observe(root, {attributeFilter: ['data-font-family']})
+      visible = true
     }
 
-    updateFontFamilyMode()
+    let stopWaiting: () => void
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return
+          observer.disconnect()
+          show()
+        },
+        {rootMargin: '800px 0px'},
+      )
+      observer.observe(container)
+      stopWaiting = () => {
+        observer.disconnect()
+        observer.takeRecords()
+      }
+    } else {
+      const timer = setTimeout(show, 1200)
+      stopWaiting = () => clearTimeout(timer)
+    }
 
-    const observer = new MutationObserver(updateFontFamilyMode)
-    observer.observe(root, {
-      attributes: true,
-      attributeFilter: ['data-font-family'],
-    })
-
-    return () => observer.disconnect()
-  })
-
-  const theme = $derived.by(() => {
-    const color = mode.current === 'dark' ? 'dark' : 'light'
-    const font = fontFamilyMode === 'system' ? '-system' : ''
-    return `https://quiple.dev/giscus/${color}${font}.css`
-  })
+    return () => {
+      stopWaiting()
+      fontObserver?.disconnect()
+    }
+  }
 </script>
 
-<Giscus
-  id="comments"
-  repo="quiple/quiple.dev-comments"
-  repoId="R_kgDOSFIVTQ"
-  category="Announcements"
-  categoryId="DIC_kwDOSFIVTc4C7DcS"
-  mapping={term ? 'specific' : 'pathname'}
-  term={term ?? ''}
-  reactionsEnabled="0"
-  emitMetadata="0"
-  inputPosition="bottom"
-  {theme}
-  lang="ko"
-/>
+<div {@attach loadWhenNear}>
+  {#if visible}
+    <Giscus
+      id="comments"
+      repo="quiple/quiple.dev-comments"
+      repoId="R_kgDOSFIVTQ"
+      category="Announcements"
+      categoryId="DIC_kwDOSFIVTc4C7DcS"
+      mapping={term ? 'specific' : 'pathname'}
+      term={term ?? ''}
+      reactionsEnabled="0"
+      emitMetadata="0"
+      inputPosition="bottom"
+      {theme}
+      lang="ko"
+    />
+  {/if}
+</div>
 
 <style>
   @reference '#app.css';
