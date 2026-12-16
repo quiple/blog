@@ -1,15 +1,20 @@
 import {json} from '@sveltejs/kit'
-import {GISCUS_CATEGORY, GISCUS_REPO} from '#lib/constants.js'
+import {GISCUS_CATEGORY, GISCUS_DISCUSSION_NUMBERS, GISCUS_REPO} from '#lib/constants.js'
 import type {RequestHandler} from './$types'
 
 type Discussion = {
+  number: number
   title: string
   html_url: string
   comments: number
   category: {name: string}
 }
 
+const termsByNumber = new Map(Object.entries(GISCUS_DISCUSSION_NUMBERS).map(([term, number]) => [number, term]))
+
 async function resolveCount(term: string, matches: Discussion[], signal: AbortSignal) {
+  const discussionNumber = GISCUS_DISCUSSION_NUMBERS[term]
+  if (discussionNumber !== undefined) return matches.find(({number}) => number === discussionNumber)?.comments ?? null
   if (matches.length === 1) return matches[0].comments
 
   // Match the widget's choice when multiple discussions have the same title.
@@ -32,7 +37,7 @@ async function resolveCount(term: string, matches: Discussion[], signal: AbortSi
 }
 
 async function getCommentCounts() {
-  const discussions = new Map<string, Discussion[]>()
+  const discussions = new Map<string, Discussion[]>(Object.keys(GISCUS_DISCUSSION_NUMBERS).map((term) => [term, []]))
   const signal = AbortSignal.timeout(6000)
   const url = new URL(`https://api.github.com/repos/${GISCUS_REPO}/discussions?per_page=100`)
   for (let page = 1; ; page++) {
@@ -50,9 +55,10 @@ async function getCommentCounts() {
       if (typeof entry.title !== 'string' || !Number.isSafeInteger(entry.comments) || entry.comments < 0) {
         throw new Error('Invalid GitHub discussion count')
       }
-      const matches = discussions.get(entry.title)
+      const term = termsByNumber.get(entry.number) ?? entry.title
+      const matches = discussions.get(term)
       if (matches) matches.push(entry)
-      else discussions.set(entry.title, [entry])
+      else discussions.set(term, [entry])
     }
     if (!response.headers.get('link')?.includes('rel="next"')) break
   }

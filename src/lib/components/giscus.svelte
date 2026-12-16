@@ -1,11 +1,13 @@
 <script lang="ts">
   import Giscus from '@giscus/svelte'
-  import {GISCUS_CATEGORY, GISCUS_REPO} from '#lib/constants.js'
+  import {getGiscusTerm, GISCUS_CATEGORY, GISCUS_DISCUSSION_NUMBERS, GISCUS_REPO} from '#lib/constants.js'
   import {mode} from 'mode-watcher'
 
-  let {term}: {term?: string} = $props()
+  let {pathname}: {pathname: string} = $props()
   let visible = $state(false)
   let systemFont = $state(false)
+  const term = $derived(getGiscusTerm(pathname))
+  const discussionNumber = $derived(GISCUS_DISCUSSION_NUMBERS[term])
   const theme = $derived(
     `https://quiple.dev/giscus/${mode.current === 'dark' ? 'dark' : 'light'}${systemFont ? '-system' : ''}.css`,
   )
@@ -57,8 +59,8 @@
       repoId="R_kgDOSFIVTQ"
       category={GISCUS_CATEGORY}
       categoryId="DIC_kwDOSFIVTc4C7DcS"
-      mapping={term ? 'specific' : 'pathname'}
-      term={term ?? ''}
+      mapping={discussionNumber === undefined ? 'specific' : 'number'}
+      term={discussionNumber?.toString() ?? term}
       reactionsEnabled="0"
       emitMetadata="0"
       inputPosition="bottom"

@@ -17,6 +17,12 @@ export const GA_PATCH_POST = {
 
 export const GISCUS_REPO = 'quiple/quiple.dev-comments'
 export const GISCUS_CATEGORY = 'Announcements'
+// Use confirmed discussion numbers for posts affected by GitHub search indexing.
+export const GISCUS_DISCUSSION_NUMBERS: Readonly<Partial<Record<string, number>>> = {
+  'article/netlab-cloba-u': 1,
+  'font/maruminya-hangul': 2,
+  'font/galmuri': 4,
+}
 
 export function getGiscusTerm(pathname: string) {
   return (pathname === GA_PATCH_POST.path ? GA_PATCH_POST.previousPath : pathname).slice(1)
