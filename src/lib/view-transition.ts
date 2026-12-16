@@ -1,7 +1,9 @@
 import {onNavigate, type OnNavigate} from '$app/navigation'
+import {imageReady} from '#lib/image-preview.js'
 
 const postRoute = '/[category]/[slug]'
 const listRoutes = new Set(['/', '/[category]', '/search'])
+let outgoingThumbnail: {pathname: string; image: HTMLImageElement} | undefined
 
 export function isLowPowerDevice() {
   const {deviceMemory, hardwareConcurrency} = navigator as Navigator & {deviceMemory?: number}
@@ -19,6 +21,21 @@ function shouldAnimate(navigation: OnNavigate) {
 
 function findPostLink(pathname: string) {
   return document.querySelector(`a.post-list-item[href="${CSS.escape(pathname)}"]`)
+}
+
+export function createTransitionThumbnail(pathname: string) {
+  if (outgoingThumbnail?.pathname !== pathname) return
+
+  const {image} = outgoingThumbnail
+  const canvas = document.createElement('canvas')
+  canvas.width = image.naturalWidth
+  canvas.height = image.naturalHeight
+  const context = canvas.getContext('2d')
+  if (!context) return
+
+  // Copy the decoded list image so the destination snapshot does not wait on a request.
+  context.drawImage(image, 0, 0)
+  return canvas
 }
 
 export function setupViewTransition() {
@@ -47,6 +64,10 @@ export function setupViewTransition() {
     return new Promise<void>((resolve) => {
       let returningLink: Element | null = null
       const transition = document.startViewTransition(async () => {
+        const thumbnail = outgoing?.querySelector<HTMLImageElement>('.img > img')
+        if (to && thumbnail && imageReady(thumbnail)) {
+          outgoingThumbnail = {pathname: to.url.pathname, image: thumbnail}
+        }
         outgoing?.classList.remove('transitioning-post')
         root.classList.remove('switching-posts')
         resolve()
@@ -60,6 +81,7 @@ export function setupViewTransition() {
       const cleanup = () => {
         if (clearPrevious !== cleanup) return
         clearPrevious = undefined
+        outgoingThumbnail = undefined
         returningLink?.classList.remove('transitioning-post')
         root.classList.remove('view-transition-fade-only', 'switching-posts')
       }
