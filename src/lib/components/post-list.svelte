@@ -28,7 +28,7 @@
 
   onMount(() => {
     const controller = new AbortController()
-    void fetch('/api/comment-counts', {signal: controller.signal})
+    void fetch('/api/comment-counts', {cache: 'no-store', signal: controller.signal})
       .then((response) => (response.ok ? response.json() : null))
       .then((counts) => (commentCounts = counts))
       .catch(() => {})

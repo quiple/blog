@@ -10,7 +10,28 @@ type Discussion = {
   category: {name: string}
 }
 
+type GiscusDiscussion = {
+  url: string
+  totalCommentCount: number
+  totalReplyCount: number
+  pageInfo: {hasNextPage: boolean; endCursor: string | null}
+}
+
+type CommentCounts = Record<string, number | null>
+
 const termsByNumber = new Map(Object.entries(GISCUS_DISCUSSION_NUMBERS).map(([term, number]) => [number, term]))
+
+async function getGiscusDiscussion(params: URLSearchParams, signal: AbortSignal) {
+  const url = new URL('https://giscus.app/api/discussions')
+  url.search = params.toString()
+  url.searchParams.set('repo', GISCUS_REPO)
+  url.searchParams.set('category', GISCUS_CATEGORY)
+  const response = await fetch(url, {signal})
+  if (!response.ok) throw new Error(`giscus returned ${response.status}`)
+  const {discussion} = (await response.json()) as {discussion?: GiscusDiscussion}
+  if (!discussion) throw new Error('Missing giscus discussion')
+  return discussion
+}
 
 async function resolveCount(term: string, matches: Discussion[], signal: AbortSignal) {
   const discussionNumber = GISCUS_DISCUSSION_NUMBERS[term]
@@ -18,19 +39,9 @@ async function resolveCount(term: string, matches: Discussion[], signal: AbortSi
   if (matches.length === 1) return matches[0].comments
 
   // Match the widget's choice when multiple discussions have the same title.
-  const url = new URL('https://giscus.app/api/discussions')
-  url.search = new URLSearchParams({
-    repo: GISCUS_REPO,
-    category: GISCUS_CATEGORY,
-    term,
-    number: '0',
-    first: '1',
-  }).toString()
   try {
-    const response = await fetch(url, {signal})
-    if (!response.ok) return null
-    const {discussion} = (await response.json()) as {discussion?: {url: string}}
-    return matches.find(({html_url}) => html_url === discussion?.url)?.comments ?? null
+    const discussion = await getGiscusDiscussion(new URLSearchParams({term, number: '0', first: '1'}), signal)
+    return matches.find(({html_url}) => html_url === discussion.url)?.comments ?? null
   } catch {
     return null
   }
@@ -69,16 +80,59 @@ async function getCommentCounts() {
   return Object.fromEntries(entries)
 }
 
+async function getGiscusCount(number: number, signal: AbortSignal) {
+  const params = new URLSearchParams({number: String(number), first: '20'})
+  const {totalCommentCount, totalReplyCount, pageInfo} = await getGiscusDiscussion(params, signal)
+  let replies = totalReplyCount
+  let page = pageInfo
+  while (page.hasNextPage) {
+    const cursor = page.endCursor
+    if (!cursor || cursor === params.get('after')) throw new Error('Invalid giscus reply cursor')
+    params.set('after', cursor)
+    const next = await getGiscusDiscussion(params, signal)
+    replies += next.totalReplyCount
+    page = next.pageInfo
+  }
+  return totalCommentCount + replies
+}
+
+async function getKnownCommentCounts() {
+  const signal = AbortSignal.timeout(6000)
+  const entries = await Promise.all(
+    [...termsByNumber].map(async ([number, term]) => {
+      const count = number === undefined ? null : await getGiscusCount(number, signal).catch(() => null)
+      return [term, count] as const
+    }),
+  )
+  return entries.some(([, count]) => count !== null) ? Object.fromEntries(entries) : null
+}
+
+function countsResponse(counts: CommentCounts | null) {
+  return json(counts, {
+    status: counts ? 200 : 503,
+    headers: {'cache-control': 'no-store'},
+  })
+}
+
 export const GET: RequestHandler = async ({url}) => {
   const cache = (globalThis.caches as (CacheStorage & {default?: Cache}) | undefined)?.default
-  const key = new Request(new URL(url.pathname, url.origin))
-  const cached = await cache?.match(key).catch(() => undefined)
-  if (cached) return cached
+  const key = new Request(new URL('/api/comment-counts/edge', url.origin))
+  const cached = await cache
+    ?.match(key)
+    .then((response) => response?.json())
+    .catch(() => undefined)
+  if (cached !== undefined) return countsResponse(cached)
 
-  const counts = await getCommentCounts().catch(() => null)
-  const response = json(counts, {
-    headers: {'cache-control': counts ? 'public, max-age=300, s-maxage=900' : 'public, max-age=60'},
+  let ttl = 900
+  const counts = await getCommentCounts().catch(async (error) => {
+    console.warn('[comment-counts] GitHub lookup failed', error)
+    const known = await getKnownCommentCounts()
+    ttl = known ? 300 : 60
+    return known
   })
-  if (cache) await cache.put(key, response.clone()).catch(() => {})
-  return response
+  if (cache) {
+    const response = json(counts, {headers: {'cache-control': `public, max-age=${ttl}`}})
+    await cache.put(key, response).catch(() => {})
+  }
+  return countsResponse(counts)
 }
