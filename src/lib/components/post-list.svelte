@@ -3,9 +3,10 @@
   import PostPagination from '#lib/components/post-pagination.svelte'
   import {Badge} from '#lib/components/ui/badge/index.js'
   import {Skeleton} from '#lib/components/ui/skeleton/index.js'
-  import {POSTS_PER_PAGE} from '#lib/constants.js'
+  import {getGiscusTerm, POSTS_PER_PAGE} from '#lib/constants.js'
   import type {ListedPost} from '#lib/server/cache.js'
   import {formatPostDate, getCategoryName, getPostThumbnail} from '#lib/utils.js'
+  import {onMount} from 'svelte'
 
   let {
     posts,
@@ -22,6 +23,16 @@
   } = $props()
 
   const isPagination = $derived(navigating.from && navigating.from.url.pathname === navigating.to?.url.pathname)
+  let commentCounts = $state<Record<string, number | null> | null>(null)
+
+  onMount(() => {
+    const controller = new AbortController()
+    void fetch('/api/comment-counts', {signal: controller.signal})
+      .then((response) => (response.ok ? response.json() : null))
+      .then((counts) => (commentCounts = counts))
+      .catch(() => {})
+    return () => controller.abort()
+  })
 
   function revealThumbnail(node: HTMLImageElement) {
     const show = () => {
@@ -64,6 +75,7 @@
     {#each posts as post (post.relativeURL)}
       {@const displayDate =
         post.origDate instanceof Date ? post.origDate : new Date(`${post.origDate ?? post.pubDate}+09:00`)}
+      {@const commentCount = commentCounts?.[getGiscusTerm(post.relativeURL)]}
       <li>
         <a href={post.relativeURL} class="post-list-item list-item">
           <div class="flex gap-4">
@@ -105,6 +117,7 @@
             <small class="text-muted-foreground">
               {#if post.media}
                 {post.media}&#8194;&middot;&#8194;{/if}{formatPostDate(displayDate)}
+              {#if commentCounts && commentCount !== null}&#8194;&middot;&#8194;댓글 {commentCount ?? 0}개{/if}
             </small>
           </div>
         </a>

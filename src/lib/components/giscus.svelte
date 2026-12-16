@@ -1,5 +1,6 @@
 <script lang="ts">
   import Giscus from '@giscus/svelte'
+  import {GISCUS_CATEGORY, GISCUS_REPO} from '#lib/constants.js'
   import {mode} from 'mode-watcher'
 
   let {term}: {term?: string} = $props()
@@ -52,9 +53,9 @@
   {#if visible}
     <Giscus
       id="comments"
-      repo="quiple/quiple.dev-comments"
+      repo={GISCUS_REPO}
       repoId="R_kgDOSFIVTQ"
-      category="Announcements"
+      category={GISCUS_CATEGORY}
       categoryId="DIC_kwDOSFIVTc4C7DcS"
       mapping={term ? 'specific' : 'pathname'}
       term={term ?? ''}

@@ -5,7 +5,7 @@
   import {Badge} from '#lib/components/ui/badge/index.js'
   import * as Tooltip from '#lib/components/ui/tooltip/index.js'
 
-  import {GA_PATCH_POST} from '#lib/constants.js'
+  import {GA_PATCH_POST, getGiscusTerm} from '#lib/constants.js'
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
   import {astrPreviewTextPools} from '#lib/astr-preview-texts.js'
   import {formatPostDate, getCategoryName, getPostThumbnail, getResponsiveImage} from '#lib/utils.js'
@@ -20,9 +20,7 @@
 
   let {data}: PageProps = $props()
 
-  const discussionTerm = $derived(
-    data.relativeURL === GA_PATCH_POST.path ? GA_PATCH_POST.previousPath.slice(1) : undefined,
-  )
+  const discussionTerm = $derived(data.relativeURL === GA_PATCH_POST.path ? getGiscusTerm(data.relativeURL) : undefined)
   const hasTweets = $derived(data.contentHtml.includes('class="twitter-tweet"'))
   const isArticle = $derived(data.category === 'article')
   const isFont = $derived(data.category === 'font')

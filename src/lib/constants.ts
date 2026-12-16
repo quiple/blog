@@ -14,3 +14,10 @@ export const GA_PATCH_POST = {
   previousPath: '/blog/ga-slapstick-wonderland',
   path: '/patch/ga-slapstick-wonderland',
 } as const
+
+export const GISCUS_REPO = 'quiple/quiple.dev-comments'
+export const GISCUS_CATEGORY = 'Announcements'
+
+export function getGiscusTerm(pathname: string) {
+  return (pathname === GA_PATCH_POST.path ? GA_PATCH_POST.previousPath : pathname).slice(1)
+}
