@@ -8,6 +8,17 @@
     'Noto Sans JP', Meiryo, sans-serif;
   --default-font-feature-settings: 'palt' 1;
   --radius: 0.625rem;
+  --surface-radius: var(--radius);
+  --control-height: 2rem;
+  --control-max-radius: calc(var(--control-height) / 2);
+  --button-radius: 0.5rem;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --surface-radius: calc(var(--radius) * 1.84);
+    --button-radius: var(--control-max-radius);
+  }
 }
 
 * {
@@ -60,9 +71,13 @@ body {
         button {
           background-color: var(--secondary);
           color: var(--secondary-foreground);
-          border-radius: var(--radius) !important;
+          --button-radius: var(--radius);
           padding: 4px 10px !important;
-          height: 32px;
+
+          @supports (corner-shape: squircle) {
+            --button-radius: var(--control-max-radius);
+            --button-corner-shape: superellipse(1.78);
+          }
         }
       }
     }
@@ -89,7 +104,8 @@ body {
     .color-box-border-info {
       background-color: var(--secondary);
       color: var(--secondary-foreground);
-      border-radius: calc(infinity);
+      border-radius: 9999px;
+      corner-shape: superellipse(1.2);
       padding: 0 .5rem;
       margin: 0 !important;
     }
@@ -118,20 +134,33 @@ body {
 }
 
 .gsc-comment-box {
+  --comment-box-inset: 0.5rem;
+  --comment-box-radius: 1rem;
   border: none;
-  border-radius: 1rem !important;
+  border-radius: var(--comment-box-radius) !important;
+  corner-shape: squircle;
   background-color: var(--secondary);
   color: var(--secondary-foreground);
   width: auto;
+
+  @supports (corner-shape: squircle) {
+    --comment-box-radius: calc(var(--control-max-radius) + var(--comment-box-inset));
+  }
 
   .gsc-comment & {
     margin: .75rem 0 0 38px;
   }
 
+  :is(.gsc-comment-box-tabs, .gsc-comment-box-bottom) {
+    --button-radius: calc(var(--comment-box-radius) - var(--comment-box-inset));
+    --button-corner-shape: squircle;
+    padding: var(--comment-box-inset);
+  }
+
   .gsc-comment-box-tabs {
     border: none;
-    border-radius: 0;
-    padding: .5rem;
+    border-radius: var(--comment-box-radius) var(--comment-box-radius) 0 0;
+    corner-shape: squircle;
 
     .color-text-primary {
       background-color: var(--background);
@@ -149,11 +178,15 @@ body {
   .gsc-comment-box-main {
     margin: 0;
 
-    .gsc-comment-box-write {
-      textarea {
-        border: none;
-        padding: 0 10px;
-      }
+    :is(.gsc-comment-box-write, .gsc-comment-box-preview) {
+      border-radius: var(--surface-radius);
+      corner-shape: squircle;
+    }
+    .gsc-comment-box-textarea {
+      border: none;
+      border-radius: inherit;
+      corner-shape: inherit;
+      padding: 0 10px;
     }
     .gsc-comment-box-preview {
       border: none;
@@ -164,14 +197,16 @@ body {
 
   .gsc-comment-box-bottom {
     margin: 0;
-    padding: .5rem;
+    border-radius: 0 0 var(--comment-box-radius) var(--comment-box-radius);
+    corner-shape: squircle;
   }
 }
 
 button, .btn {
   padding: 0 10px !important;
-  height: 32px;
-  border-radius: 8px !important;
+  height: var(--control-height);
+  border-radius: var(--button-radius) !important;
+  corner-shape: var(--button-corner-shape, superellipse(2.13));
   font-weight: var(--font-weight-normal);
   display: inline-flex;
   justify-content: center;
@@ -214,6 +249,23 @@ button.link-secondary {
 }
 .gsc-reply-content {
   padding: 0;
+}
+
+#__next .gsc-comment > .rounded-md,
+#__next .markdown img:not(.emoji) {
+  border-radius: var(--surface-radius);
+  corner-shape: squircle;
+}
+
+#__next .gsc-comment > .rounded-md > .gsc-replies:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  corner-bottom-left-shape: inherit;
+  corner-bottom-right-shape: inherit;
+}
+
+:is(.gsc-comment-author-avatar, .gsc-reply-author-avatar) img {
+  corner-shape: superellipse(1.2);
 }
 
 #__next .mt-2,
