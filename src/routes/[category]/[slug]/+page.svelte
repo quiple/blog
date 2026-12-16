@@ -232,19 +232,34 @@
       article.querySelectorAll<HTMLElement>('.twitter-tweet').forEach((tweet) => (tweet.dataset.theme = mode.current))
     }
 
-    const showImage = (image: HTMLImageElement) => {
-      const frame = image.closest('.mdx-image-frame')
-      if (!frame) return
+    const showImage = async (image: HTMLImageElement) => {
+      const frame = image.parentElement
+      if (!frame?.classList.contains('mdx-image-frame') || !image.classList.contains('opacity-0')) return
+
+      await image.decode().catch(() => {})
+      if (!image.isConnected || !image.naturalWidth || !image.classList.contains('opacity-0')) return
+
+      const isPreview = image.classList.contains('mdx-image-preview')
+      const preview = isPreview ? null : frame.querySelector(':scope > .mdx-image-preview')
+      const previewVisible = preview?.classList.contains('opacity-100')
+      if (!isPreview && !previewVisible) image.classList.remove('transition-opacity')
+
       image.classList.replace('opacity-0', 'opacity-100')
       frame.classList.remove('bg-muted', 'animate-pulse')
+
+      if (previewVisible) {
+        await nextFrame()
+        await Promise.allSettled(image.getAnimations().map((animation) => animation.finished))
+      }
+      preview?.remove()
     }
     const handleLoad = (event: Event) => {
-      if (event.target instanceof HTMLImageElement) showImage(event.target)
+      if (event.target instanceof HTMLImageElement) void showImage(event.target)
     }
 
     article.addEventListener('load', handleLoad, true)
     article.querySelectorAll<HTMLImageElement>('.mdx-image-frame img').forEach((image) => {
-      if (image.complete && image.naturalWidth) showImage(image)
+      if (image.complete && image.naturalWidth) void showImage(image)
     })
     return {destroy: () => article.removeEventListener('load', handleLoad, true)}
   }
@@ -323,18 +338,19 @@
   </div>
 {/snippet}
 
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <filter id="image-preview-blur" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="8" edgeMode="duplicate" />
+    <!-- Preserve the edges without zooming in when the browser ignores edgeMode. -->
+    <feComposite in2="SourceGraphic" operator="atop" />
+  </filter>
+</svg>
+
 {#if hasHero}
   <div class={['hero bg', isAstr && 'astr']}>
     {#if heroImage}
       <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} use:manageHeroParallax>
         {#if heroPreview}
-          <svg width="0" height="0" class="absolute" aria-hidden="true">
-            <filter id="hero-preview-blur" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-              <feGaussianBlur stdDeviation="8" edgeMode="duplicate" />
-              <!-- Preserve the edges without zooming in when the browser ignores edgeMode. -->
-              <feComposite in2="SourceGraphic" operator="atop" />
-            </filter>
-          </svg>
           <img
             class="hero-image-fallback"
             srcset={heroPreview.srcset}
@@ -474,8 +490,9 @@
     @apply absolute inset-0 block size-full object-cover;
     object-position: center var(--image-y);
   }
-  .hero-image-fallback {
-    filter: url(#hero-preview-blur);
+  .hero-image-fallback,
+  :global(.mdx-image-preview) {
+    filter: url(#image-preview-blur);
   }
   .hero.title {
     @apply top-(--header-height) z-10 mx-auto flex h-[calc(var(--hero-height)-var(--header-height))] w-[calc(36rem+2rem)] max-w-full items-end justify-center px-4 sm:w-[calc(36rem+4rem)] sm:px-8 md:top-0 md:left-1/2 md:mx-0 md:h-(--hero-height) md:w-xl md:-translate-x-1/2 md:px-0 md:2xl:w-2xl print:h-[calc(56.25vw-var(--header-height))] print:md:h-[56.25vw];
@@ -572,7 +589,15 @@
     contain-intrinsic-size: auto 24rem;
   }
   :global(.mdx-image-frame) :global(img) {
-    @apply block max-w-full rounded-[inherit] object-cover inner-border;
+    @apply block max-w-full rounded-[inherit] object-cover;
+  }
+
+  :global(.mdx-image-frame > .mdx-image-preview) {
+    @apply pointer-events-none absolute inset-0 size-full;
+  }
+
+  :global(.mdx-image-frame > img:not(.mdx-image-preview)) {
+    @apply relative inner-border;
   }
 
   :global(.mdx-image-frame.animate-pulse) {
