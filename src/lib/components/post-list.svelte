@@ -117,11 +117,13 @@
           <div class="mt-px flex items-start justify-between gap-2">
             <small class="text-muted-foreground">
               {#if post.media}
-                {post.media}&#8194;&middot;&#8194;{/if}{formatPostDate(displayDate)}
-              {#if commentCount > 0}
+                {post.media}&#8194;&middot;&#8194;{/if}{formatPostDate(displayDate)}{#if commentCount > 0}
                 &#8194;&middot;&#8194;<span class="whitespace-nowrap">
-                  <MessageCircle class="mr-1 inline-block size-[1em] align-[-0.125em]" aria-hidden="true" />
-                  <span class="sr-only">댓글 </span>{commentCount}
+                  <MessageCircle class="mr-1 inline-block size-[1em] align-[-0.125em]" aria-hidden="true" /><span
+                    class="sr-only"
+                  >
+                    댓글
+                  </span>{commentCount}
                 </span>
               {/if}
             </small>
