@@ -1,4 +1,5 @@
 <script lang="ts">
+  import MessageCircle from '@lucide/svelte/icons/message-circle'
   import {navigating} from '$app/state'
   import PostPagination from '#lib/components/post-pagination.svelte'
   import {Badge} from '#lib/components/ui/badge/index.js'
@@ -75,7 +76,7 @@
     {#each posts as post (post.relativeURL)}
       {@const displayDate =
         post.origDate instanceof Date ? post.origDate : new Date(`${post.origDate ?? post.pubDate}+09:00`)}
-      {@const commentCount = commentCounts?.[getGiscusTerm(post.relativeURL)]}
+      {@const commentCount = commentCounts?.[getGiscusTerm(post.relativeURL)] ?? 0}
       <li>
         <a href={post.relativeURL} class="post-list-item list-item">
           <div class="flex gap-4">
@@ -117,7 +118,12 @@
             <small class="text-muted-foreground">
               {#if post.media}
                 {post.media}&#8194;&middot;&#8194;{/if}{formatPostDate(displayDate)}
-              {#if commentCounts && commentCount !== null}&#8194;&middot;&#8194;댓글 {commentCount ?? 0}개{/if}
+              {#if commentCount > 0}
+                &#8194;&middot;&#8194;<span class="whitespace-nowrap">
+                  <MessageCircle class="mr-1 inline-block size-[1em] align-[-0.125em]" aria-hidden="true" />
+                  <span class="sr-only">댓글 </span>{commentCount}
+                </span>
+              {/if}
             </small>
           </div>
         </a>
