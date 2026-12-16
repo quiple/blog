@@ -7,6 +7,7 @@
 
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
   import {astrPreviewTextPools} from '#lib/astr-preview-texts.js'
+  import {imageReady, nextFrame, scheduleImagePreview} from '#lib/image-preview.js'
   import {formatPostDate, getCategoryName, getPostThumbnail, getResponsiveImage} from '#lib/utils.js'
   import {mode} from 'mode-watcher'
   import type {Action} from 'svelte/action'
@@ -86,7 +87,6 @@
     }
   }
 
-  const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
   const manageHeroParallax: Action<HTMLElement> = (node) => {
     if (isLowPowerDevice() || !CSS.supports('animation-timeline: scroll()')) return
 
@@ -130,20 +130,22 @@
 
     let cancelled = false
     const fallback = node.parentElement?.querySelector<HTMLImageElement>('.hero-image-fallback')
+    const cancelPreview = fallback && scheduleImagePreview(node, fallback)
     const releaseLayer = () => node.style.removeProperty('will-change')
     // Only SPA navigation needs a crossfade; the initial hero must paint without hydration.
     const viewTransition = document.activeViewTransition
-    if (viewTransition) node.classList.replace('opacity-100', 'opacity-0')
+    if (viewTransition && !imageReady(node)) node.classList.replace('opacity-100', 'opacity-0')
 
     const reveal = async () => {
       try {
         try {
           await node.decode()
         } catch {
-          if (!node.complete || node.naturalWidth === 0) return
+          if (!imageReady(node)) return
         }
         if (cancelled) return
-        if (viewTransition) {
+        cancelPreview?.()
+        if (viewTransition && fallback && imageReady(fallback) && node.classList.contains('opacity-0')) {
           await viewTransition.finished.catch(() => {})
           if (cancelled) return
 
@@ -156,10 +158,14 @@
 
           await nextFrame()
           await Promise.allSettled(node.getAnimations().map((animation) => animation.finished))
+        } else {
+          node.classList.remove('transition-opacity')
+          node.classList.replace('opacity-0', 'opacity-100')
         }
-        // The decoded full image now covers the preview. Stop carrying both
-        // full-viewport image surfaces through the parallax animation.
-        if (!cancelled && fallback) fallback.style.visibility = 'hidden'
+        if (!cancelled && fallback) {
+          fallback.removeAttribute('src')
+          fallback.removeAttribute('srcset')
+        }
       } finally {
         releaseLayer()
       }
@@ -169,7 +175,7 @@
     return {
       destroy() {
         cancelled = true
-        if (fallback) fallback.style.removeProperty('visibility')
+        cancelPreview?.()
         releaseLayer()
       },
     }
@@ -231,37 +237,6 @@
     if (hasTweets) {
       article.querySelectorAll<HTMLElement>('.twitter-tweet').forEach((tweet) => (tweet.dataset.theme = mode.current))
     }
-
-    const showImage = async (image: HTMLImageElement) => {
-      const frame = image.parentElement
-      if (!frame?.classList.contains('mdx-image-frame') || !image.classList.contains('opacity-0')) return
-
-      await image.decode().catch(() => {})
-      if (!image.isConnected || !image.naturalWidth || !image.classList.contains('opacity-0')) return
-
-      const isPreview = image.classList.contains('mdx-image-preview')
-      const preview = isPreview ? null : frame.querySelector(':scope > .mdx-image-preview')
-      const previewVisible = preview?.classList.contains('opacity-100')
-      if (!isPreview && !previewVisible) image.classList.remove('transition-opacity')
-
-      image.classList.replace('opacity-0', 'opacity-100')
-      frame.classList.remove('bg-muted', 'animate-pulse')
-
-      if (previewVisible) {
-        await nextFrame()
-        await Promise.allSettled(image.getAnimations().map((animation) => animation.finished))
-      }
-      preview?.remove()
-    }
-    const handleLoad = (event: Event) => {
-      if (event.target instanceof HTMLImageElement) void showImage(event.target)
-    }
-
-    article.addEventListener('load', handleLoad, true)
-    article.querySelectorAll<HTMLImageElement>('.mdx-image-frame img').forEach((image) => {
-      if (image.complete && image.naturalWidth) void showImage(image)
-    })
-    return {destroy: () => article.removeEventListener('load', handleLoad, true)}
   }
 </script>
 
@@ -350,19 +325,19 @@
   <div class={['hero bg', isAstr && 'astr']}>
     {#if heroImage}
       <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} use:manageHeroParallax>
-        {#if heroPreview}
-          <img
-            class="hero-image-fallback"
-            srcset={heroPreview.srcset}
-            src={heroPreview.src}
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            decoding="async"
-            draggable="false"
-          />
-        {/if}
-        {#key data.slug}
+        {#key data.relativeURL}
+          {#if heroPreview}
+            <img
+              class="hero-image-fallback"
+              data-srcset={heroPreview.srcset}
+              data-src={heroPreview.src}
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              decoding="async"
+              draggable="false"
+            />
+          {/if}
           <img
             class="hero-image-full opacity-100 transition-opacity"
             class:pixel-image={isPixelImage}

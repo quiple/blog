@@ -73,7 +73,7 @@ function imageFrameStyle(width: unknown, height: unknown, style?: unknown) {
 
 function imagePreviewAttributes(path: string, loading: unknown) {
   return {
-    src: getPostThumbnail(path).src,
+    'data-src': getPostThumbnail(path).src,
     alt: '',
     class: 'mdx-image-preview opacity-0',
     'aria-hidden': 'true',

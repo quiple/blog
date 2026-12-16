@@ -29,10 +29,79 @@
 </script>
 
 <script lang="ts">
+  import {imageReady, nextFrame, scheduleImagePreview} from '#lib/image-preview.js'
   import {mount, unmount} from 'svelte'
 
   let {html}: {html: string} = $props()
   let container: HTMLElement | undefined = $state()
+
+  function prepareImages(element: HTMLDivElement) {
+    const images = element.querySelectorAll<HTMLImageElement>('.mdx-image-frame > img:not(.mdx-image-preview)')
+    if (!images.length) return
+
+    const scheduled = new Map<HTMLImageElement, () => void>()
+    const startPreview = (image: HTMLImageElement) => {
+      const preview = image.parentElement?.querySelector<HTMLImageElement>(':scope > .mdx-image-preview')
+      if (!preview) return
+      const cancel = scheduleImagePreview(image, preview)
+      if (cancel) scheduled.set(image, cancel)
+    }
+    const observer =
+      typeof IntersectionObserver === 'undefined'
+        ? undefined
+        : new IntersectionObserver((entries) => {
+            for (const {target, isIntersecting} of entries) {
+              if (!isIntersecting) continue
+              observer?.unobserve(target)
+              const image = target.querySelector<HTMLImageElement>(':scope > img:not(.mdx-image-preview)')
+              if (image) startPreview(image)
+            }
+          })
+
+    const showImage = async (image: HTMLImageElement) => {
+      const frame = image.parentElement
+      if (!frame?.classList.contains('mdx-image-frame') || !image.classList.contains('opacity-0')) return
+
+      await image.decode().catch(() => {})
+      if (!image.isConnected || !imageReady(image) || !image.classList.contains('opacity-0')) return
+
+      const isPreview = image.classList.contains('mdx-image-preview')
+      const preview = isPreview ? null : frame.querySelector(':scope > .mdx-image-preview')
+      const previewVisible = preview?.classList.contains('opacity-100')
+      if (!isPreview) {
+        observer?.unobserve(frame)
+        scheduled.get(image)?.()
+        scheduled.delete(image)
+        if (!previewVisible) image.classList.remove('transition-opacity')
+      }
+
+      image.classList.replace('opacity-0', 'opacity-100')
+      frame.classList.remove('bg-muted', 'animate-pulse')
+
+      if (previewVisible) {
+        await nextFrame()
+        await Promise.allSettled(image.getAnimations().map((animation) => animation.finished))
+      }
+      preview?.remove()
+    }
+
+    const handleLoad = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) void showImage(event.target)
+    }
+    element.addEventListener('load', handleLoad, true)
+
+    for (const image of images) {
+      if (imageReady(image)) void showImage(image)
+      else if (image.loading === 'lazy' && observer && image.parentElement) observer.observe(image.parentElement)
+      else startPreview(image)
+    }
+
+    return () => {
+      observer?.disconnect()
+      for (const cancel of scheduled.values()) cancel()
+      element.removeEventListener('load', handleLoad, true)
+    }
+  }
 
   $effect(() => {
     if (!container) return
@@ -90,7 +159,7 @@
 </script>
 
 {#key html}
-  <div bind:this={container}>
+  <div bind:this={container} {@attach prepareImages}>
     {@html html}
   </div>
 {/key}
