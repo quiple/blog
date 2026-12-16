@@ -1,11 +1,27 @@
 @import url('https://cdn.jsdelivr.net/npm/@quiple/aster@1/fonts/webfonts/astr.css');
 
+@font-face {
+  font-family: LINE Seed JP;
+  font-style: normal;
+  font-weight: 350;
+  font-display: swap;
+  src: url('/fonts/LINESeedJPAstr-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: LINE Seed JP;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/LINESeedJPAstr-Bold.woff2') format('woff2');
+}
+
 :root {
   --font-weight-normal: 350;
   --font-weight-bold: 700;
   --font-sans:
-    Astr, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Hiragino Sans',
-    'Noto Sans JP', Meiryo, sans-serif;
+    Astr, 'Helvetica Neue', Arial, LINE Seed JP, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic',
+    'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
   --default-font-feature-settings: 'ss07' 1, 'ss08' 1, 'cv01' 1, 'cv10' 1, 'palt' 1;
   --radius: 0.625rem;
   --surface-radius: var(--radius);
