@@ -1,58 +1,53 @@
 # quiple.dev
 
-[quiple.dev](https://quiple.dev)의 SvelteKit 소스 코드입니다. Cloudflare Workers와 R2를 사용합니다.
+[quiple.dev](https://quiple.dev)의 SvelteKit 블로그입니다. Cloudflare Workers에서 실행하며, 이미지 원본은 Cloudflare R2에 저장합니다.
 
-## 라이선스
+## 로컬 개발
 
-Copyright © 2025–2026 Lee Minseo and contributors.
-
-별도 고지가 없는 이 프로젝트의 소프트웨어 소스 코드는 **GNU Affero General Public License version 3 only (`AGPL-3.0-only`)**로 배포합니다. 라이선스 조건에 따라 사용·수정·재배포할 수 있으며, 상품성이나 특정 목적 적합성을 포함한 어떠한 보증도 제공하지 않습니다. 전체 조건은 [LICENSE](LICENSE)를 확인하세요.
-
-가사 플레이어에 사용하는 `@applemusic-like-lyrics/core`와 `@applemusic-like-lyrics/ttml`도 AGPL-3.0-only입니다. 이 저장소에는 AMLL을 앱의 전체 페이지 스크롤, 언어 표시 및 재생 상태와 연결하는 수정·확장 코드가 포함됩니다. 수정 이력은 Git 커밋으로 기록합니다.
-
-- **코드:** Svelte/TypeScript/JavaScript, 스타일, 실행·빌드 스크립트 및 관련 설정에는 위 라이선스가 적용됩니다. 게시물 안에 포함되어도 프로그램의 일부인 실행 코드는 이에 포함됩니다.
-- **콘텐츠:** 글, 가사와 그 번역, 이미지, 오디오 및 영상 등 독립적인 콘텐츠는 위 코드 라이선스로 이용을 허락하는 대상이 아닙니다. 별도 고지가 없다면 각 권리자에게 권리가 유보됩니다. 저장소 공개나 출처 표시는 콘텐츠 재사용 허락을 의미하지 않습니다.
-- **제3자 자료:** 패키지, 폰트/BDF, 아이콘 등에는 각 원저작자의 라이선스와 고지가 적용됩니다. [패키지 고지](THIRD_PARTY_NOTICES.md)는 npm 의존성에 한정되며, 저장소의 다른 자료에 대한 권리 검토를 대신하지 않습니다. 브랜드명·로고의 상표권도 별개입니다.
-
-## 소스 코드 제공
-
-공개 소스: <https://github.com/quiple/blog>
-
-사이트 하단의 **소스 코드 · AGPL-3.0** 링크에서도 접근할 수 있습니다. 수정한 앱을 배포하거나 네트워크로 제공할 때는 AGPL 조건에 맞춰 해당 버전의 Corresponding Source를 제공해야 합니다. 여기에는 필요한 실행 코드, 빌드·설치 스크립트, 의존성 정보 및 수정 사항이 포함됩니다. 배포한 버전과 소스를 일치시키고, 필요한 의존성 소스와 그 라이선스도 함께 확보하세요. 게시물 전체를 제외하는 방식으로 실행 코드까지 누락하지 마세요.
-
-인증 토큰과 운영 비밀값을 소스에 포함할 필요는 없습니다. 환경변수 이름과 설정 방법은 공개하고, 각 배포자가 자신의 값을 설정합니다. [이미지 접근용 Secret 설정](docs/image-access-secret.md)을 참고하세요.
-
-## 개발과 빌드
-
-Node.js 26과 pnpm 12.15.0을 사용합니다. 의존성 버전은 `pnpm-lock.yaml`에 기록합니다.
+Node.js 26과 pnpm 12.29.0을 사용합니다. pnpm 버전은 [package.json](package.json)의 `packageManager` 필드에, 설치할 의존성 버전은 [pnpm-lock.yaml](pnpm-lock.yaml)에 기록합니다.
 
 ```sh
 pnpm install
 pnpm run dev
-pnpm run check
-pnpm run lint
-pnpm run build:fast
 ```
 
-Node.js 26은 TypeScript 실행에 내장 타입 제거 기능을 사용합니다.
-앱의 타입 검사는 `tsconfig.json`을 사용하며, `pnpm run check`는 먼저
-`svelte-kit sync`로 SvelteKit 설정을 생성합니다.
+| 명령                    | 용도                             |
+| ----------------------- | -------------------------------- |
+| `pnpm run lint`         | Oxlint로 코드 검사               |
+| `pnpm run check:import` | 가사 가져오기 스크립트 타입 검사 |
+| `pnpm run check:render` | 렌더링 스크립트 타입 검사        |
 
-타입 검사는 TypeScript 7.1(`@typescript/native` 별칭)을 사용합니다.
-`typescript`의 6.0 버전은 Svelte 도구의 변환 API 호환용으로 함께 설치합니다.
-`check`와 `check:watch`는 `svelte-check --tsgo`를 사용하고,
-`check:import`와 `check:render`도 TS 7.1 실행 파일을 직접 지정합니다.
-일반 `tsc`는 호환용 TS 6을 실행할 수 있으므로 이 검사 명령들을 사용하세요.
-TS 7.1 개발 버전은 검증한 버전으로 고정했습니다. 현재 조합에서는
-`--tsgo-experimental-api`가 실패하므로 사용하지 않습니다.
+`pnpm run check`는 `svelte-kit sync`로 설정을 생성하고 TypeScript 7.1 기반의 `svelte-check --tsgo`를 실행합니다. 현재 설정에서는 Svelte 콘텐츠 매퍼 오류가 발생하므로, 앱 타입 검사는 함께 설치한 TypeScript 6 기반의 명령을 사용할 수 있습니다.
 
-Cloudflare 타입은 `@cloudflare/workers-types`에서 필요한 타입만 가져옵니다.
-서버 바인딩은 `src/app.d.ts`와 `src/cloudflare.d.ts`에 선언하여 브라우저 DOM 타입과
-Workers 타입이 서로 충돌하지 않도록 합니다.
+```sh
+pnpm exec svelte-check --tsconfig ./tsconfig.json
+```
 
-`build:fast`는 기본 빌드이고, `build`는 OG 이미지 사전 생성을 추가로 실행합니다. 운영 이미지 원본은 R2에 있으므로 저장소 복제만으로 운영 콘텐츠 전체가 제공되지는 않습니다. 자체 배포 시 `wrangler.toml`의 Worker·R2 설정을 자신의 리소스로 변경하고 필요한 이미지와 Secret을 설정하세요.
+가사 데이터 형식과 가져오기 명령은 [가사 작성 안내](src/posts/lyric/README.md)에 정리되어 있습니다.
 
-가사 데이터와 가져오기 명령은 [가사 작성 안내](src/posts/lyric/README.md)에 정리되어 있습니다.
+## 빌드와 배포
+
+| 명령                  | 용도                                 |
+| --------------------- | ------------------------------------ |
+| `pnpm run build:fast` | 기본 빌드                            |
+| `pnpm run build`      | OG 이미지 사전 생성을 포함한 빌드    |
+| `pnpm run preview`    | Wrangler로 빌드 결과를 로컬에서 실행 |
+
+자체 배포하려면 [wrangler.toml](wrangler.toml)의 Worker와 R2 설정을 배포 환경에 맞게 지정하고 R2에 이미지 원본을 준비하세요. 인증 토큰과 운영 비밀값은 배포 환경에서 관리합니다. [이미지 접근용 Secret 설정](docs/image-access-secret.md)을 참고하세요.
+
+## 소스 코드와 라이선스
+
+공개 소스 코드는 [GitHub의 quiple/blog 저장소](https://github.com/quiple/blog)에서 확인할 수 있습니다.
+
+Copyright © 2025–2026 Lee Minseo and contributors.
+
+별도 고지가 없는 소프트웨어 소스 코드는 **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**로 배포합니다. 스타일, 빌드·실행 스크립트, 설정, 게시물에 포함된 프로그램 실행 코드에도 같은 라이선스가 적용됩니다. 소프트웨어는 보증 없이 제공되며, 전체 조건은 [LICENSE](LICENSE)에 있습니다.
+
+AGPL 조건에 따라 수정한 앱을 배포하거나 네트워크로 제공할 때는 배포 버전에 해당하는 대응 소스(Corresponding Source)를 제공해야 합니다. 대응 소스에는 필요한 실행 코드, 빌드·설치 스크립트, 의존성 정보와 소스, 수정 사항이 포함됩니다.
+
+글, 가사와 번역, 이미지, 오디오, 영상 등 독립적인 콘텐츠의 권리는 별도 고지가 없는 한 각 권리자에게 유보됩니다. 제3자 패키지, 폰트, BDF 파일, 아이콘은 각 자료의 라이선스와 고지를 따릅니다. 브랜드명과 로고에는 해당 상표권이 적용됩니다.
+
+가사 플레이어에 사용하는 `@applemusic-like-lyrics/core`와 `@applemusic-like-lyrics/ttml`도 AGPL-3.0-only입니다. 이 저장소에는 AMLL을 페이지 스크롤, 언어 표시, 재생 상태에 연결하는 수정·확장 코드가 포함되며, 변경 내역은 Git 커밋에 기록합니다.
 
 ## 의존성 고지 갱신
 
@@ -60,4 +55,4 @@ Workers 타입이 서로 충돌하지 않도록 합니다.
 pnpm run licenses
 ```
 
-설치된 직접·간접 의존성의 라이선스 메타데이터와 포함된 LICENSE/COPYING/NOTICE 문서를 수집합니다. 의존성을 갱신하거나 배포 환경을 바꾸면 다시 생성하고 검토하세요. 설치되지 않은 플랫폼별 선택 의존성은 포함되지 않으며, 패키지에 누락된 고지나 별도 폰트·콘텐츠의 허가까지 자동으로 해결하지는 않습니다.
+설치된 직접·간접 의존성의 라이선스 정보와 동봉된 LICENSE, COPYING, NOTICE 문서를 수집해 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 갱신합니다. 의존성이나 배포 환경을 바꾸면 해당 환경에서 다시 생성하고 고지를 검토하세요. 플랫폼별 선택 의존성은 설치된 항목을 기준으로 포함합니다.
