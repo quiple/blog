@@ -7,7 +7,7 @@ export const load: PageServerLoad = ({url}) => {
   const {currentPage, totalPages} = page
   return {
     ...page,
-    title: currentPage > 1 ? `${SITE_NAME} – ${currentPage}페이지` : SITE_NAME,
+    title: currentPage > 1 ? `${SITE_NAME} — ${currentPage}페이지` : SITE_NAME,
     description: SITE_DESCRIPTION,
     canonicalURL: homeCanonicalUrl(currentPage),
     previousPageURL: currentPage > 1 ? homeCanonicalUrl(currentPage - 1) : undefined,
