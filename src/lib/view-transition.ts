@@ -33,8 +33,8 @@ export function createTransitionThumbnail(pathname: string) {
   const context = canvas.getContext('2d')
   if (!context) return
 
-  // Copy the decoded list image so the destination snapshot does not wait on a request.
-  context.drawImage(image, 0, 0)
+  // A 2x source can have more pixels than the density-corrected canvas size.
+  context.drawImage(image, 0, 0, canvas.width, canvas.height)
   return canvas
 }
 
