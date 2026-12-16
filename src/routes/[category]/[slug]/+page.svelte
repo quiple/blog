@@ -561,8 +561,13 @@
     @apply mb-0!;
   }
 
+  :global(.mdx-image-frame),
+  :global(article iframe.mdx-embed-frame) {
+    @apply overflow-hidden squircle-lg;
+  }
+
   :global(.mdx-image-frame) {
-    @apply relative block overflow-hidden squircle-lg;
+    @apply relative block;
     content-visibility: auto;
     contain-intrinsic-size: auto 24rem;
   }
@@ -575,7 +580,7 @@
   }
 
   :global(article iframe.mdx-embed-frame) {
-    @apply rounded-lg inner-border;
+    @apply inner-border;
   }
 
   :global(article iframe) {

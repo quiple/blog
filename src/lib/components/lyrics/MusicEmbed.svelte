@@ -242,11 +242,7 @@
   })
 </script>
 
-<div
-  class="relative overflow-hidden rounded-[.75rem] shadow-xs inner-border"
-  class:bg-muted={!loading}
-  aria-busy={loading}
->
+<div class="relative overflow-hidden squircle-lg shadow-xs inner-border" class:bg-muted={!loading} aria-busy={loading}>
   <div
     bind:this={host}
     class:invisible={loading}
