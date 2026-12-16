@@ -16,7 +16,7 @@
   import 'remark-github-alerts/styles/github-colors-dark-class.css'
   import 'remark-github-alerts/styles/github-base.css'
   import Toc from '#lib/components/mdx/Toc.svelte'
-  import {isLowPowerDevice} from '#lib/view-transition.js'
+  import {createTransitionThumbnail, isLowPowerDevice} from '#lib/view-transition.js'
 
   let {data}: PageProps = $props()
 
@@ -130,11 +130,18 @@
 
     let cancelled = false
     const fallback = node.parentElement?.querySelector<HTMLImageElement>('.hero-image-fallback')
-    const cancelPreview = fallback && scheduleImagePreview(node, fallback)
-    const releaseLayer = () => node.style.removeProperty('will-change')
     // Only SPA navigation needs a crossfade; the initial hero must paint without hydration.
     const viewTransition = document.activeViewTransition
-    if (viewTransition && !imageReady(node)) node.classList.replace('opacity-100', 'opacity-0')
+    const needsPreview = !imageReady(node)
+    const transitionPreview = needsPreview ? createTransitionThumbnail(data.relativeURL) : undefined
+    if (transitionPreview) {
+      transitionPreview.className = 'hero-transition-preview'
+      transitionPreview.setAttribute('aria-hidden', 'true')
+      node.before(transitionPreview)
+    }
+    const cancelPreview = !transitionPreview && fallback ? scheduleImagePreview(node, fallback) : undefined
+    const releaseLayer = () => node.style.removeProperty('will-change')
+    if (viewTransition && needsPreview) node.classList.replace('opacity-100', 'opacity-0')
 
     const reveal = async () => {
       try {
@@ -145,7 +152,8 @@
         }
         if (cancelled) return
         cancelPreview?.()
-        if (viewTransition && fallback && imageReady(fallback) && node.classList.contains('opacity-0')) {
+        const previewVisible = transitionPreview || (fallback && imageReady(fallback))
+        if (viewTransition && previewVisible && node.classList.contains('opacity-0')) {
           await viewTransition.finished.catch(() => {})
           if (cancelled) return
 
@@ -166,6 +174,7 @@
           fallback.removeAttribute('src')
           fallback.removeAttribute('srcset')
         }
+        transitionPreview?.remove()
       } finally {
         releaseLayer()
       }
@@ -176,6 +185,7 @@
       destroy() {
         cancelled = true
         cancelPreview?.()
+        transitionPreview?.remove()
         releaseLayer()
       },
     }
@@ -461,11 +471,13 @@
       animation-range: 0 var(--hero-height);
     }
   }
-  .hero.bg .hero-image-inner img {
+  .hero.bg .hero-image-inner img,
+  .hero.bg .hero-image-inner :global(.hero-transition-preview) {
     @apply absolute inset-0 block size-full object-cover;
     object-position: center var(--image-y);
   }
   .hero-image-fallback,
+  :global(.hero-transition-preview),
   :global(.mdx-image-preview) {
     filter: url(#image-preview-blur);
   }
