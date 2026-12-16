@@ -6,12 +6,13 @@
   --font-sans:
     Astr, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Hiragino Sans',
     'Noto Sans JP', Meiryo, sans-serif;
-  --default-font-feature-settings: 'palt' 1;
+  --default-font-feature-settings: 'ss07' 1, 'ss08' 1, 'cv01' 1, 'cv10' 1, 'palt' 1;
   --radius: 0.625rem;
   --surface-radius: var(--radius);
   --control-height: 2rem;
   --control-max-radius: calc(var(--control-height) / 2);
   --button-radius: 0.5rem;
+  font-feature-settings: var(--default-font-feature-settings);
 }
 
 @supports (corner-shape: squircle) {
@@ -154,20 +155,19 @@ body {
   :is(.gsc-comment-box-tabs, .gsc-comment-box-bottom) {
     --button-radius: calc(var(--comment-box-radius) - var(--comment-box-inset));
     --button-corner-shape: squircle;
+    corner-shape: squircle;
     padding: var(--comment-box-inset);
   }
 
   .gsc-comment-box-tabs {
     border: none;
     border-radius: var(--comment-box-radius) var(--comment-box-radius) 0 0;
-    corner-shape: squircle;
 
     .color-text-primary {
       background-color: var(--background);
       color: var(--foreground);
-      margin: 0 !important;
     }
-    .color-text-secondary {
+    :is(.color-text-primary, .color-text-secondary) {
       margin: 0 !important;
     }
     .gsc-comment-box-md-toolbar {
@@ -182,15 +182,15 @@ body {
       border-radius: var(--surface-radius);
       corner-shape: squircle;
     }
-    .gsc-comment-box-textarea {
+    :is(.gsc-comment-box-textarea, .gsc-comment-box-preview) {
       border: none;
-      border-radius: inherit;
-      corner-shape: inherit;
       padding: 0 10px;
     }
+    .gsc-comment-box-textarea {
+      border-radius: inherit;
+      corner-shape: inherit;
+    }
     .gsc-comment-box-preview {
-      border: none;
-      padding: 0 10px;
       min-height: 100px;
     }
   }
@@ -198,7 +198,6 @@ body {
   .gsc-comment-box-bottom {
     margin: 0;
     border-radius: 0 0 var(--comment-box-radius) var(--comment-box-radius);
-    corner-shape: squircle;
   }
 }
 
@@ -218,17 +217,14 @@ button, .btn {
   }
 }
 button[type=submit], .btn-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  &:disabled {
+  &,
+  &:is(:hover, :disabled) {
     background-color: var(--primary);
     color: var(--primary-foreground);
+  }
+  &:disabled {
     opacity: .5;
     pointer-events: none;
-  }
-  &:hover {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
   }
 }
 button.link-secondary {
