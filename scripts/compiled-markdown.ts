@@ -14,13 +14,13 @@ import remarkGithubAlerts from 'remark-github-alerts'
 import remarkMdx from 'remark-mdx'
 import remarkRehype from 'remark-rehype'
 import smartypants from 'remark-smartypants'
-import {visit} from 'unist-util-visit'
+import {SKIP, visit} from 'unist-util-visit'
 import type {Plugin} from 'vite'
 import {parseRenderedLanguageTemplate} from '../src/lib/language-template.ts'
 import {generateDescription, processTitle} from '../src/lib/markdown.ts'
 import {mdxHandlers, preprocessMdx} from '../src/lib/mdx.ts'
 import remarkRuby from '../src/lib/remark-ruby.ts'
-import {getResponsiveImage} from '../src/lib/utils.ts'
+import {getPostThumbnail, getResponsiveImage} from '../src/lib/utils.ts'
 import {cn} from 'cn'
 
 const COMPILED_MARKDOWN_QUERY = '?compiled-post'
@@ -71,7 +71,19 @@ function imageFrameStyle(width: unknown, height: unknown, style?: unknown) {
     .join('; ')
 }
 
+function imagePreviewAttributes(path: string, loading: unknown) {
+  return {
+    src: getPostThumbnail(path).src,
+    alt: '',
+    class: 'mdx-image-preview opacity-0',
+    'aria-hidden': 'true',
+    loading,
+    decoding: 'async',
+  }
+}
+
 function imageFrameHtml({
+  path,
   src,
   srcset,
   sizes,
@@ -84,6 +96,7 @@ function imageFrameHtml({
   loading = 'lazy',
   decoding = 'async',
 }: {
+  path: string
   src: string
   srcset?: string
   sizes?: string
@@ -101,7 +114,7 @@ function imageFrameHtml({
   return `<span ${htmlAttrs({
     class: cn('mdx-image-frame bg-muted animate-pulse', className),
     style: frameStyle || undefined,
-  })}><img ${htmlAttrs({
+  })}><img ${htmlAttrs(imagePreviewAttributes(path, loading))}><img ${htmlAttrs({
     src,
     srcset,
     sizes: sizes && loading === 'lazy' ? `auto, ${sizes}` : sizes,
@@ -167,6 +180,12 @@ function rehypeImageSizes(isProduction: boolean) {
           {
             type: 'element',
             tagName: 'img',
+            properties: imagePreviewAttributes(srcClean, loading),
+            children: [],
+          },
+          {
+            type: 'element',
+            tagName: 'img',
             properties: {
               ...getResponsiveImage(srcClean, 1344, IMAGE_WIDTHS),
               sizes: loading === 'lazy' ? `auto, ${DEFAULT_SIZES}` : DEFAULT_SIZES,
@@ -180,6 +199,7 @@ function rehypeImageSizes(isProduction: boolean) {
             children: [],
           },
         ]
+        return SKIP
       } else if (
         node.tagName === 'iframe' &&
         (node.properties.src?.includes('youtube.com') || node.properties.className?.includes('aspect-video'))
@@ -223,6 +243,7 @@ function figure() {
           : `not-prose mx-auto block max-w-full ${hasHeightClass ? 'w-fit' : 'w-full'}`
 
         content = imageFrameHtml({
+          path: srcClean,
           ...getResponsiveImage(srcClean, 1344, IMAGE_WIDTHS),
           sizes: attributes.sizes || DEFAULT_SIZES,
           alt: attributes.alt ?? '',
