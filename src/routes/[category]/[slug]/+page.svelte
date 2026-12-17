@@ -127,54 +127,45 @@
   }
 
   const revealImage: Action<HTMLImageElement, boolean> = (node, animate) => {
-    if (!animate) return
+    if (!animate || imageReady(node)) return
 
     let cancelled = false
     const fallback = node.parentElement?.querySelector<HTMLImageElement>('.hero-image-fallback')
-    // Only SPA navigation needs a crossfade; the initial hero must paint without hydration.
     const viewTransition = document.activeViewTransition
-    const needsPreview = !imageReady(node)
-    const transitionPreview = needsPreview ? createTransitionThumbnail(data.relativeURL) : undefined
+    const transitionPreview = createTransitionThumbnail(data.relativeURL)
     if (transitionPreview) {
       transitionPreview.className = 'hero-transition-preview'
       transitionPreview.setAttribute('aria-hidden', 'true')
       node.before(transitionPreview)
     }
     const cancelPreview = !transitionPreview && fallback ? scheduleImagePreview(node, fallback) : undefined
+    const clearFallback = () => {
+      fallback?.removeAttribute('srcset')
+      fallback?.removeAttribute('src')
+    }
     const releaseLayer = () => node.style.removeProperty('will-change')
-    if (viewTransition && needsPreview) node.classList.replace('opacity-100', 'opacity-0')
+    node.classList.replace('opacity-100', 'opacity-0')
 
     const reveal = async () => {
       try {
-        try {
-          await node.decode()
-        } catch {
-          if (!imageReady(node)) return
-        }
-        if (cancelled) return
+        await node.decode().catch(() => {})
+        if (cancelled || !imageReady(node)) return
         cancelPreview?.()
-        const previewVisible = transitionPreview || (fallback && imageReady(fallback))
-        if (viewTransition && previewVisible && node.classList.contains('opacity-0')) {
-          await viewTransition.finished.catch(() => {})
-          if (cancelled) return
+        await viewTransition?.finished.catch(() => {})
+        if (cancelled) return
 
-          node.style.willChange = 'opacity'
-          await nextFrame()
-          await nextFrame()
-          if (cancelled) return
+        if (viewTransition) node.style.willChange = 'opacity'
+        // Commit the hidden state before revealing an image that decodes in the same frame.
+        await nextFrame()
+        await nextFrame()
+        if (cancelled) return
 
-          node.classList.replace('opacity-0', 'opacity-100')
-
-          await nextFrame()
-          await Promise.allSettled(node.getAnimations().map((animation) => animation.finished))
-        } else {
-          node.classList.remove('transition-opacity')
-          node.classList.replace('opacity-0', 'opacity-100')
-        }
-        if (!cancelled && fallback) {
-          fallback.removeAttribute('src')
-          fallback.removeAttribute('srcset')
-        }
+        if (fallback && !imageReady(fallback)) clearFallback()
+        node.classList.replace('opacity-0', 'opacity-100')
+        await nextFrame()
+        await Promise.allSettled(node.getAnimations().map((animation) => animation.finished))
+        if (cancelled) return
+        clearFallback()
         transitionPreview?.remove()
       } finally {
         releaseLayer()
@@ -476,6 +467,11 @@
   .hero.bg .hero-image-inner :global(.hero-transition-preview) {
     @apply absolute inset-0 block size-full object-cover;
     object-position: center var(--image-y);
+  }
+  @starting-style {
+    .hero-image-full:not(.pixel-image) {
+      opacity: 0;
+    }
   }
   .hero-image-fallback,
   :global(.hero-transition-preview),
