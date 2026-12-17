@@ -25,6 +25,6 @@ aws s3api list-objects-v2 \
 
 `.env.example`을 참고해 `.env.local`에 `INTERNAL_IMAGE_SECRET`을 설정합니다. `pnpm run sync-images`는 이 파일이나 셸 환경의 값을 읽습니다. Wrangler에서 원본 접근을 확인할 때는 `.dev.vars`에 넣을 수 있습니다. 비밀값은 명령 인수나 `wrangler.toml`의 일반 변수로 전달하지 않습니다.
 
-새 글의 이미지 파일은 OG 사전 생성 전에 R2에 올립니다. 배포 전의 이미지를 읽을 때는 로컬의 `INTERNAL_IMAGE_SECRET`을 사용합니다. 설정 후에도 사전 생성이 불가능한 환경에서는 `pnpm run deploy:fast`로 배포하면 OG 이미지가 요청 시 생성됩니다.
+새 글의 이미지 파일은 OG 사전 생성 전에 R2에 올립니다. 배포 전의 이미지를 읽을 때는 로컬의 `INTERNAL_IMAGE_SECRET`을 사용합니다. 빌드에서 배경 이미지를 다시 요청해도 받을 수 없으면 해당 OG 카드만 사전 생성에서 건너뛰고, 배포된 Worker가 요청 시 생성합니다.
 
 교체된 값은 Git 이력에 남아 있을 수 있습니다. 이력을 다시 쓰더라도 배포된 값의 유효성이나 이미 공유된 복제본에는 영향을 주지 않으므로, 운영에는 폐기한 값을 사용하지 않습니다.

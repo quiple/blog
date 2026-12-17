@@ -18,7 +18,7 @@ export const entries: EntryGenerator = () => {
   return [...posts, ...Array.from(songMetadata.keys(), (slug) => ({category: 'lyric', slug}))]
 }
 
-export const prerender = import.meta.env.VITE_PRERENDER_OG_IMAGES === 'true'
+export const prerender = import.meta.env.VITE_PRERENDER_OG_IMAGES === 'true' ? 'auto' : false
 
 let resolvedFontOptionsPromise: ReturnType<typeof import('@ethercorps/sveltekit-og/fonts').resolveFonts> | undefined
 
@@ -41,21 +41,26 @@ function getResolvedFontOptions() {
 
 async function loadOgImage(path: string, fetchImage: typeof fetch) {
   const url = getImageUrl(path, {h: OG_IMAGE_HEIGHT, f: 'png', absolute: building})
-  let response = await fetchImage(url, {redirect: 'manual'})
-  if (!response.ok && building && INTERNAL_IMAGE_SECRET) {
-    await response.body?.cancel()
-    response = await fetchImage(url, {
-      headers: {'x-internal-secret': INTERNAL_IMAGE_SECRET},
-      redirect: 'manual',
-    })
+  async function fetchBackground(headers?: HeadersInit) {
+    try {
+      const response = await fetchImage(url, {
+        headers,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(10_000),
+      })
+      if (response.ok && response.headers.get('Content-Type')?.startsWith('image/')) {
+        return await response.arrayBuffer()
+      }
+      await response.body?.cancel()
+      console.warn(`[og] Could not load background ${path} (HTTP ${response.status})`)
+    } catch (error) {
+      console.warn(`[og] Could not read background ${path} (${error instanceof Error ? error.name : 'fetch error'})`)
+    }
   }
-  const contentType = response.headers.get('Content-Type')
-  if (!response.ok || !contentType?.startsWith('image/')) {
-    await response.body?.cancel()
-    if (dev) return
-    throw new Error(`Could not load OG image: ${path} (${response.status})`)
-  }
-  return response.arrayBuffer()
+
+  const image = await fetchBackground()
+  if (image || !building) return image
+  return fetchBackground(INTERNAL_IMAGE_SECRET ? {'x-internal-secret': INTERNAL_IMAGE_SECRET} : undefined)
 }
 
 export const GET: RequestHandler = async ({params, fetch}) => {
@@ -78,7 +83,12 @@ export const GET: RequestHandler = async ({params, fetch}) => {
     if (!rawContent || !compiledContent) return new Response(null, {status: 404})
     const {data} = parseMatter(rawContent)
     const image = data.originalImage ?? data.image
-    if (typeof image === 'string') backgroundImage = await loadOgImage(image, fetch)
+    if (typeof image === 'string') {
+      backgroundImage = await loadOgImage(image, fetch)
+      if (!backgroundImage && !dev) {
+        return new Response(null, {status: 503, headers: {'Cache-Control': 'no-store'}})
+      }
+    }
     props = {
       title: compiledContent.title,
       category: params.category as string,

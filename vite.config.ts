@@ -74,7 +74,12 @@ export default defineConfig({
           return
         },
 
-        handleHttpError: ({path, message}) => {
+        handleHttpError: ({path, status, message}) => {
+          if (status === 503 && path.startsWith('/api/og/')) {
+            console.warn(`[og] Background unavailable during build. Will render on request: ${path}`)
+            return
+          }
+
           console.log('handleHttpError', path, message)
 
           // ignore deliberate link to shiny 404 page
