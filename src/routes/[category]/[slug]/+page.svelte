@@ -151,14 +151,18 @@
         await node.decode().catch(() => {})
         if (cancelled || !imageReady(node)) return
         cancelPreview?.()
-        await viewTransition?.finished.catch(() => {})
-        if (cancelled) return
 
-        if (viewTransition) node.style.willChange = 'opacity'
-        // Commit the hidden state before revealing an image that decodes in the same frame.
-        await nextFrame()
-        await nextFrame()
-        if (cancelled) return
+        if (transitionPreview && viewTransition) {
+          await viewTransition.finished.catch(() => {})
+          if (cancelled) return
+          node.style.willChange = 'opacity'
+          await nextFrame()
+          await nextFrame()
+          if (cancelled) return
+        } else {
+          // Resolve the starting opacity so the fade can begin as soon as the image is ready.
+          void getComputedStyle(node).opacity
+        }
 
         if (fallback && !imageReady(fallback)) clearFallback()
         node.classList.replace('opacity-0', 'opacity-100')
