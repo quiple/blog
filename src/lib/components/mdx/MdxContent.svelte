@@ -72,7 +72,6 @@
         observer?.unobserve(frame)
         scheduled.get(image)?.()
         scheduled.delete(image)
-        if (!previewVisible) image.classList.remove('transition-opacity')
       }
 
       image.classList.replace('opacity-0', 'opacity-100')
