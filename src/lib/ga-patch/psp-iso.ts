@@ -13,14 +13,14 @@ export async function readIsoFiles(iso: Blob) {
   function record(data: Uint8Array, at: number): IsoFile & {flags: number} {
     const length = data[at]
     if (length < 34 || at + length > data.length || data[at + 32] > length - 33) {
-      throw new Error('ISO 디렉터리 정보가 손상되어 있어요.')
+      throw new Error('ISO 디렉터리 정보가 손상되어 있습니다.')
     }
     const view = new DataView(data.buffer, data.byteOffset + at, length)
     const offset = (view.getUint32(2, true) + data[at + 1]) * ISO_SECTOR_BYTES
     const size = view.getUint32(10, true)
     const flags = data[at + 25]
     if (offset + size > iso.size || flags & 0x80 || data[at + 26] || data[at + 27]) {
-      throw new Error('ISO에 읽을 수 없는 파일 배치가 있어요.')
+      throw new Error('ISO에 읽을 수 없는 파일 배치가 있습니다.')
     }
     return {offset, size, flags}
   }
@@ -28,7 +28,7 @@ export async function readIsoFiles(iso: Blob) {
   async function readDirectory(directory: IsoFile, prefix: string, depth: number) {
     directoryBudget -= directory.size
     if (directories.has(directory.offset) || directoryBudget < 0 || depth > 12) {
-      throw new Error('ISO 디렉터리 구조를 읽을 수 없어요.')
+      throw new Error('ISO 디렉터리 구조를 읽을 수 없습니다.')
     }
     directories.add(directory.offset)
     const data = new Uint8Array(await iso.slice(directory.offset, directory.offset + directory.size).arrayBuffer())
@@ -48,7 +48,7 @@ export async function readIsoFiles(iso: Blob) {
       if (entry.flags & 2) {
         await readDirectory(entry, path + '/', depth + 1)
       } else {
-        if (files.has(path)) throw new Error('ISO에 이름이 같은 파일이 있어요.')
+        if (files.has(path)) throw new Error('ISO에 이름이 같은 파일이 있습니다.')
         files.set(path, {offset: entry.offset, size: entry.size})
       }
     }
@@ -64,13 +64,13 @@ export async function readIsoFiles(iso: Blob) {
     await readDirectory(record(data, 156), '', 0)
     return files
   }
-  throw new Error('PSP ISO를 읽을 수 없어요. 원본 .iso 파일을 선택해 주세요.')
+  throw new Error('PSP ISO를 읽을 수 없습니다. 원본 .iso 파일을 선택해 주세요.')
 }
 
 export async function readDiscVersion(iso: Blob, files: ReadonlyMap<string, IsoFile>): Promise<DiscVersion> {
   const entry = files.get(PARAM_SFO)
   if (!entry || entry.size < 20 || entry.size > 64 * 1024) {
-    throw new Error('ISO에서 PSP 게임 정보를 찾을 수 없어요.')
+    throw new Error('ISO에서 PSP 게임 정보를 찾을 수 없습니다.')
   }
 
   const data = new Uint8Array(await iso.slice(entry.offset, entry.offset + entry.size).arrayBuffer())
@@ -84,7 +84,7 @@ export async function readDiscVersion(iso: Blob, files: ReadonlyMap<string, IsoF
     keyTable > valueTable ||
     valueTable > data.length
   ) {
-    throw new Error('ISO의 PARAM.SFO가 손상되어 있어요.')
+    throw new Error('ISO의 PARAM.SFO가 손상되어 있습니다.')
   }
 
   const readString = (from: number, to: number) => {
@@ -107,6 +107,6 @@ export async function readDiscVersion(iso: Blob, files: ReadonlyMap<string, IsoF
     if (key === 'DISC_ID') id = value
     else version = value
   }
-  if (!id || !version) throw new Error('ISO에서 게임 ID와 디스크 버전을 읽을 수 없어요.')
+  if (!id || !version) throw new Error('ISO에서 게임 ID와 디스크 버전을 읽을 수 없습니다.')
   return {id, version}
 }
