@@ -55,12 +55,12 @@ async function loadOgImage(path: string, fetchImage: typeof fetch) {
     if (dev) return
     throw new Error(`Could not load OG image: ${path} (${response.status})`)
   }
-  const bytes = await response.arrayBuffer()
-  return `data:${contentType};base64,${Buffer.from(bytes).toString('base64')}`
+  return response.arrayBuffer()
 }
 
 export const GET: RequestHandler = async ({params, fetch}) => {
   let props: ComponentProps<typeof OgImage>
+  let backgroundImage: ArrayBuffer | undefined
   if (params.category === 'lyric') {
     const song = songMetadata.get(params.slug)
     if (!song) return new Response(null, {status: 404})
@@ -78,27 +78,26 @@ export const GET: RequestHandler = async ({params, fetch}) => {
     if (!rawContent || !compiledContent) return new Response(null, {status: 404})
     const {data} = parseMatter(rawContent)
     const image = data.originalImage ?? data.image
+    if (typeof image === 'string') backgroundImage = await loadOgImage(image, fetch)
     props = {
       title: compiledContent.title,
       category: params.category as string,
-      image: typeof image === 'string' ? await loadOgImage(image, fetch) : undefined,
+      image: !!backgroundImage,
       imageForeground: (data.imageForeground as string) ?? '09090b',
     }
   }
 
   const {ImageResponse} = await import('@ethercorps/sveltekit-og')
   const resolvedFontOptions = await getResolvedFontOptions()
-  return new ImageResponse(
-    OgImage,
-    {
-      width: 1200,
-      height: 630,
-      fonts: resolvedFontOptions,
-      // Caching for long-term storage since it's pre-rendered
-      headers: {
-        'Cache-Control': 'public, immutable, max-age=31536000',
-      },
+  const options = {
+    width: 1200,
+    height: 630,
+    fonts: resolvedFontOptions,
+    // Pass image bytes to the renderer after the Svelte markup has been parsed.
+    backgroundImage,
+    headers: {
+      'Cache-Control': 'public, immutable, max-age=31536000',
     },
-    props,
-  )
+  }
+  return new ImageResponse(OgImage, options, props)
 }

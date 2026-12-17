@@ -76,7 +76,6 @@
       }
 
       image.classList.replace('opacity-0', 'opacity-100')
-      frame.classList.remove('bg-muted', 'animate-pulse')
 
       if (previewVisible) {
         await nextFrame()

@@ -67,6 +67,7 @@ export default defineConfig({
         },
       },
       prerender: {
+        concurrency: 6,
         handleUnseenRoutes: (details) => {
           console.warn('handleUnseenRoutes', JSON.stringify(details, null, 2))
 

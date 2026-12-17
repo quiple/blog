@@ -76,7 +76,7 @@ function imagePreviewAttributes(path: string, loading: string) {
   return {
     'data-src': getPostThumbnail(path).src,
     alt: '',
-    class: 'mdx-image-preview opacity-0',
+    class: 'mdx-image-preview opacity-0 transition-opacity',
     'aria-hidden': 'true',
     loading,
     decoding: 'async',
@@ -113,7 +113,7 @@ function imageFrameHtml({
   const frameStyle = imageFrameStyle(width, height, style)
 
   return `<span ${htmlAttrs({
-    class: cn('mdx-image-frame bg-muted animate-pulse', className),
+    class: cn('mdx-image-frame', className),
     style: frameStyle || undefined,
   })}><img ${htmlAttrs(imagePreviewAttributes(path, loading))}><img ${htmlAttrs({
     src,
@@ -176,7 +176,7 @@ function rehypeImageSizes(isProduction: boolean) {
 
         node.tagName = 'span'
         node.properties = {
-          className: cn('mdx-image-frame bg-muted animate-pulse', node.properties.className).split(' '),
+          className: cn('mdx-image-frame', node.properties.className).split(' '),
           style: frameStyle || undefined,
         }
         node.children = [

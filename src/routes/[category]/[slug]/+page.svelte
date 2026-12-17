@@ -576,6 +576,33 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 24rem;
   }
+
+  :global(.mdx-image-frame)::before {
+    @apply pointer-events-none absolute inset-0 animate-pulse bg-muted content-[''];
+    transition: visibility 0s;
+  }
+
+  :global(.mdx-image-frame)::after {
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 inner-border content-[''];
+    corner-shape: inherit;
+  }
+
+  :global(.mdx-image-frame:has(> img.opacity-100))::before {
+    visibility: hidden;
+  }
+
+  :global(.mdx-image-frame:has(> img.opacity-100))::after {
+    @apply opacity-100;
+  }
+
+  :global(.mdx-image-frame:has(> img.opacity-100.transition-opacity))::before {
+    transition-delay: var(--default-transition-duration);
+  }
+
+  :global(.mdx-image-frame:has(> img.opacity-100.transition-opacity))::after {
+    @apply transition-opacity;
+  }
+
   :global(.mdx-image-frame) :global(img) {
     @apply block max-w-full rounded-[inherit] object-cover;
   }
@@ -585,10 +612,10 @@
   }
 
   :global(.mdx-image-frame > img:not(.mdx-image-preview)) {
-    @apply relative inner-border;
+    @apply relative;
   }
 
-  :global(.mdx-image-frame.animate-pulse) {
+  :global(.mdx-image-frame:not(:has(> img.opacity-100))) {
     box-shadow: none;
   }
 

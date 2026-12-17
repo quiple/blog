@@ -8,7 +8,7 @@
     title: string
     category: string
     subtitle?: string
-    image?: string
+    image?: boolean
     imageForeground?: string
   }
 
@@ -22,7 +22,7 @@
 >
   {#if image}
     <img
-      src={image}
+      src="og-background"
       alt={title}
       class="h-full w-full"
       style="position: absolute; object-fit: cover; object-position: center; z-index: 0"

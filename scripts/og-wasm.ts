@@ -1,9 +1,12 @@
 import {createRequire} from 'node:module'
-import type {Plugin} from 'vite'
+import {fileURLToPath} from 'node:url'
+import {normalizePath, type Plugin} from 'vite'
 
 /** Use Satori's precompiled layout module in Workers. */
 export function ogWasm(): Plugin {
-  const require = createRequire(import.meta.resolve('@ethercorps/sveltekit-og'))
+  const imageResponse = import.meta.resolve('@ethercorps/sveltekit-og')
+  const require = createRequire(imageResponse)
+  const renderer = normalizePath(fileURLToPath(new URL('./helpers/create.js', imageResponse)))
   const standalone = require.resolve('satori/standalone').replace(/\.cjs$/, '.js')
   const layout = require.resolve('satori/layout.wasm')
   const id = '\0satori-wasm'
@@ -18,7 +21,25 @@ export function ogWasm(): Plugin {
       return `import satori, {init} from ${JSON.stringify(standalone)};
         import layout from ${JSON.stringify(`${layout}?module`)};
         await init(layout);
-        export default satori;`
+
+        function setBackground(node, image) {
+          if (node?.type === 'img' && node.props.src === 'og-background') {
+            node.props.src = image;
+          } else {
+            const children = node?.props?.children;
+            if (Array.isArray(children)) children.forEach(child => setBackground(child, image));
+            else if (children) setBackground(children, image);
+          }
+        }
+
+        export default function render(node, {backgroundImage, ...options}) {
+          if (backgroundImage) setBackground(node, backgroundImage);
+          return satori(node, options);
+        }`
+    },
+    transform(code, id) {
+      // Satori caches parsed fonts by buffer identity. Copy the options without copying the font data.
+      if (id === renderer) return code.replace('structuredClone(imageOptions)', '{...imageOptions}')
     },
   }
 }

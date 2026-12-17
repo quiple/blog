@@ -51,12 +51,25 @@ void test('OG renderer accepts the precompiled layout module without runtime WAS
       throw Error('Runtime WASM compilation is forbidden')
     }
     const {default: render} = await import(`data:text/javascript;base64,${Buffer.from(code.code).toString('base64')}`)
+    const png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVFMAAAAASUVORK5CYII='
     const svg = await render(
-      {type: 'div', props: {children: 'Blog OG', style: {display: 'flex', fontSize: 48}}},
-      {width: 1200, height: 630, fonts: [{name: 'Astr', data: font, weight: 600}]},
+      {
+        type: 'div',
+        props: {
+          children: [{type: 'img', props: {src: 'og-background', width: 32, height: 32}}, 'Blog OG'],
+          style: {display: 'flex', fontSize: 48},
+        },
+      },
+      {
+        width: 1200,
+        height: 630,
+        fonts: [{name: 'Astr', data: font, weight: 600}],
+        backgroundImage: Uint8Array.from(Buffer.from(png, 'base64')).buffer,
+      },
     )
     assert.match(svg, /^<svg/)
     assert.match(svg, /<path/)
+    assert.ok(svg.includes(`data:image/png;base64,${png}`))
   } finally {
     WebAssembly.instantiate = instantiate
     WebAssembly.compile = compile
