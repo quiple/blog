@@ -13,15 +13,13 @@ pnpm run dev
 
 | 명령                    | 용도                             |
 | ----------------------- | -------------------------------- |
+| `pnpm run check`        | 앱과 Svelte 컴포넌트 타입 검사   |
+| `pnpm run check:watch`  | 파일 변경 시 앱 타입 검사        |
 | `pnpm run lint`         | Oxlint로 코드 검사               |
 | `pnpm run check:import` | 가사 가져오기 스크립트 타입 검사 |
 | `pnpm run check:render` | 렌더링 스크립트 타입 검사        |
 
-`pnpm run check`는 `svelte-kit sync`로 설정을 생성하고 TypeScript 7.1 기반의 `svelte-check --tsgo`를 실행합니다. 현재 설정에서는 Svelte 콘텐츠 매퍼 오류가 발생하므로, 앱 타입 검사는 함께 설치한 TypeScript 6 기반의 명령을 사용할 수 있습니다.
-
-```sh
-pnpm exec svelte-check --tsconfig ./tsconfig.json
-```
+`pnpm run check`와 `pnpm run check:watch`는 `svelte-kit sync` 후 TypeScript 7.1 RC와 Svelte 콘텐츠 매퍼로 앱을 검사합니다. `svelte-check --tsgo`는 실험적 기능입니다. 기본 `typescript` 패키지는 TypeScript 6을 사용하는 도구와의 호환을 위해 함께 설치합니다.
 
 가사 데이터 형식과 가져오기 명령은 [가사 작성 안내](src/posts/lyric/README.md)에 정리되어 있습니다.
 
