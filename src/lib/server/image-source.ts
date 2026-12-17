@@ -23,4 +23,3 @@ export function decodeImagePath(encoded: string) {
     return
   }
 }
-export const IMAGES_BINDING_MAX_BYTES = 20_000_000

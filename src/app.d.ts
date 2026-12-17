@@ -17,7 +17,6 @@ declare global {
     interface Env {
       R2: R2Bucket
       IMAGES: ImagesBinding
-      IMAGE_TRANSFORM_ORIGIN?: string
       INTERNAL_IMAGE_SECRET?: string
     }
   }
