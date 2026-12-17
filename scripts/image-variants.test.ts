@@ -9,6 +9,7 @@ import {
 } from '../src/lib/image-presets.ts'
 import {getImageVariant} from '../src/lib/server/image-variants.ts'
 import {decodeImagePath, getImageContentType} from '../src/lib/server/image-source.ts'
+import {createImageSourceToken, isImageSourceAuthorized} from '../src/lib/server/image-credentials.ts'
 
 function variant(query: string) {
   return getImageVariant(new URLSearchParams(query))
@@ -41,4 +42,19 @@ void test('only recognized image object keys can be addressed', () => {
   assert.equal(getImageContentType(path), 'image/heic')
   assert.equal(getImageContentType('article/preview.constructor'), undefined)
   assert.equal(getImageContentType('article/preview.html'), undefined)
+})
+
+void test('large-image source tokens expire and authorize a single object key', () => {
+  const now = Date.UTC(2026, 11, 17)
+  const path = 'article/large-photo.png'
+  const secret = 'test-image-secret'
+  const token = createImageSourceToken(path, secret, now)
+  const query = new URLSearchParams({token})
+
+  assert.equal(isImageSourceAuthorized(path, query, secret, now), true)
+  assert.equal(isImageSourceAuthorized('article/other.png', query, secret, now), false)
+  assert.equal(isImageSourceAuthorized(path, query, 'different-secret', now), false)
+  assert.equal(isImageSourceAuthorized(path, query, secret, now + 31 * 60_000), false)
+  query.append('token', token)
+  assert.equal(isImageSourceAuthorized(path, query, secret, now), false)
 })
