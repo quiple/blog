@@ -1,54 +1,30 @@
-# 이미지 접근용 비밀값 설정
+# 이미지 접근과 배포
 
-`INTERNAL_IMAGE_SECRET`은 `/img/`로 요청할 때 `x-internal-secret` 헤더에 넣는 서버 전용 값입니다. 브라우저 코드, `wrangler.toml`의 `[vars]`, 커밋된 파일에는 넣지 않습니다.
+공개 이미지 API는 게시된 글의 본문과 메타데이터에 연결된 이미지만 변환합니다. Worker는 R2에서 읽은 파일을 Images 바인딩으로 변환하고, 글에서 쓰는 크기만 받습니다. 픽셀 이미지로 지정된 글의 대표 이미지는 원본으로 제공됩니다.
 
-## 로컬 개발과 이미지 크기 수집
+`INTERNAL_IMAGE_SECRET`은 이미지 크기 수집과 아직 배포되지 않은 글의 OG 이미지 사전 생성에 쓰입니다. Worker가 `x-internal-secret` 헤더를 확인합니다. 일반 글 이미지 변환은 이 값 없이 동작합니다.
 
-`.env.example`을 `.env.local`로 복사하고 값을 입력합니다. 이미 `.env.local`이 있으면 덮어쓰지 말고 해당 변수만 수정합니다. 파일 권한은 `chmod 600 .env.local`로 제한합니다.
+## 운영 환경
 
-```dotenv
-INTERNAL_IMAGE_SECRET=
-```
+1. Cloudflare 대시보드의 **R2 → blog → Settings**에서 **Public Development URL**을 끄고, 이 블로그의 내부 원본을 직접 노출하는 **Custom Domains**가 있다면 비활성화합니다. 다른 서비스가 사용하는 도메인은 해당 서비스를 확인한 뒤 변경합니다.
+2. [wrangler.toml](../wrangler.toml)의 `IMAGES` 바인딩과 R2 버킷을 확인합니다. Cloudflare Images에서 변환 사용량을 확인할 수 있습니다. Images 바인딩의 입력 한도는 파일당 20 MB입니다. 기존 R2 이미지가 한도를 넘는 경우에는 배포 전에 해당 객체를 원래 해상도를 유지하는 20 MB 이하 포맷으로 다시 인코딩합니다. [Cloudflare Images 형식과 한도](https://developers.cloudflare.com/images/get-started/limits/)
+3. Worker의 **Settings → Variables and Secrets**에서 기존의 유효한 `INTERNAL_IMAGE_SECRET`을 확인합니다. 새로 설정해야 하는 경우 `pnpm exec wrangler secret put INTERNAL_IMAGE_SECRET`을 실행해 프롬프트에 입력합니다. `pnpm run sync-images`를 쓰는 로컬 환경에도 같은 값을 설정합니다.
+4. `pnpm run deploy`로 배포합니다. Cloudflare **Caching → Cache Rules**에 `/img/`를 강제로 캐시하는 규칙이 있다면 그 경로를 캐시에서 제외합니다. 이전에 원본을 캐시했다면 **Purge Cache**에서 해당 URL을 제거합니다. 기존 WAF 규칙은 유지할 수 있습니다. WAF에서 `/img/`를 전부 막고 있다면 크기 수집용으로 올바른 인증 헤더가 있는 요청만 통과할 수 있게 합니다.
+5. 처음 여는 글의 썸네일·히어로·본문 이미지, 픽셀 폰트 글의 대표 이미지, OG 이미지, giscus 댓글을 확인합니다. giscus가 쓰는 `/giscus/*`와 `/fonts/*`의 CORS 헤더는 Worker 정적 파일 설정에 포함되어 있습니다.
 
-- Vite 개발 서버는 `.env.local`을 읽습니다. 변경 후 개발 서버를 재시작합니다.
-- `pnpm run sync-images`는 Node의 `--env-file-if-exists=.env.local`로 값을 읽습니다. 셸/CI에 같은 환경변수가 있으면 그 값이 우선합니다.
-- Wrangler 로컬 실행은 `.dev.vars`에 같은 이름으로 설정할 수 있습니다. 이 파일도 Git에서 제외됩니다.
-- `.env*`, `.dev.vars*`는 Git에서 제외하며 `.env.example`, `.dev.vars.example`만 예외입니다. 예시 파일에는 실제 값을 쓰지 않습니다. `git add -f`는 이 보호를 우회하므로 사용하지 않습니다.
-
-```sh
-git check-ignore .env.local .env.test .dev.vars
-```
-
-## 운영 환경: 배포 전에 설정
-
-프로젝트 루트에서 설치된 Wrangler를 사용합니다.
+R2에 읽기 전용 S3 자격 증명으로 연결한 AWS CLI가 있다면 다음 명령으로 큰 객체의 키와 바이트 단위 용량을 확인할 수 있습니다. `<계정 ID>`는 Cloudflare 대시보드에 표시되는 값입니다.
 
 ```sh
-npx wrangler secret put INTERNAL_IMAGE_SECRET
+aws s3api list-objects-v2 \
+  --endpoint-url 'https://<계정 ID>.r2.cloudflarestorage.com' \
+  --bucket blog --prefix img/ \
+  --query 'Contents[?Size > `20000000`].[Key, Size]' --output text
 ```
 
-프롬프트에 값을 입력합니다. 명령 인수에 직접 값을 넣어 셸 이력에 남기지 않습니다. 현재 `wrangler.toml`의 Worker 대상은 `quiple-blog`입니다. 별도 Wrangler environment를 운영한다면 해당 환경에도 따로 등록해야 합니다.
+## 로컬 개발
 
-Cloudflare 대시보드에서도 Worker의 Settings → Variables and Secrets에서 Secret으로 추가할 수 있습니다. 등록 없이 새 코드를 배포하면 이미지 변환 요청이 503으로 실패합니다. R2에서 직접 반환하는 허용된 원본 이미지 경로에는 이 Secret이 필요하지 않습니다.
+`.env.example`을 참고해 `.env.local`에 `INTERNAL_IMAGE_SECRET`을 설정합니다. `pnpm run sync-images`는 이 파일이나 셸 환경의 값을 읽습니다. Wrangler에서 원본 접근을 확인할 때는 `.dev.vars`에 넣을 수 있습니다. 비밀값은 명령 인수나 `wrangler.toml`의 일반 변수로 전달하지 않습니다.
 
-## 기존 값 교체
+새 글의 이미지 파일은 OG 사전 생성 전에 R2에 올립니다. 배포 전의 이미지를 읽을 때는 로컬의 `INTERNAL_IMAGE_SECRET`을 사용합니다. 설정 후에도 사전 생성이 불가능한 환경에서는 `pnpm run deploy:fast`로 배포하면 OG 이미지가 요청 시 생성됩니다.
 
-기존 값은 과거 코드에 기록됐으므로 새 임의값으로 교체해야 합니다. 비밀번호 관리자의 생성 기능 등으로 충분히 긴 새 값을 만들고 안전하게 보관합니다.
-
-1. Cloudflare WAF/사용자 지정 규칙 등에서 `x-internal-secret`을 검사하는 위치를 확인합니다. 이 저장소의 `/img/` 핸들러 자체에는 헤더 검증 코드가 없습니다. 이번 변경은 기존 송신 측 비밀값만 분리했으며 접근 제어 규칙을 새로 만들지는 않았습니다.
-2. Worker Secret, 로컬 `.env.local`, 사용 중인 CI Secret과 수신 측 검사 규칙을 같은 새 값으로 맞춥니다. 코드 배포와 수신 규칙 전환을 조율해야 하며 서로 다른 값인 동안 이미지 요청이 실패할 수 있습니다.
-3. 실제 이미지 표시와 이미지 크기 수집을 확인하고, 기존 값이 더 이상 수신 규칙에서 허용되지 않는지 확인합니다. 기존 값의 유효성은 Git 파일을 삭제한다고 없어지지 않습니다.
-
-Cloudflare Secret 등록/교체, 수신 규칙 변경과 배포는 이번 코드 변경으로 자동 실행되지 않습니다.
-
-## Git 이력과 공개 배포본
-
-현재 추적 파일의 하드코딩만 제거한 상태입니다. 이 변경을 커밋해도 과거 커밋에는 이전 값이 남습니다.
-
-- 정리한 코드의 새 공개 저장소를 만들 경우 기존 `.git`이나 `.env.local`을 복사하지 않습니다. 공개할 파일을 명시적으로 선택해 내보냅니다.
-- 기존 저장소와 이력을 공개할 경우 `git-filter-repo` 등으로 모든 관련 브랜치/태그의 값을 제거하는 별도 이력 정리가 필요합니다. 커밋 해시 변경과 강제 푸시를 수반하므로 백업·협업자 조율 후 진행합니다. 삭제된 과거 파일도 대상입니다.
-- 이미 공유된 복제본, 원격 캐시, 빌드 산출물은 이력 재작성만으로 회수되지 않습니다. 키 교체가 우선입니다.
-
-공개 직전에는 실제 공개할 파일/참조를 다시 검사합니다. `.gitignore`는 이미 추적 중인 파일이나 과거 커밋을 지우지 않습니다.
-
-참고: [Cloudflare Workers Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+교체된 값은 Git 이력에 남아 있을 수 있습니다. 이력을 다시 쓰더라도 배포된 값의 유효성이나 이미 공유된 복제본에는 영향을 주지 않으므로, 운영에는 폐기한 값을 사용하지 않습니다.

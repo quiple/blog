@@ -1,12 +1,16 @@
 import type {ComponentProps} from 'svelte'
+import {building, dev} from '$app/env'
+import {INTERNAL_IMAGE_SECRET} from '$app/env/private'
 import {read} from '$app/server'
 import astrFontPath from '#lib/assets/fonts/AstrDisplay-SemiBold.otf?url'
 import plexSansJPFontPath from '#lib/assets/fonts/IBMPlexSansJP-Bold.otf?url'
 import {getCompiledContent} from '#lib/compiled-content.js'
 import OgImage from '#lib/components/og/post.svelte'
 import {getAllBlogContentMetadata, parseMatter, rawBlogContent} from '#lib/content.js'
+import {OG_IMAGE_HEIGHT} from '#lib/image-presets.js'
 import {songArtists} from '#lib/lyrics/artists.server.js'
 import {songMetadata} from '#lib/lyrics/catalog.server.js'
+import {getImageUrl} from '#lib/utils.js'
 import type {EntryGenerator, RequestHandler} from './$types'
 
 export const entries: EntryGenerator = () => {
@@ -35,7 +39,27 @@ function getResolvedFontOptions() {
   return resolvedFontOptionsPromise
 }
 
-export const GET: RequestHandler = async ({params}) => {
+async function loadOgImage(path: string, fetchImage: typeof fetch) {
+  const url = getImageUrl(path, {h: OG_IMAGE_HEIGHT, f: 'png', absolute: building})
+  let response = await fetchImage(url, {redirect: 'manual'})
+  if (!response.ok && building && INTERNAL_IMAGE_SECRET) {
+    await response.body?.cancel()
+    response = await fetchImage(url, {
+      headers: {'x-internal-secret': INTERNAL_IMAGE_SECRET},
+      redirect: 'manual',
+    })
+  }
+  const contentType = response.headers.get('Content-Type')
+  if (!response.ok || !contentType?.startsWith('image/')) {
+    await response.body?.cancel()
+    if (dev) return
+    throw new Error(`Could not load OG image: ${path} (${response.status})`)
+  }
+  const bytes = await response.arrayBuffer()
+  return `data:${contentType};base64,${Buffer.from(bytes).toString('base64')}`
+}
+
+export const GET: RequestHandler = async ({params, fetch}) => {
   let props: ComponentProps<typeof OgImage>
   if (params.category === 'lyric') {
     const song = songMetadata.get(params.slug)
@@ -53,10 +77,11 @@ export const GET: RequestHandler = async ({params}) => {
     const compiledContent = getCompiledContent(matchPath)
     if (!rawContent || !compiledContent) return new Response(null, {status: 404})
     const {data} = parseMatter(rawContent)
+    const image = data.originalImage ?? data.image
     props = {
       title: compiledContent.title,
       category: params.category as string,
-      image: (data.originalImage as string) ?? (data.image as string),
+      image: typeof image === 'string' ? await loadOgImage(image, fetch) : undefined,
       imageForeground: (data.imageForeground as string) ?? '09090b',
     }
   }

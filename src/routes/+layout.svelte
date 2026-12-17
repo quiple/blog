@@ -22,7 +22,7 @@
   <meta property="og:site_name" content="quiple" />
 </svelte:head>
 
-<ModeWatcher />
+<ModeWatcher disableHeadScriptInjection />
 
 <Header />
 

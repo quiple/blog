@@ -1,3 +1,5 @@
+import {THUMBNAIL_HEIGHTS} from './image-presets.ts'
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type WithoutChild<T> = T extends {child?: any} ? Omit<T, 'child'> : T
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -32,7 +34,7 @@ export function getCategoryName(category: string) {
 
 export function getImageUrl(
   path: string,
-  options: {w?: number; h?: number; q?: number; f?: string; fit?: 'cover'; absolute?: boolean; original?: boolean} = {},
+  options: {w?: number; h?: number; f?: 'png'; absolute?: boolean; original?: boolean} = {},
 ) {
   const baseUrl = options.absolute ? 'https://quiple.dev' : ''
 
@@ -45,9 +47,7 @@ export function getImageUrl(
   if (options.original) parts.push('original=true')
   if (options.w) parts.push(`w=${options.w}`)
   if (options.h) parts.push(`h=${options.h}`)
-  if (options.q) parts.push(`q=${options.q}`)
   if (options.f) parts.push(`f=${options.f}`)
-  if (options.fit) parts.push(`fit=${options.fit}`)
 
   return `${baseUrl}/api/img/${encodedPath}${parts.length ? `?${parts.join('&')}` : ''}`
 }
@@ -65,6 +65,7 @@ export function getPostThumbnail(path: string, isPixelImage = false) {
   if (isPixelImage) return {src: getImageUrl(path, {original: true}), srcset: undefined}
 
   const url = getImageUrl(path)
-  const src = `${url}?h=88`
-  return {src, srcset: `${src} 1x, ${url}?h=176 2x`}
+  const [small, large] = THUMBNAIL_HEIGHTS
+  const src = `${url}?h=${small}`
+  return {src, srcset: `${src} 1x, ${url}?h=${large} 2x`}
 }

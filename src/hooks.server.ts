@@ -15,7 +15,7 @@ function createMarkdownResponse(content: string) {
   })
 }
 
-export const handle: Handle = async ({event, resolve}) => {
+const handleRequest: Handle = async ({event, resolve}) => {
   const accept = event.request.headers.get('accept')
   const {pathname, origin} = event.url
 
@@ -55,4 +55,16 @@ export const handle: Handle = async ({event, resolve}) => {
   }
 
   return resolve(event)
+}
+
+export const handle: Handle = async (input) => {
+  const original = await handleRequest(input)
+  const response = new Response(original.body, original)
+  response.headers.set('X-Content-Type-Options', 'nosniff')
+  response.headers.set('X-Frame-Options', 'DENY')
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  if (input.event.url.protocol === 'https:') {
+    response.headers.set('Strict-Transport-Security', 'max-age=31536000')
+  }
+  return response
 }

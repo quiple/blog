@@ -5,7 +5,7 @@ import {test} from 'node:test'
 import {build} from 'vite'
 import {ogWasm} from './og-wasm.ts'
 
-void test('OG renderer accepts precompiled Yoga without runtime WASM compilation', async () => {
+void test('OG renderer accepts the precompiled layout module without runtime WASM compilation', async () => {
   const result = await build({
     configFile: false,
     publicDir: false,
@@ -18,11 +18,11 @@ void test('OG renderer accepts precompiled Yoga without runtime WASM compilation
         enforce: 'pre',
         resolveId(id) {
           if (id.endsWith('og-wasm-test')) return '\0og-wasm-test'
-          if (id.endsWith('.wasm?module')) return '\0test-yoga'
+          if (id.endsWith('/layout.wasm?module')) return '\0test-layout'
         },
         load(id) {
           if (id === '\0og-wasm-test') return 'export {default} from "satori";'
-          if (id === '\0test-yoga') return 'export default globalThis.__testYoga;'
+          if (id === '\0test-layout') return 'export default globalThis.__testLayout;'
         },
       },
     ],
@@ -33,12 +33,14 @@ void test('OG renderer accepts precompiled Yoga without runtime WASM compilation
   const code = output.output.find((chunk) => chunk.type === 'chunk' && chunk.isEntry)
   if (!code || code.type !== 'chunk') throw Error('Missing entry')
   const require = createRequire(import.meta.resolve('@ethercorps/sveltekit-og'))
-  const yoga = new WebAssembly.Module(await readFile(require.resolve('satori/yoga.wasm')))
+  const layout = new WebAssembly.Module(await readFile(require.resolve('satori/layout.wasm')))
   const font = await readFile('src/lib/assets/fonts/AstrDisplay-SemiBold.otf')
   const instantiate = WebAssembly.instantiate
   const compile = WebAssembly.compile
-  const wasmGlobals = globalThis as typeof globalThis & {__testYoga?: WebAssembly.Module}
-  wasmGlobals.__testYoga = yoga
+  const wasmGlobals = globalThis as typeof globalThis & {
+    __testLayout?: WebAssembly.Module
+  }
+  wasmGlobals.__testLayout = layout
   try {
     // Workers accepts WebAssembly.Module, but rejects compilation from bytes.
     WebAssembly.instantiate = ((module: WebAssembly.Module, imports: WebAssembly.Imports) => {
@@ -58,6 +60,6 @@ void test('OG renderer accepts precompiled Yoga without runtime WASM compilation
   } finally {
     WebAssembly.instantiate = instantiate
     WebAssembly.compile = compile
-    delete wasmGlobals.__testYoga
+    delete wasmGlobals.__testLayout
   }
 })

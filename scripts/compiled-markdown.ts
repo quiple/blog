@@ -17,6 +17,7 @@ import smartypants from 'remark-smartypants'
 import {SKIP, visit} from 'unist-util-visit'
 import type {Plugin} from 'vite'
 import {parseRenderedLanguageTemplate} from '../src/lib/language-template.ts'
+import {ARTICLE_IMAGE_WIDTHS} from '../src/lib/image-presets.ts'
 import {generateDescription, processTitle} from '../src/lib/markdown.ts'
 import {mdxHandlers, preprocessMdx} from '../src/lib/mdx.ts'
 import remarkRuby from '../src/lib/remark-ruby.ts'
@@ -31,13 +32,13 @@ const imageSizeMap = JSON.parse(await readFile(imageSizesPath, 'utf8')) as Recor
 >
 const widthClassRegex = /(^|\s)w-/
 const maxHeightClassRegex = /\bmax-h-(\d+(?:\.\d+)?)\b/
-const IMAGE_WIDTHS = [343, 384, 416, 576, 672, 686, 768, 960, 1152, 1344]
 const DEFAULT_SIZES = '(min-width: 1536px) 672px, (min-width: calc(576px + 32px)) 576px, calc(100vw - 32px)'
 
 export interface CompiledPostContent {
   contentHtml: string
   description: string
   title: string
+  imagePaths: string[]
 }
 
 function escapeHtmlAttr(value: unknown) {
@@ -71,7 +72,7 @@ function imageFrameStyle(width: unknown, height: unknown, style?: unknown) {
     .join('; ')
 }
 
-function imagePreviewAttributes(path: string, loading: unknown) {
+function imagePreviewAttributes(path: string, loading: string) {
   return {
     'data-src': getPostThumbnail(path).src,
     alt: '',
@@ -106,7 +107,7 @@ function imageFrameHtml({
   className?: string
   style?: unknown
   imgClassName?: string
-  loading?: unknown
+  loading?: string
   decoding?: unknown
 }) {
   const frameStyle = imageFrameStyle(width, height, style)
@@ -147,11 +148,12 @@ function rehypeRubyLanguageTemplates() {
 }
 
 function rehypeImageSizes(isProduction: boolean) {
-  return (tree: any) => {
+  return (tree: HastRoot, file: {data: Record<string, unknown>}) => {
+    const imagePaths = file.data.imagePaths as string[]
     visit(tree, 'element', (node) => {
       if (node.tagName === 'img') {
         const src = node.properties.src
-        if (!src) return
+        if (typeof src !== 'string' || !src) return
 
         let srcClean = src
         const baseUrl = isProduction ? 'https://quiple.dev' : ''
@@ -163,9 +165,10 @@ function rehypeImageSizes(isProduction: boolean) {
           srcClean = src.slice(baseUrl.length)
         }
         if (srcClean.charCodeAt(0) === 47) srcClean = srcClean.slice(1)
+        imagePaths.push(srcClean)
 
         const imageProperties = node.properties
-        const loading = imageProperties.loading || 'lazy'
+        const loading = htmlAttrString(imageProperties.loading) || 'lazy'
         const sizeInfo = imageSizeMap[srcClean]
         const width = node.properties.width || sizeInfo?.width
         const height = node.properties.height || sizeInfo?.height
@@ -173,7 +176,7 @@ function rehypeImageSizes(isProduction: boolean) {
 
         node.tagName = 'span'
         node.properties = {
-          className: cn('mdx-image-frame bg-muted animate-pulse', node.properties.className),
+          className: cn('mdx-image-frame bg-muted animate-pulse', node.properties.className).split(' '),
           style: frameStyle || undefined,
         }
         node.children = [
@@ -187,12 +190,12 @@ function rehypeImageSizes(isProduction: boolean) {
             type: 'element',
             tagName: 'img',
             properties: {
-              ...getResponsiveImage(srcClean, 1344, IMAGE_WIDTHS),
+              ...getResponsiveImage(srcClean, 1344, ARTICLE_IMAGE_WIDTHS),
               sizes: loading === 'lazy' ? `auto, ${DEFAULT_SIZES}` : DEFAULT_SIZES,
               alt: imageProperties.alt,
               width,
               height,
-              className: 'opacity-0 transition-opacity',
+              className: ['opacity-0', 'transition-opacity'],
               loading,
               decoding: imageProperties.decoding || 'async',
             },
@@ -202,9 +205,10 @@ function rehypeImageSizes(isProduction: boolean) {
         return SKIP
       } else if (
         node.tagName === 'iframe' &&
-        (node.properties.src?.includes('youtube.com') || node.properties.className?.includes('aspect-video'))
+        ((typeof node.properties.src === 'string' && node.properties.src.includes('youtube.com')) ||
+          (Array.isArray(node.properties.className) && node.properties.className.includes('aspect-video')))
       ) {
-        const existingStyle = node.properties.style || ''
+        const existingStyle = typeof node.properties.style === 'string' ? node.properties.style : ''
         if (!existingStyle.includes('aspect-ratio')) {
           node.properties.style =
             `${existingStyle}${existingStyle ? ';' : ''} aspect-ratio: 16 / 9; width: 100%; height: auto;`.trim()
@@ -215,7 +219,8 @@ function rehypeImageSizes(isProduction: boolean) {
 }
 
 function figure() {
-  return (tree: Root) => {
+  return (tree: Root, file: {data: Record<string, unknown>}) => {
+    const imagePaths = file.data.imagePaths as string[]
     visit(tree, (node) => {
       if (node.type !== 'containerDirective' && node.type !== 'leafDirective') return
       if (node.name !== 'figure' && node.name !== 'youtube' && node.name !== 'spotify' && node.name !== 'tweet') return
@@ -228,6 +233,7 @@ function figure() {
 
       if (node.name === 'figure') {
         const srcClean = attributes.src?.replace('\\_', '_') || ''
+        if (srcClean) imagePaths.push(srcClean)
         const sizeInfo = imageSizeMap[srcClean]
         const widthValue = attributes.width || sizeInfo?.width
         const heightValue = attributes.height || sizeInfo?.height
@@ -244,7 +250,7 @@ function figure() {
 
         content = imageFrameHtml({
           path: srcClean,
-          ...getResponsiveImage(srcClean, 1344, IMAGE_WIDTHS),
+          ...getResponsiveImage(srcClean, 1344, ARTICLE_IMAGE_WIDTHS),
           sizes: attributes.sizes || DEFAULT_SIZES,
           alt: attributes.alt ?? '',
           width: widthValue || undefined,
@@ -309,12 +315,14 @@ async function compilePost(
   processor: ReturnType<typeof createMarkdownProcessor>,
 ): Promise<CompiledPostContent> {
   const {content, data} = matter(rawContent)
-  const contentHtml = (await processor.process(preprocessMdx(content))).toString()
+  const imagePaths: string[] = []
+  const contentHtml = (await processor.process({value: preprocessMdx(content), data: {imagePaths}})).toString()
 
   return {
     contentHtml,
     description: await generateDescription(content),
     title: await processTitle(String(data.title ?? '')),
+    imagePaths,
   }
 }
 

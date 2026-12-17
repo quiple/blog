@@ -1,4 +1,5 @@
 import {getAllBlogContentMetadata} from '#lib/content.js'
+import {SITEMAP_IMAGE_WIDTH} from '#lib/image-presets.js'
 import {songMetadata} from '#lib/lyrics/catalog.server.js'
 import {absoluteUrl, toSitemapDateTime} from '#lib/seo.js'
 import {getImageUrl} from '#lib/utils.js'
@@ -50,7 +51,7 @@ export const GET: RequestHandler = async () => {
         xmlElement('changefreq', 'monthly'),
         xmlElement('priority', post.category === 'font' ? '0.9' : '0.8'),
         image
-          ? `<image:image>${xmlElement('image:loc', getImageUrl(image, {w: 1200, absolute: true}))}${xmlElement('image:title', post.title)}</image:image>`
+          ? `<image:image>${xmlElement('image:loc', getImageUrl(image, {w: SITEMAP_IMAGE_WIDTH, absolute: true}))}${xmlElement('image:title', post.title)}</image:image>`
           : '',
       ]
     }),

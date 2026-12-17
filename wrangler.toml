@@ -7,6 +7,9 @@ preview_urls = false
 [assets]
 binding = "ASSETS"
 
+[images]
+binding = "IMAGES"
+
 [observability]
 enabled = true
 
