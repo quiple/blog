@@ -68,8 +68,8 @@ export async function compareNative() {
     for (const time of [0, 5100, 7200, 11000, 17100, 31000, 59000, 62000]) {
       native.setCurrentTime(time, true)
       port.setCurrentTime(time, true)
-      await native.calcLayout('rebuild-view')
-      await port.calcLayout('rebuild-view')
+      native.calcLayout('rebuild-view')
+      port.calcLayout('rebuild-view')
       const origin = port.currentLyricGroups[0].top - native.currentLyricGroups[0].top
       for (let i = 0; i < 10; i++) {
         const a = native.currentLyricGroups[i],

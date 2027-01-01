@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url))
 const entry = 'virtual:lyric-autospace-test'
 const resolvedEntry = `\0${entry}`
 
-test('full lyrics preserve text and annotations while spacing word boundaries', async () => {
+void test('full lyrics preserve text and annotations while spacing word boundaries', async () => {
   const fixture: Plugin = {
     name: 'lyric-autospace-test-fixture',
     resolveId(id) {

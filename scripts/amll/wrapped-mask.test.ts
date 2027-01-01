@@ -5,7 +5,7 @@ import {build} from 'vite'
 import {chromium} from 'playwright'
 import {documentLyrics} from './plugin.ts'
 
-test('wrapped emphasized word highlights its second row last, including after resize', async () => {
+void test('wrapped emphasized word highlights its second row last, including after resize', async () => {
   const result = await build({
     configFile: false,
     publicDir: false,

@@ -10,12 +10,12 @@ import {importPubDate} from './pub-date.ts'
 
 const exec = promisify(execFile)
 
-test('import publication dates use Seoul time at day and year boundaries', () => {
+void test('import publication dates use Seoul time at day and year boundaries', () => {
   assert.equal(importPubDate(new Date('2026-12-31T14:59:59Z')), '2026-12-31T23:59')
   assert.equal(importPubDate(new Date('2026-12-31T15:00:00Z')), '2027-01-01T00:00')
 })
 
-test('file and stdout imports record the same Seoul minute as their import timestamp', async () => {
+void test('file and stdout imports record the same Seoul minute as their import timestamp', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'lyric-pub-date-'))
   try {
     const input = join(directory, 'fixture.ttml')
@@ -41,7 +41,7 @@ test('file and stdout imports record the same Seoul minute as their import times
   }
 })
 
-test('new LRC conversions include a publication date', async () => {
+void test('new LRC conversions include a publication date', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'lyric-conv-date-'))
   try {
     const input = join(directory, 'fixture.lrc')

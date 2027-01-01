@@ -4,7 +4,7 @@
 
 ## 로컬 개발
 
-Node.js 26과 pnpm 12.29.0을 사용합니다. pnpm 버전은 [package.json](package.json)의 `packageManager` 필드에, 설치할 의존성 버전은 [pnpm-lock.yaml](pnpm-lock.yaml)에 기록합니다.
+Node.js 26과 pnpm을 사용합니다. [package.json](package.json)의 `packageManager` 필드에 지정한 pnpm 버전으로 [pnpm-lock.yaml](pnpm-lock.yaml)에 기록된 의존성을 설치하세요.
 
 ```sh
 pnpm install
@@ -19,19 +19,24 @@ pnpm run dev
 | `pnpm run check:import` | 가사 가져오기 스크립트 타입 검사 |
 | `pnpm run check:render` | 렌더링 스크립트 타입 검사        |
 
-`pnpm run check`와 `pnpm run check:watch`는 `svelte-kit sync` 후 TypeScript 7.1 RC와 Svelte 콘텐츠 매퍼로 앱을 검사합니다. `svelte-check --tsgo`는 실험적 기능입니다. 기본 `typescript` 패키지는 TypeScript 6을 사용하는 도구와의 호환을 위해 함께 설치합니다.
+`svelte-check`는 설치된 TypeScript 7.1을 자동으로 감지합니다. Svelte 컴포넌트 검사에 필요한 콘텐츠 매퍼는 [tsconfig.svelte.json](tsconfig.svelte.json)에서만 활성화합니다. Oxlint는 [tsconfig.json](tsconfig.json)을 사용합니다.
 
 가사 데이터 형식과 가져오기 명령은 [가사 작성 안내](src/posts/lyric/README.md)에 정리되어 있습니다.
 
 ## 빌드와 배포
 
-| 명령                  | 용도                                 |
-| --------------------- | ------------------------------------ |
-| `pnpm run build:fast` | 기본 빌드                            |
-| `pnpm run build`      | OG 이미지 사전 생성을 포함한 빌드    |
-| `pnpm run preview`    | Wrangler로 빌드 결과를 로컬에서 실행 |
+| 명령                                       | 용도                                            |
+| ------------------------------------------ | ----------------------------------------------- |
+| `pnpm run build:fast`                      | 기본 빌드                                       |
+| `pnpm run build`                           | OG 이미지 사전 생성을 포함한 빌드               |
+| `pnpm run preview`                         | Vite로 빌드한 Worker를 로컬에서 실행            |
+| `pnpm exec cf deploy --prebuilt --dry-run` | 업로드 없이 직전 빌드의 배포 설정과 바인딩 확인 |
+| `pnpm run deploy`                          | OG 이미지 사전 생성 후 배포                     |
+| `pnpm run deploy:fast`                     | OG 이미지 사전 생성을 건너뛰고 배포             |
 
-자체 배포하려면 [wrangler.toml](wrangler.toml)의 Worker와 R2 설정을 배포 환경에 맞게 지정하고 R2에 이미지 원본을 준비하세요. 인증 토큰과 운영 비밀값은 배포 환경에서 관리합니다. [이미지 접근용 Secret 설정](docs/image-access-secret.md)을 참고하세요.
+자체 배포하려면 [cloudflare.config.ts](cloudflare.config.ts)의 Worker와 R2 설정을 배포 환경에 맞게 지정하고 R2에 이미지 원본을 준비하세요. 인증 토큰과 운영 비밀값은 배포 환경에서 관리합니다. [이미지 접근용 Secret 설정](docs/image-access-secret.md)을 참고하세요.
+
+Cloudflare Workers Builds에서는 빌드 명령을 `pnpm run build`, 배포 명령을 `pnpm exec cf deploy --prebuilt`로 설정하세요. 배포 단계에서는 SvelteKit 어댑터가 생성한 `.cloudflare/output/v1/`을 그대로 사용합니다.
 
 ## 소스 코드와 라이선스
 

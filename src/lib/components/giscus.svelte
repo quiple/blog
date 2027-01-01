@@ -70,7 +70,7 @@
   {/if}
 </div>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   :global(#comments) {
     @apply mt-8 block border-t pt-4;

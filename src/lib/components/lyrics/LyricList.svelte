@@ -18,8 +18,10 @@
         </div>
         {#if song.translation}
           <p
-            class:mb-1={!!(song.artists?.length || song.year)}
-            class="line-clamp-3 text-sm text-chart-4 dark:text-chart-1"
+            class={[
+              'line-clamp-3 text-sm text-chart-4 dark:text-chart-1',
+              (song.artists?.length || song.year) && 'mb-1',
+            ]}
           >
             {song.translation}
           </p>
@@ -27,7 +29,10 @@
         {#if song.artists?.length || song.year}
           <div class="mt-px flex items-start justify-between gap-2">
             <small class="text-muted-foreground">
-              {#if song.year}{song.year}년{#if song.artists?.length}&#8194;&middot;&#8194;{/if}{/if}{#each song.artists ?? [] as artist, index (artist.slug)}{#if index > 0}{', '}{/if}<span
+              {#if song.year}{song.year}년{#if song.artists?.length}&#8194;&middot;&#8194;{/if}{/if}{#each
+                song.artists ?? [] as artist, index (artist.slug)
+              }
+                {#if index > 0}{', '}{/if}<span
                   lang={artist.translation || artist.lang === 'ko' ? undefined : (artist.lang ?? '')}
                 >
                   {artist.translation || artist.name}

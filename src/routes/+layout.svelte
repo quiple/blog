@@ -30,7 +30,7 @@
   {@render children()}
 </main>
 
-<style>
+<style lang="postcss">
   @charset "UTF-8";
   @reference '#app.css';
   :root {

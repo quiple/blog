@@ -7,7 +7,7 @@ import {build} from 'vite'
 import {documentLyrics} from '../amll/plugin.ts'
 import {installRenderClock} from './browser.ts'
 
-test('export blur setting controls the actual lyric player', async () => {
+void test('export blur setting controls the actual lyric player', async () => {
   const component = fileURLToPath(new URL('../../src/lib/components/lyrics/SyncedLyrics.svelte', import.meta.url))
   const model = fileURLToPath(new URL('../../src/lib/lyrics/model.ts', import.meta.url))
   const library = fileURLToPath(new URL('../../src/lib/', import.meta.url))

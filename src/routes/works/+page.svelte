@@ -144,12 +144,10 @@
     node.addEventListener('pointermove', handlePointerMove)
     node.addEventListener('pointerleave', handlePointerLeave)
 
-    return {
-      destroy() {
-        if (frameId) cancelAnimationFrame(frameId)
-        node.removeEventListener('pointermove', handlePointerMove)
-        node.removeEventListener('pointerleave', handlePointerLeave)
-      },
+    return () => {
+      if (frameId) cancelAnimationFrame(frameId)
+      node.removeEventListener('pointermove', handlePointerMove)
+      node.removeEventListener('pointerleave', handlePointerLeave)
     }
   }
 </script>
@@ -160,7 +158,7 @@
 </svelte:head>
 
 {#snippet workCard(work: Work)}
-  {@const external = work.url.startsWith('http')}
+  {const external = $derived(work.url.startsWith('http'))}
   <a
     href={work.url}
     target={external ? '_blank' : undefined}
@@ -168,7 +166,7 @@
     class="group block h-full outline-none"
     style="perspective: 1000px;"
   >
-    <div use:tilt class="card-dynamic h-full squircle-xl border bg-card">
+    <div {@attach tilt} class="card-dynamic h-full squircle-xl border bg-card">
       <Card.Root
         class="flex h-full flex-col border-none bg-transparent shadow-none group-focus-visible:ring-2 group-focus-visible:ring-ring"
       >

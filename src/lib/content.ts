@@ -1,26 +1,13 @@
-import matter from 'gray-matter'
 import * as v from 'valibot'
+import {compiledBlogContent} from './compiled-content'
 import {BASE_URL} from './constants'
-
-export const rawBlogContent = import.meta.glob<string>('/src/posts/{blog,article,font,patch}/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-})
-
-const matterCache = new Map<string, matter.GrayMatterFile<string>>()
-
-export function parseMatter(rawContent: string) {
-  if (!matterCache.has(rawContent)) {
-    matterCache.set(rawContent, matter(rawContent))
-  }
-  return matterCache.get(rawContent)!
-}
 
 // --- Shared schema fields ---
 
 const trimmedString = v.pipe(v.string(), v.trim())
 const optionalTrimmedString = v.optional(trimmedString)
+// Preserve date-only values as UTC dates and leave local date-times in KST.
+const originalDate = v.union([v.pipe(v.string(), v.isoDate(), v.toDate()), trimmedString])
 
 const baseMetadataFields = {
   category: trimmedString,
@@ -49,7 +36,7 @@ const baseMetadataFields = {
 
 export const blogPostMetadataSchema = v.object({
   ...baseMetadataFields,
-  origDate: v.optional(v.union([v.pipe(v.date()), v.pipe(v.string(), v.trim())])),
+  origDate: v.optional(originalDate),
 })
 
 export const blogArticleMetadataSchema = v.object({
@@ -58,13 +45,13 @@ export const blogArticleMetadataSchema = v.object({
   source: v.optional(v.pipe(v.string(), v.url(), v.trim())),
   author: optionalTrimmedString,
   authorURL: v.optional(v.pipe(v.string(), v.url(), v.trim())),
-  origDate: v.union([v.pipe(v.date()), v.pipe(v.string(), v.trim())]),
+  origDate: originalDate,
 })
 
 export const blogFontMetadataSchema = v.object({
   ...baseMetadataFields,
   downloadURL: v.pipe(v.string(), v.url(), v.trim()),
-  origDate: v.optional(v.union([v.pipe(v.date()), v.pipe(v.string(), v.trim())])),
+  origDate: v.optional(originalDate),
 })
 
 // --- Generic metadata helpers ---
@@ -93,11 +80,10 @@ export type ContentMetadata = ReturnType<typeof getPostMetadataFromMatter> & {me
 let allContentMetadata: ContentMetadata[] | undefined
 
 export function getAllBlogContentMetadata() {
-  allContentMetadata ??= Object.entries(rawBlogContent)
-    .map(([filePath, rawContent]) => {
+  allContentMetadata ??= Object.entries(compiledBlogContent)
+    .map(([filePath, {data}]) => {
       const [, , , category, filename] = filePath.split('/')
       const slug = filename.slice(0, -3)
-      const {data} = parseMatter(rawContent)
       return {media: undefined, ...getPostMetadataFromMatter(category, slug, data)}
     })
     .sort((a, b) => Date.parse(`${b.pubDate}+09:00`) - Date.parse(`${a.pubDate}+09:00`))

@@ -22,7 +22,7 @@ async function fontFixture() {
       --font-sans-ja-theme: Arial, sans-serif; --font-sans-ja-active: var(--font-sans-ja-theme)}`
 }
 
-test(
+void test(
   'export uses Astr first and the selected Hiragino face for Japanese',
   {skip: process.platform !== 'darwin'},
   async () => {
@@ -71,7 +71,7 @@ test(
   },
 )
 
-test(
+void test(
   'export applies the Japanese font to actual main and background lyrics and cached glyphs',
   {skip: process.platform !== 'darwin'},
   async () => {
@@ -207,7 +207,7 @@ test(
   },
 )
 
-test(
+void test(
   'cached Japanese glyphs preserve proportional spacing and ink position',
   {skip: process.platform !== 'darwin'},
   async () => {

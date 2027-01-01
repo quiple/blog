@@ -516,16 +516,14 @@
   <!-- ── Canvas preview area ──────────────────────────────────────── -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
-    class="preview-area"
-    class:cursor-grab={canvasReady && !isDragging}
-    class:cursor-grabbing={canvasReady && isDragging}
+    class={['preview-area', canvasReady && (isDragging ? 'cursor-grabbing' : 'cursor-grab')]}
     bind:this={previewAreaEl}
     onpointerdown={handlePointerDown}
     onpointermove={handlePointerMove}
     onpointerup={handlePointerUp}
     onpointercancel={handlePointerUp}
   >
-    <div class="canvas-wrapper" class:hidden={!canvasReady}>
+    <div class={['canvas-wrapper', {hidden: !canvasReady}]}>
       <canvas bind:this={canvasEl} id="preview" class="preview-canvas"></canvas>
     </div>
     {#if drawing}
@@ -555,9 +553,7 @@
                     <Select.Group>
                       <Select.Label>{group.label}</Select.Label>
                       {#each group.fonts as f}
-                        <Select.Item value={f.value}>
-                          {f.name} ({f.size})
-                        </Select.Item>
+                        <Select.Item value={f.value}>{f.name} ({f.size})</Select.Item>
                       {/each}
                     </Select.Group>
                   {/each}
@@ -719,7 +715,8 @@
       <h2>한글 완성자</h2>
       <ul>
         <li>
-          2,350자: <a
+          2,350자:
+          <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/KSC/KSX1001.TXT"
             target="_blank"
             rel="noopener noreferrer"
@@ -733,7 +730,8 @@
           5자가 추가된 집합.
         </li>
         <li>
-          2,780자: <a href="https://github.com/adobe-type-tools/Adobe-KR" target="_blank" rel="noopener noreferrer">
+          2,780자:
+          <a href="https://github.com/adobe-type-tools/Adobe-KR" target="_blank" rel="noopener noreferrer">
             Adobe-KR-0
           </a>의 모든 한글 완성자. KS X 1001의 2,350자를 포함합니다.
         </li>
@@ -764,7 +762,8 @@
       <h2>한자</h2>
       <ul>
         <li>
-          KS 4,888자: <a
+          KS 4,888자:
+          <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/KSC/KSX1001.TXT"
             target="_blank"
             rel="noopener noreferrer"
@@ -773,7 +772,8 @@
           </a>의 모든 한자.
         </li>
         <li>
-          JIS 2,965자: <a
+          JIS 2,965자:
+          <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/JIS0208.TXT"
             target="_blank"
             rel="noopener noreferrer"
@@ -800,7 +800,8 @@
       <h2>Shift_JIS</h2>
       <ul>
         <li>
-          Shift_JIS: <a
+          Shift_JIS:
+          <a
             href="https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/JIS0201.TXT"
             target="_blank"
             rel="noopener noreferrer"
@@ -815,7 +816,7 @@
   </aside>
 </div>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   :global(main:has(> .generator)) {
     @apply -mt-(--header-height) pt-4 sm:pt-6;

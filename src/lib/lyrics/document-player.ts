@@ -20,7 +20,7 @@ export class DocumentLyricPlayer extends DomLyricPlayer {
   resetPlayback() {
     if (!this.hasStarted) return
     this.hasStarted = false
-    void this.calcLayout('config-change')
+    this.calcLayout('config-change')
   }
 
   activeLine(time: number) {

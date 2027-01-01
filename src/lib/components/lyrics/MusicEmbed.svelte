@@ -242,14 +242,11 @@
   })
 </script>
 
-<div class="relative overflow-hidden squircle-lg shadow-xs inner-border" class:bg-muted={!loading} aria-busy={loading}>
-  <div
-    bind:this={host}
-    class:invisible={loading}
-    class:youtube={source.provider === 'youtube'}
-    class:spotify={source.provider === 'spotify'}
-    class:audio={source.key === 'youtubeAudio'}
-  ></div>
+<div
+  class={['relative overflow-hidden squircle-lg shadow-xs inner-border', !loading && 'bg-muted']}
+  aria-busy={loading}
+>
+  <div bind:this={host} class={[source.provider, {invisible: loading, audio: source.key === 'youtubeAudio'}]}></div>
   {#if loading}
     <Skeleton class="absolute inset-0 size-full rounded-[inherit]" role="status" aria-label="플레이어 로딩 중" />
   {/if}

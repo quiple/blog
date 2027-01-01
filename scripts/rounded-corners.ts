@@ -18,8 +18,8 @@ const cornersByUtility = {
   'rounded-bl': ['bottom-left'],
 }
 
-export default plugin(({matchUtilities, theme}) => {
-  matchUtilities(
+export default plugin((api) => {
+  api.matchUtilities(
     Object.fromEntries(
       Object.entries(cornersByUtility).map(([utility, corners]) => [
         utility,
@@ -30,7 +30,7 @@ export default plugin(({matchUtilities, theme}) => {
       ]),
     ),
     {
-      values: theme('borderRadius', {}),
+      values: api.theme('borderRadius', {}),
     },
   )
 })

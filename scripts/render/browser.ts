@@ -38,8 +38,8 @@ export function installRenderClock(options: {mediaUrl: string; duration: number;
 
   // Playwright clocks JS timers, but not compositor animations. Freeze those
   // separately while preserving AMLL's own play/pause/currentTime operations.
-  const nativePause = Animation.prototype.pause
-  const nativePlay = Animation.prototype.play
+  // oxlint-disable-next-line typescript/unbound-method -- Each call below passes its Animation as the receiver.
+  const {pause: nativePause, play: nativePlay} = Animation.prototype
   const states = new WeakMap<Animation, boolean>()
   Animation.prototype.play = function () {
     states.set(this, true)

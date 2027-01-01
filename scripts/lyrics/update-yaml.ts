@@ -115,7 +115,7 @@ export function updateLyricsYaml(
       line.words.forEach((word, j) => {
         const entry = words.items[j]
         if (!isMap(entry)) throw Error('단어 객체가 필요합니다.')
-        if (!force && normalize(String(entry.get('text') ?? '')) !== normalize(word.text))
+        if (!force && normalize(old.words?.[j]?.text ?? '') !== normalize(word.text))
           throw Error(`${i + 1}행 ${j + 1}번째 단어가 다릅니다. 대응하는 단어가 맞다면 --force로 갱신하세요.`)
         entry.set('time', doc.createNode(word.time))
       })

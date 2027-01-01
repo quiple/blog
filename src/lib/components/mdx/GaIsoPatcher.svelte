@@ -106,7 +106,7 @@
     {/if}
   </div>
 
-  <div role="status" class:sr-only={!status || failed} class="flex items-center gap-2 text-sm">
+  <div role="status" class={['flex items-center gap-2 text-sm', (!status || failed) && 'sr-only']}>
     {#if status && !failed}
       {#if downloadUrl}
         <CircleCheck class="size-4 shrink-0" aria-hidden="true" />

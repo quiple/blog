@@ -12,7 +12,7 @@ const words = [
 ]
 const expected = ['아이', '셋,', '“저스트', '돈트', '퀘스천', '잇!”']
 
-test('word pronunciations preserve source word boundaries for quote context', () => {
+void test('word pronunciations preserve source word boundaries for quote context', () => {
   const song = displaySong({title: 'test', example: false, lines: [{text: '', words}]})
   assert.deepEqual(
     song.lines[0].words?.map((word) => word.pronunciation),
@@ -20,7 +20,7 @@ test('word pronunciations preserve source word boundaries for quote context', ()
   )
 })
 
-test('localized word pronunciations preserve source word boundaries', () => {
+void test('localized word pronunciations preserve source word boundaries', () => {
   const localized = words.map((word) => ({...word, pronunciation: {ko: word.pronunciation}}))
   const song = displaySong({title: 'test', example: false, lines: [{text: '', words: localized}]})
   assert.deepEqual(
@@ -29,7 +29,7 @@ test('localized word pronunciations preserve source word boundaries', () => {
   )
 })
 
-test('converts dashes, spaced ellipses and backticks even without straight quotes', () => {
+void test('converts dashes, spaced ellipses and backticks even without straight quotes', () => {
   assert.equal(smartText('No -- wait . . . really?'), 'No — wait … really?')
   assert.equal(smartText('He said ``no'), 'He said “no')
 })

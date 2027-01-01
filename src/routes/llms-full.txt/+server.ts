@@ -1,5 +1,6 @@
 import {BASE_URL} from '#lib/constants.js'
-import {getAllBlogContentMetadata, parseMatter, rawBlogContent} from '#lib/content.js'
+import {compiledBlogContent} from '#lib/compiled-content.js'
+import {getAllBlogContentMetadata} from '#lib/content.js'
 import type {RequestHandler} from './$types'
 
 export const prerender = true
@@ -9,19 +10,13 @@ export const GET: RequestHandler = async () => {
 
   const postsMarkdown = allPosts
     .map((p) => {
-      const matchPath = `/src/posts/${p.category}/${p.slug}.md`
-      const rawContent = rawBlogContent[matchPath]
-      if (!rawContent) return ''
-
-      const {content} = parseMatter(rawContent)
-
+      const {content} = compiledBlogContent[`/src/posts${p.relativeURL}.md`]
       return `## [${p.title}](${BASE_URL}${p.relativeURL}.md)
 ${p.media ? `Media: ${p.media}` : ''}
 Date: ${String(p.origDate)}\n
 ${content.trim()}
 `
     })
-    .filter(Boolean)
     .join('\n---\n\n')
 
   const markdown = `# quiple - Full Archive

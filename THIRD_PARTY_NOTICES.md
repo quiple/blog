@@ -8,413 +8,423 @@ This inventory covers npm packages only. Fonts, BDF files, content, artwork, tra
 
 AMLL source: https://github.com/amll-dev/applemusic-like-lyrics (core and TTML packages: AGPL-3.0-only). Project integration changes are maintained in scripts/amll/ and src/lib/lyrics/document-player.ts and src/lib/components/lyrics/.
 
-| Package                                                     | Declared license  | Bundled notices                   |
-| ----------------------------------------------------------- | ----------------- | --------------------------------- |
-| @applemusic-like-lyrics/core@0.5.2                          | AGPL-3.0-only     | [80](#notice-80)                  |
-| @applemusic-like-lyrics/ttml@1.0.1                          | AGPL-3.0-only     | [80](#notice-80)                  |
-| @cloudflare/kv-asset-handler@0.5.0                          | MIT OR Apache-2.0 | Not included in installed package |
-| @cloudflare/unenv-preset@2.16.1                             | MIT OR Apache-2.0 | Not included in installed package |
-| @cloudflare/workerd-darwin-arm64@1.20260911.1               | Apache-2.0        | Not included in installed package |
-| @cloudflare/workers-types@4.20260702.1                      | MIT OR Apache-2.0 | Not included in installed package |
-| @cspotcode/source-map-support@0.8.1                         | MIT               | [44](#notice-44)                  |
-| @esbuild/darwin-arm64@0.28.1                                | MIT               | Not included in installed package |
-| @ethercorps/sveltekit-og@4.3.1-next.3                       | MIT               | [179](#notice-179)                |
-| @floating-ui/core@1.8.0                                     | MIT               | [11](#notice-11)                  |
-| @floating-ui/dom@1.8.0                                      | MIT               | [11](#notice-11)                  |
-| @floating-ui/utils@0.2.12                                   | MIT               | [11](#notice-11)                  |
-| @giscus/svelte@3.1.0                                        | Not declared      | Not included in installed package |
-| @img/colour@1.1.0                                           | MIT               | [172](#notice-172)                |
-| @img/sharp-darwin-arm64@0.35.4                              | Apache-2.0        | [89](#notice-89)                  |
-| @img/sharp-libvips-darwin-arm64@1.3.3                       | LGPL-3.0-or-later | Not included in installed package |
-| @internationalized/date@3.12.4                              | Apache-2.0        | [96](#notice-96)                  |
-| @jridgewell/gen-mapping@0.3.13                              | MIT               | [92](#notice-92)                  |
-| @jridgewell/remapping@2.3.5                                 | MIT               | [92](#notice-92)                  |
-| @jridgewell/resolve-uri@3.1.2                               | MIT               | [132](#notice-132)                |
-| @jridgewell/sourcemap-codec@1.6.0                           | MIT               | [92](#notice-92)                  |
-| @jridgewell/trace-mapping@0.3.31                            | MIT               | [92](#notice-92)                  |
-| @jridgewell/trace-mapping@0.3.9                             | MIT               | [10](#notice-10)                  |
-| @lit-labs/ssr-dom-shim@1.6.0                                | BSD-3-Clause      | Not included in installed package |
-| @lit/reactive-element@2.1.2                                 | BSD-3-Clause      | [53](#notice-53)                  |
-| @lucide/svelte@1.45.0                                       | ISC               | [130](#notice-130)                |
-| @oxc-project/types@0.148.0                                  | MIT               | [109](#notice-109)                |
-| @oxfmt/binding-darwin-arm64@0.67.0                          | MIT               | Not included in installed package |
-| @oxlint-tsgolint/darwin-arm64@7.0.2001                      | MIT               | [143](#notice-143)                |
-| @oxlint/binding-darwin-arm64@1.82.0                         | MIT               | Not included in installed package |
-| @pixi/app@7.4.3                                             | MIT               | [70](#notice-70)                  |
-| @pixi/color@7.4.3                                           | MIT               | [168](#notice-168)                |
-| @pixi/colord@2.9.6                                          | MIT               | Not included in installed package |
-| @pixi/constants@7.4.3                                       | MIT               | [70](#notice-70)                  |
-| @pixi/core@7.4.3                                            | MIT               | [70](#notice-70)                  |
-| @pixi/display@7.4.3                                         | MIT               | [70](#notice-70)                  |
-| @pixi/extensions@7.4.3                                      | MIT               | [91](#notice-91)                  |
-| @pixi/filter-blur@7.4.3                                     | MIT               | [70](#notice-70)                  |
-| @pixi/filter-bulge-pinch@5.1.1                              | MIT               | [63](#notice-63)                  |
-| @pixi/filter-color-matrix@7.4.3                             | MIT               | [70](#notice-70)                  |
-| @pixi/math@7.4.3                                            | MIT               | [70](#notice-70)                  |
-| @pixi/runner@7.4.3                                          | MIT               | [70](#notice-70)                  |
-| @pixi/settings@7.4.3                                        | MIT               | [70](#notice-70)                  |
-| @pixi/sprite@7.4.3                                          | MIT               | [70](#notice-70)                  |
-| @pixi/ticker@7.4.3                                          | MIT               | [70](#notice-70)                  |
-| @pixi/utils@7.4.3                                           | MIT               | [70](#notice-70)                  |
-| @polka/url@1.0.0-next.29                                    | MIT               | Not included in installed package |
-| @poppinss/colors@4.1.6                                      | MIT               | [144](#notice-144)                |
-| @poppinss/dumper@0.6.5                                      | MIT               | [135](#notice-135)                |
-| @poppinss/exception@1.2.3                                   | MIT               | [135](#notice-135)                |
-| @quiple/aster@1.0.13                                        | OFL-1.1           | Not included in installed package |
-| @resvg/resvg-wasm@2.6.2                                     | MPL-2.0           | Not included in installed package |
-| @rolldown/binding-darwin-arm64@1.2.7                        | MIT               | Not included in installed package |
-| @rolldown/pluginutils@1.0.1                                 | MIT               | [171](#notice-171)                |
-| @shuding/opentype.js@1.4.0-beta.0                           | MIT               | [119](#notice-119)                |
-| @sindresorhus/is@7.2.0                                      | MIT               | [69](#notice-69)                  |
-| @speed-highlight/core@1.2.24                                | CC0-1.0           | [117](#notice-117)                |
-| @standard-schema/spec@1.1.0                                 | MIT               | [78](#notice-78)                  |
-| @sveltejs/acorn-typescript@1.0.13                           | MIT               | [65](#notice-65)                  |
-| @sveltejs/adapter-cloudflare@7.2.9                          | MIT               | [126](#notice-126)                |
-| @sveltejs/kit@2.70.3                                        | MIT               | [126](#notice-126)                |
-| @sveltejs/load-config@0.2.3                                 | MIT               | [127](#notice-127)                |
-| @sveltejs/vite-plugin-svelte@7.3.0                          | MIT               | [28](#notice-28)                  |
-| @swc/helpers@0.5.23                                         | Apache-2.0        | [162](#notice-162)                |
-| @tailwindcss/node@4.3.3                                     | MIT               | [75](#notice-75)                  |
-| @tailwindcss/oxide-darwin-arm64@4.3.3                       | MIT               | [75](#notice-75)                  |
-| @tailwindcss/oxide@4.3.3                                    | MIT               | [75](#notice-75)                  |
-| @tailwindcss/typography@0.5.20                              | MIT               | [75](#notice-75)                  |
-| @tailwindcss/vite@4.3.3                                     | MIT               | [75](#notice-75)                  |
-| @types/cookie@0.6.0                                         | MIT               | [145](#notice-145)                |
-| @types/css-font-loading-module@0.0.12                       | MIT               | [145](#notice-145)                |
-| @types/debug@4.1.13                                         | MIT               | [145](#notice-145)                |
-| @types/earcut@2.1.4                                         | MIT               | [145](#notice-145)                |
-| @types/estree-jsx@1.0.5                                     | MIT               | [145](#notice-145)                |
-| @types/estree@1.0.9                                         | MIT               | [145](#notice-145)                |
-| @types/hast@3.0.5                                           | MIT               | [145](#notice-145)                |
-| @types/mdast@3.0.15                                         | MIT               | [145](#notice-145)                |
-| @types/mdast@4.0.4                                          | MIT               | [145](#notice-145)                |
-| @types/ms@2.1.0                                             | MIT               | [145](#notice-145)                |
-| @types/nlcst@2.0.3                                          | MIT               | [145](#notice-145)                |
-| @types/node@26.5.1                                          | MIT               | [145](#notice-145)                |
-| @types/trusted-types@2.0.7                                  | MIT               | [145](#notice-145)                |
-| @types/unist@2.0.11                                         | MIT               | [145](#notice-145)                |
-| @types/unist@3.0.3                                          | MIT               | [145](#notice-145)                |
-| @ungap/structured-clone@1.4.0                               | ISC               | [166](#notice-166)                |
-| @xmldom/xmldom@0.9.12                                       | MIT               | [57](#notice-57)                  |
-| acorn-jsx@5.3.2                                             | MIT               | [156](#notice-156)                |
-| acorn@8.18.0                                                | MIT               | [93](#notice-93)                  |
-| argparse@1.0.10                                             | MIT               | [149](#notice-149)                |
-| aria-query@5.3.1                                            | Apache-2.0        | [150](#notice-150)                |
-| array-iterate@2.0.1                                         | MIT               | [6](#notice-6)                    |
-| axobject-query@4.1.0                                        | Apache-2.0        | [150](#notice-150)                |
-| bail@2.0.2                                                  | MIT               | [77](#notice-77)                  |
-| base64-js@0.0.8                                             | MIT               | [13](#notice-13)                  |
-| bdfparser@2.2.5                                             | MIT               | [90](#notice-90)                  |
-| bezier-easing@3.1.0                                         | MIT               | [38](#notice-38)                  |
-| bits-ui@2.19.2                                              | MIT               | [106](#notice-106)                |
-| blake3-wasm@2.1.5                                           | MIT               | [82](#notice-82)                  |
-| browser-assert@1.2.1                                        | Not declared      | [81](#notice-81)                  |
-| call-bind-apply-helpers@1.0.2                               | MIT               | [72](#notice-72)                  |
-| call-bound@1.0.4                                            | MIT               | [72](#notice-72)                  |
-| camelize@1.0.1                                              | MIT               | [52](#notice-52)                  |
-| ccount@2.0.1                                                | MIT               | [77](#notice-77)                  |
-| character-entities-html4@2.1.0                              | MIT               | [77](#notice-77)                  |
-| character-entities-legacy@1.1.4                             | MIT               | [77](#notice-77)                  |
-| character-entities-legacy@3.0.0                             | MIT               | [77](#notice-77)                  |
-| character-entities@1.2.4                                    | MIT               | [77](#notice-77)                  |
-| character-entities@2.0.2                                    | MIT               | [77](#notice-77)                  |
-| character-reference-invalid@1.1.4                           | MIT               | [77](#notice-77)                  |
-| character-reference-invalid@2.0.1                           | MIT               | [77](#notice-77)                  |
-| chokidar@4.0.3                                              | MIT               | [137](#notice-137)                |
-| clsx@2.1.1                                                  | MIT               | [113](#notice-113)                |
-| cn@0.3.0                                                    | MIT               | [2](#notice-2)                    |
-| color-name@1.1.4                                            | MIT               | [141](#notice-141)                |
-| comma-separated-tokens@2.0.3                                | MIT               | [151](#notice-151)                |
-| commander@14.0.3                                            | MIT               | [5](#notice-5)                    |
-| confbox@0.1.8                                               | MIT               | [33](#notice-33)                  |
-| confbox@0.3.1                                               | MIT               | [148](#notice-148)                |
-| cookie@0.6.0                                                | MIT               | [140](#notice-140)                |
-| cookie@1.1.1                                                | MIT               | [140](#notice-140)                |
-| css-background-parser@0.1.0                                 | MIT               | [163](#notice-163)                |
-| css-box-shadow@1.0.0-3                                      | MIT               | Not included in installed package |
-| css-color-keywords@1.0.0                                    | ISC               | [15](#notice-15)                  |
-| css-gradient-parser@0.0.17                                  | MIT               | [12](#notice-12)                  |
-| css-to-react-native@3.2.0                                   | MIT               | [107](#notice-107)                |
-| cssesc@3.0.0                                                | MIT               | [55](#notice-55)                  |
-| debug@4.4.3                                                 | MIT               | [43](#notice-43)                  |
-| decode-named-character-reference@1.3.0                      | MIT               | [167](#notice-167)                |
-| deep-freeze@0.0.1                                           | public domain     | [16](#notice-16)                  |
-| deepmerge@4.3.1                                             | MIT               | [85](#notice-85)                  |
-| dequal@2.0.3                                                | MIT               | [36](#notice-36)                  |
-| detect-libc@2.1.2                                           | Apache-2.0        | [128](#notice-128)                |
-| devalue@5.9.2                                               | MIT               | [173](#notice-173)                |
-| devlop@1.1.0                                                | MIT               | [88](#notice-88)                  |
-| dunder-proto@1.0.1                                          | MIT               | [35](#notice-35)                  |
-| earcut@2.2.4                                                | ISC               | [154](#notice-154)                |
-| emoji-regex-xs@2.0.1                                        | MIT               | [48](#notice-48)                  |
-| enhanced-resolve@5.24.5                                     | MIT               | [105](#notice-105)                |
-| error-stack-parser-es@1.0.5                                 | MIT               | [184](#notice-184)                |
-| es-define-property@1.0.1                                    | MIT               | [72](#notice-72)                  |
-| es-errors@1.3.0                                             | MIT               | [72](#notice-72)                  |
-| es-object-atoms@1.1.2                                       | MIT               | [72](#notice-72)                  |
-| esbuild@0.28.1                                              | MIT               | [129](#notice-129)                |
-| escape-html@1.0.3                                           | MIT               | [27](#notice-27)                  |
-| escape-string-regexp@5.0.0                                  | MIT               | [69](#notice-69)                  |
-| esm-env@1.2.2                                               | MIT               | [87](#notice-87)                  |
-| esprima@4.0.1                                               | BSD-2-Clause      | [108](#notice-108)                |
-| esrap@2.3.7                                                 | MIT               | [103](#notice-103)                |
-| estree-util-is-identifier-name@3.0.0                        | MIT               | [62](#notice-62)                  |
-| estree-util-visit@2.0.0                                     | MIT               | [97](#notice-97)                  |
-| eventemitter3@4.0.7                                         | MIT               | [45](#notice-45)                  |
-| exsolve@1.1.1                                               | MIT               | [159](#notice-159)                |
-| extend-shallow@2.0.1                                        | MIT               | [165](#notice-165)                |
-| extend@3.0.2                                                | MIT               | [110](#notice-110)                |
-| fdir@6.5.0                                                  | MIT               | [112](#notice-112)                |
-| fflate@0.7.5                                                | MIT               | [76](#notice-76)                  |
-| fsevents@2.3.3                                              | MIT               | [31](#notice-31)                  |
-| function-bind@1.1.2                                         | MIT               | [94](#notice-94)                  |
-| get-east-asian-width@1.6.0                                  | MIT               | [69](#notice-69)                  |
-| get-intrinsic@1.3.0                                         | MIT               | [42](#notice-42)                  |
-| get-proto@1.0.1                                             | MIT               | [138](#notice-138)                |
-| giscus@1.6.0                                                | MIT               | Not included in installed package |
-| gl-matrix@4.0.0-beta.2                                      | MIT               | [22](#notice-22)                  |
-| gopd@1.2.0                                                  | MIT               | [161](#notice-161)                |
-| graceful-fs@4.2.11                                          | ISC               | [183](#notice-183)                |
-| gray-matter@4.0.3                                           | MIT               | [175](#notice-175)                |
-| has-symbols@1.1.0                                           | MIT               | [20](#notice-20)                  |
-| hasown@2.0.4                                                | MIT               | [139](#notice-139)                |
-| hast-util-is-element@3.0.0                                  | MIT               | [151](#notice-151)                |
-| hast-util-to-html@9.0.5                                     | MIT               | [167](#notice-167)                |
-| hast-util-whitespace@3.0.0                                  | MIT               | [151](#notice-151)                |
-| hex-rgb@4.3.0                                               | MIT               | [69](#notice-69)                  |
-| html-void-elements@3.0.0                                    | MIT               | [151](#notice-151)                |
-| inline-style-parser@0.2.7                                   | MIT               | [41](#notice-41)                  |
-| inter-ui@4.1.1                                              | OFL-1.1           | [153](#notice-153)                |
-| is-absolute-url@4.0.1                                       | MIT               | [69](#notice-69)                  |
-| is-alphabetical@1.0.4                                       | MIT               | [151](#notice-151)                |
-| is-alphabetical@2.0.1                                       | MIT               | [151](#notice-151)                |
-| is-alphanumerical@1.0.4                                     | MIT               | [151](#notice-151)                |
-| is-alphanumerical@2.0.1                                     | MIT               | [151](#notice-151)                |
-| is-decimal@1.0.4                                            | MIT               | [151](#notice-151)                |
-| is-decimal@2.0.1                                            | MIT               | [151](#notice-151)                |
-| is-extendable@0.1.1                                         | MIT               | [8](#notice-8)                    |
-| is-hexadecimal@1.0.4                                        | MIT               | [151](#notice-151)                |
-| is-hexadecimal@2.0.1                                        | MIT               | [151](#notice-151)                |
-| is-plain-obj@4.1.0                                          | MIT               | [69](#notice-69)                  |
-| is-reference@3.0.3                                          | MIT               | Not included in installed package |
-| ismobilejs@1.1.1                                            | MIT               | [66](#notice-66)                  |
-| jiti@2.7.0                                                  | MIT               | [54](#notice-54)                  |
-| js-yaml@3.15.2                                              | MIT               | [115](#notice-115)                |
-| kind-of@6.0.3                                               | MIT               | [56](#notice-56)                  |
-| kleur@4.1.5                                                 | MIT               | [36](#notice-36)                  |
-| knitwork@1.3.0                                              | MIT               | [147](#notice-147)                |
-| lefthook-darwin-arm64@2.1.12                                | MIT               | Not included in installed package |
-| lefthook@2.1.12                                             | MIT               | Not included in installed package |
-| lightningcss-darwin-arm64@1.32.0                            | MPL-2.0           | [73](#notice-73)                  |
-| lightningcss-darwin-arm64@1.33.0                            | MPL-2.0           | [73](#notice-73)                  |
-| lightningcss@1.32.0                                         | MPL-2.0           | [73](#notice-73)                  |
-| lightningcss@1.33.0                                         | MPL-2.0           | [73](#notice-73)                  |
-| linebreak@1.1.0                                             | MIT               | [155](#notice-155)                |
-| lit-element@4.2.2                                           | BSD-3-Clause      | [53](#notice-53)                  |
-| lit-html@3.3.3                                              | BSD-3-Clause      | [34](#notice-34)                  |
-| lit@3.3.3                                                   | BSD-3-Clause      | [53](#notice-53)                  |
-| locate-character@3.0.0                                      | MIT               | Not included in installed package |
-| longest-streak@3.1.0                                        | MIT               | [114](#notice-114)                |
-| lz-string@1.5.0                                             | MIT               | [50](#notice-50)                  |
-| magic-string@0.30.21                                        | MIT               | [18](#notice-18)                  |
-| magic-string@1.2.3                                          | MIT               | [18](#notice-18)                  |
-| markdown-table@3.0.4                                        | MIT               | [167](#notice-167)                |
-| math-intrinsics@1.1.0                                       | MIT               | [35](#notice-35)                  |
-| mdast-util-directive@3.1.0                                  | MIT               | [167](#notice-167)                |
-| mdast-util-find-and-replace@3.0.2                           | MIT               | [167](#notice-167)                |
-| mdast-util-from-markdown@0.8.5                              | MIT               | [62](#notice-62)                  |
-| mdast-util-from-markdown@2.0.3                              | MIT               | [167](#notice-167)                |
-| mdast-util-gfm-autolink-literal@2.0.1                       | MIT               | [62](#notice-62)                  |
-| mdast-util-gfm-footnote@2.1.0                               | MIT               | [167](#notice-167)                |
-| mdast-util-gfm-strikethrough@2.0.0                          | MIT               | [62](#notice-62)                  |
-| mdast-util-gfm-table@2.0.0                                  | MIT               | [62](#notice-62)                  |
-| mdast-util-gfm-task-list-item@2.0.0                         | MIT               | [62](#notice-62)                  |
-| mdast-util-gfm@3.1.0                                        | MIT               | [167](#notice-167)                |
-| mdast-util-mdx-expression@2.0.1                             | MIT               | [62](#notice-62)                  |
-| mdast-util-mdx-jsx@3.2.0                                    | MIT               | [62](#notice-62)                  |
-| mdast-util-mdx@3.0.0                                        | MIT               | [62](#notice-62)                  |
-| mdast-util-mdxjs-esm@2.0.1                                  | MIT               | [62](#notice-62)                  |
-| mdast-util-phrasing@4.1.0                                   | MIT               | [131](#notice-131)                |
-| mdast-util-to-hast@13.2.1                                   | MIT               | [151](#notice-151)                |
-| mdast-util-to-markdown-cjk-friendly-gfm-strikethrough@1.0.0 | MIT               | [181](#notice-181)                |
-| mdast-util-to-markdown-cjk-friendly@1.0.0                   | MIT               | [181](#notice-181)                |
-| mdast-util-to-markdown@2.1.2                                | MIT               | [167](#notice-167)                |
-| mdast-util-to-string@2.0.0                                  | MIT               | [77](#notice-77)                  |
-| mdast-util-to-string@4.0.0                                  | MIT               | [77](#notice-77)                  |
-| micromark-core-commonmark@2.0.3                             | MIT               | [167](#notice-167)                |
-| micromark-extension-cjk-friendly-gfm-strikethrough@2.0.1    | MIT               | [122](#notice-122)                |
-| micromark-extension-cjk-friendly-util@3.0.1                 | MIT               | [174](#notice-174)                |
-| micromark-extension-cjk-friendly@2.0.1                      | MIT               | [134](#notice-134)                |
-| micromark-extension-directive@4.0.0                         | MIT               | [167](#notice-167)                |
-| micromark-extension-gfm-autolink-literal@2.1.0              | MIT               | [62](#notice-62)                  |
-| micromark-extension-gfm-footnote@2.1.0                      | MIT               | [97](#notice-97)                  |
-| micromark-extension-gfm-strikethrough@2.1.0                 | MIT               | [62](#notice-62)                  |
-| micromark-extension-gfm-table@2.1.1                         | MIT               | [167](#notice-167)                |
-| micromark-extension-gfm-tagfilter@2.0.0                     | MIT               | [62](#notice-62)                  |
-| micromark-extension-gfm-task-list-item@2.1.0                | MIT               | [62](#notice-62)                  |
-| micromark-extension-gfm@3.0.0                               | MIT               | [62](#notice-62)                  |
-| micromark-extension-mdx-expression@3.0.1                    | MIT               | [167](#notice-167)                |
-| micromark-extension-mdx-jsx@3.0.2                           | MIT               | [62](#notice-62)                  |
-| micromark-extension-mdx-md@2.0.0                            | MIT               | [62](#notice-62)                  |
-| micromark-extension-mdxjs-esm@3.0.0                         | MIT               | [62](#notice-62)                  |
-| micromark-extension-mdxjs@3.0.0                             | MIT               | [62](#notice-62)                  |
-| micromark-factory-destination@2.0.1                         | MIT               | [167](#notice-167)                |
-| micromark-factory-label@2.0.1                               | MIT               | [167](#notice-167)                |
-| micromark-factory-mdx-expression@2.0.3                      | MIT               | [167](#notice-167)                |
-| micromark-factory-space@2.0.1                               | MIT               | [167](#notice-167)                |
-| micromark-factory-title@2.0.1                               | MIT               | [167](#notice-167)                |
-| micromark-factory-whitespace@2.0.1                          | MIT               | [167](#notice-167)                |
-| micromark-util-character@2.1.1                              | MIT               | [167](#notice-167)                |
-| micromark-util-chunked@2.0.1                                | MIT               | [167](#notice-167)                |
-| micromark-util-classify-character@2.0.1                     | MIT               | [167](#notice-167)                |
-| micromark-util-combine-extensions@2.0.1                     | MIT               | [167](#notice-167)                |
-| micromark-util-decode-numeric-character-reference@2.0.2     | MIT               | [167](#notice-167)                |
-| micromark-util-decode-string@2.0.1                          | MIT               | [167](#notice-167)                |
-| micromark-util-encode@2.0.1                                 | MIT               | [167](#notice-167)                |
-| micromark-util-events-to-acorn@2.0.3                        | MIT               | [167](#notice-167)                |
-| micromark-util-html-tag-name@2.0.1                          | MIT               | [167](#notice-167)                |
-| micromark-util-normalize-identifier@2.0.1                   | MIT               | [167](#notice-167)                |
-| micromark-util-resolve-all@2.0.1                            | MIT               | [167](#notice-167)                |
-| micromark-util-sanitize-uri@2.0.1                           | MIT               | [167](#notice-167)                |
-| micromark-util-subtokenize@2.1.0                            | MIT               | [167](#notice-167)                |
-| micromark-util-symbol@2.0.1                                 | MIT               | [167](#notice-167)                |
-| micromark-util-types@2.0.2                                  | MIT               | [167](#notice-167)                |
-| micromark@2.11.4                                            | MIT               | [62](#notice-62)                  |
-| micromark@4.0.2                                             | MIT               | [167](#notice-167)                |
-| miniflare@5.20260911.0-alpha                                | MIT               | Not included in installed package |
-| mlly@1.8.2                                                  | MIT               | [54](#notice-54)                  |
-| mode-watcher@1.1.0                                          | MIT               | [180](#notice-180)                |
-| mri@1.2.0                                                   | MIT               | [36](#notice-36)                  |
-| mrmime@2.0.1                                                | MIT               | [133](#notice-133)                |
-| ms@2.1.3                                                    | MIT               | [14](#notice-14)                  |
-| nanoid@3.3.18                                               | MIT               | [164](#notice-164)                |
-| nlcst-to-string@4.0.0                                       | MIT               | [111](#notice-111)                |
-| node-fetch-native@1.6.7                                     | MIT               | [23](#notice-23)                  |
-| object-inspect@1.13.4                                       | MIT               | [136](#notice-136)                |
-| obug@2.1.4                                                  | MIT               | [178](#notice-178)                |
-| oxfmt@0.67.0                                                | MIT               | [109](#notice-109)                |
-| oxlint-tsgolint@7.0.2001                                    | MIT               | [143](#notice-143)                |
-| oxlint@1.82.0                                               | MIT               | [109](#notice-109)                |
-| pako@0.2.9                                                  | MIT               | [46](#notice-46)                  |
-| parse-css-color@0.2.1                                       | MIT               | [47](#notice-47)                  |
-| parse-entities@2.0.0                                        | MIT               | [114](#notice-114)                |
-| parse-entities@4.0.2                                        | MIT               | [71](#notice-71)                  |
-| parse-latin@7.0.0                                           | MIT               | [111](#notice-111)                |
-| path-to-regexp@6.3.0                                        | MIT               | [59](#notice-59)                  |
-| pathe@2.0.3                                                 | MIT               | [61](#notice-61)                  |
-| picocolors@1.1.1                                            | ISC               | [79](#notice-79)                  |
-| picomatch@4.0.7                                             | MIT               | [158](#notice-158)                |
-| pkg-types@1.3.1                                             | MIT               | [152](#notice-152)                |
-| pkg-types@2.3.3                                             | MIT               | [152](#notice-152)                |
-| postcss-selector-parser@6.0.10                              | MIT               | [30](#notice-30)                  |
-| postcss-value-parser@4.2.0                                  | MIT               | [39](#notice-39)                  |
-| postcss@8.5.28                                              | MIT               | [68](#notice-68)                  |
-| property-information@7.2.0                                  | MIT               | [71](#notice-71)                  |
-| punycode@1.4.1                                              | MIT               | [55](#notice-55)                  |
-| qs@6.16.0                                                   | BSD-3-Clause      | [176](#notice-176)                |
-| readdirp@4.1.2                                              | MIT               | [169](#notice-169)                |
-| regexparam@3.0.0                                            | MIT               | [36](#notice-36)                  |
-| rehype-external-links@3.0.0                                 | MIT               | [151](#notice-151)                |
-| rehype-stringify@10.0.1                                     | MIT               | [170](#notice-170)                |
-| remark-cjk-friendly-gfm-strikethrough@2.3.1                 | MIT               | [181](#notice-181)                |
-| remark-cjk-friendly@2.3.1                                   | MIT               | [181](#notice-181)                |
-| remark-directive@4.0.0                                      | MIT               | [167](#notice-167)                |
-| remark-gfm@4.0.1                                            | MIT               | [167](#notice-167)                |
-| remark-github-alerts@0.1.1                                  | MIT               | [64](#notice-64)                  |
-| remark-mdx@3.1.1                                            | MIT               | [116](#notice-116)                |
-| remark-parse@11.0.0                                         | MIT               | [49](#notice-49)                  |
-| remark-parse@9.0.0                                          | MIT               | Not included in installed package |
-| remark-rehype@11.1.2                                        | MIT               | [167](#notice-167)                |
-| remark-ruby@0.4.0                                           | MIT               | [125](#notice-125)                |
-| remark-smartypants@3.0.2                                    | MIT               | [95](#notice-95)                  |
-| remark-stringify@11.0.0                                     | MIT               | [49](#notice-49)                  |
-| remark@15.0.1                                               | MIT               | [49](#notice-49)                  |
-| retext-latin@4.0.0                                          | MIT               | Not included in installed package |
-| retext-smartypants@6.2.0                                    | MIT               | [167](#notice-167)                |
-| retext-stringify@4.0.0                                      | MIT               | Not included in installed package |
-| retext@9.0.0                                                | MIT               | Not included in installed package |
-| rolldown@1.2.7                                              | MIT               | [26](#notice-26)                  |
-| runed@0.23.4                                                | Not declared      | [100](#notice-100)                |
-| runed@0.25.0                                                | Not declared      | [100](#notice-100)                |
-| runed@0.28.0                                                | MIT               | [100](#notice-100)                |
-| runed@0.35.1                                                | MIT               | [100](#notice-100)                |
-| sade@1.8.1                                                  | MIT               | [133](#notice-133)                |
-| satori-html@0.3.2                                           | MIT               | Not included in installed package |
-| satori@0.24.1                                               | MPL-2.0           | [19](#notice-19)                  |
-| section-matter@1.0.0                                        | MIT               | [86](#notice-86)                  |
-| semver@7.8.5                                                | ISC               | [58](#notice-58)                  |
-| set-cookie-parser@3.1.2                                     | MIT               | [146](#notice-146)                |
-| shadcn-svelte@1.6.1                                         | MIT               | [25](#notice-25)                  |
-| sharp@0.35.4                                                | Apache-2.0        | [89](#notice-89)                  |
-| side-channel-list@1.0.1                                     | MIT               | [72](#notice-72)                  |
-| side-channel-map@1.0.1                                      | MIT               | [72](#notice-72)                  |
-| side-channel-weakmap@1.0.2                                  | MIT               | [157](#notice-157)                |
-| side-channel@1.1.1                                          | MIT               | [157](#notice-157)                |
-| simple-icons@16.31.0                                        | CC0-1.0           | [104](#notice-104)                |
-| sirv@3.0.2                                                  | MIT               | Not included in installed package |
-| source-map-js@1.2.1                                         | BSD-3-Clause      | [84](#notice-84)                  |
-| space-separated-tokens@2.0.2                                | MIT               | [151](#notice-151)                |
-| sprintf-js@1.0.3                                            | BSD-3-Clause      | [118](#notice-118)                |
-| std-env@3.10.0                                              | MIT               | [121](#notice-121)                |
-| string.prototype.codepointat@0.2.1                          | MIT               | [55](#notice-55)                  |
-| stringify-entities@4.0.4                                    | MIT               | [114](#notice-114)                |
-| strip-bom-string@1.0.0                                      | MIT               | [124](#notice-124)                |
-| strip-markdown@6.0.0                                        | MIT               | [77](#notice-77)                  |
-| style-to-object@1.0.14                                      | MIT               | [101](#notice-101)                |
-| supports-color@10.2.2                                       | MIT               | [69](#notice-69)                  |
-| svelte-check@4.7.6                                          | MIT               | [127](#notice-127)                |
-| svelte-sonner@1.2.1                                         | MIT               | [37](#notice-37)                  |
-| svelte-toolbelt@0.10.6                                      | Not declared      | [100](#notice-100)                |
-| svelte-toolbelt@0.7.1                                       | Not declared      | [100](#notice-100)                |
-| svelte@5.57.0                                               | MIT               | [7](#notice-7)                    |
-| tabbable@6.5.0                                              | MIT               | [102](#notice-102)                |
-| tailwind-merge@3.6.0                                        | MIT               | [160](#notice-160)                |
-| tailwind-variants@3.3.1                                     | MIT               | [182](#notice-182)                |
-| tailwindcss@4.3.3                                           | MIT               | [75](#notice-75)                  |
-| tapable@2.3.3                                               | MIT               | [98](#notice-98)                  |
-| tiny-inflate@1.0.3                                          | MIT               | [142](#notice-142)                |
-| tinyglobby@0.2.17                                           | MIT               | [24](#notice-24)                  |
-| tinypool@2.1.2                                              | MIT               | [9](#notice-9)                    |
-| totalist@3.0.1                                              | MIT               | [36](#notice-36)                  |
-| trim-lines@3.0.1                                            | MIT               | [114](#notice-114)                |
-| trough@2.2.0                                                | MIT               | [83](#notice-83)                  |
-| tslib@2.8.1                                                 | 0BSD              | [21](#notice-21)                  |
-| tw-animate-css@1.4.0                                        | MIT               | [4](#notice-4)                    |
-| typescript@6.0.3                                            | Apache-2.0        | [123](#notice-123)                |
-| ufo@1.6.4                                                   | MIT               | [54](#notice-54)                  |
-| ultrahtml@1.7.0                                             | MIT               | [60](#notice-60)                  |
-| undici-types@8.9.0                                          | MIT               | [120](#notice-120)                |
-| undici@7.29.0                                               | MIT               | [120](#notice-120)                |
-| unenv@2.0.0-rc.24                                           | MIT               | [54](#notice-54)                  |
-| unicode-trie@2.0.0                                          | MIT               | [51](#notice-51)                  |
-| unified@11.0.5                                              | MIT               | [6](#notice-6)                    |
-| unist-util-is@6.0.1                                         | MIT               | [99](#notice-99)                  |
-| unist-util-modify-children@4.0.0                            | MIT               | [77](#notice-77)                  |
-| unist-util-position-from-estree@2.0.0                       | MIT               | [97](#notice-97)                  |
-| unist-util-position@5.0.0                                   | MIT               | [77](#notice-77)                  |
-| unist-util-stringify-position@2.0.3                         | MIT               | [151](#notice-151)                |
-| unist-util-stringify-position@4.0.0                         | MIT               | [151](#notice-151)                |
-| unist-util-visit-children@3.0.0                             | MIT               | [77](#notice-77)                  |
-| unist-util-visit-parents@6.0.2                              | MIT               | [151](#notice-151)                |
-| unist-util-visit@5.1.0                                      | MIT               | [77](#notice-77)                  |
-| unwasm@0.5.3                                                | MIT               | [54](#notice-54)                  |
-| url@0.11.4                                                  | MIT               | [1](#notice-1)                    |
-| util-deprecate@1.0.2                                        | MIT               | [3](#notice-3)                    |
-| valibot@1.5.0                                               | MIT               | [17](#notice-17)                  |
-| vfile-message@4.0.3                                         | MIT               | [167](#notice-167)                |
-| vfile@6.0.3                                                 | MIT               | [6](#notice-6)                    |
-| vite@8.3.0                                                  | MIT               | [40](#notice-40)                  |
-| vitefu@1.1.3                                                | MIT               | [177](#notice-177)                |
-| workerd@1.20260911.1                                        | Apache-2.0        | Not included in installed package |
-| worktop@0.8.0-next.18                                       | MIT               | Not included in installed package |
-| wrangler@4.131.1                                            | MIT OR Apache-2.0 | Not included in installed package |
-| ws@8.21.0                                                   | MIT               | [32](#notice-32)                  |
-| yaml@2.9.1                                                  | ISC               | [67](#notice-67)                  |
-| yoga-layout@3.2.1                                           | MIT               | Not included in installed package |
-| youch-core@0.3.3                                            | MIT               | [29](#notice-29)                  |
-| youch@4.1.0-beta.10                                         | MIT               | [135](#notice-135)                |
-| zimmerframe@1.1.5                                           | MIT               | [74](#notice-74)                  |
-| zwitch@2.0.4                                                | MIT               | [151](#notice-151)                |
+| Package                                                     | Declared license  | Bundled notices                      |
+| ----------------------------------------------------------- | ----------------- | ------------------------------------ |
+| @applemusic-like-lyrics/core@0.7.2                          | AGPL-3.0-only     | [84](#notice-84)                     |
+| @applemusic-like-lyrics/ttml@1.0.1                          | AGPL-3.0-only     | [84](#notice-84)                     |
+| @cloudflare/build-output-utils@1.0.5                        | MIT               | Not included in installed package    |
+| @cloudflare/config@1.3.1                                    | MIT               | Not included in installed package    |
+| @cloudflare/kv-asset-handler@0.5.1                          | MIT OR Apache-2.0 | Not included in installed package    |
+| @cloudflare/runtime-types@1.0.8                             | MIT               | Not included in installed package    |
+| @cloudflare/unenv-preset@2.16.2                             | MIT OR Apache-2.0 | Not included in installed package    |
+| @cloudflare/vite-plugin@2.2.3                               | MIT               | Not included in installed package    |
+| @cloudflare/workerd-darwin-arm64@1.20261217.1               | Apache-2.0        | Not included in installed package    |
+| @cloudflare/workers-types@5.20261217.1                      | MIT OR Apache-2.0 | Not included in installed package    |
+| @cloudflare/workers-types@5.20261229.1                      | MIT OR Apache-2.0 | Not included in installed package    |
+| @cloudflare/workers-utils@0.67.1                            | MIT OR Apache-2.0 | Not included in installed package    |
+| @cspotcode/source-map-support@0.8.1                         | MIT               | [45](#notice-45)                     |
+| @emnapi/core@1.11.3                                         | MIT               | [21](#notice-21)                     |
+| @emnapi/runtime@1.11.3                                      | MIT               | [21](#notice-21)                     |
+| @emnapi/wasi-threads@1.2.3                                  | MIT               | [21](#notice-21)                     |
+| @esbuild/darwin-arm64@0.28.2                                | MIT               | Not included in installed package    |
+| @ethercorps/sveltekit-og@4.3.1-next.3                       | MIT               | [179](#notice-179)                   |
+| @floating-ui/core@1.8.1                                     | MIT               | [9](#notice-9)                       |
+| @floating-ui/dom@1.8.1                                      | MIT               | [9](#notice-9)                       |
+| @floating-ui/utils@0.2.13                                   | MIT               | [9](#notice-9)                       |
+| @giscus/svelte@3.1.0                                        | Not declared      | Not included in installed package    |
+| @img/colour@1.1.0                                           | MIT               | [170](#notice-170)                   |
+| @img/sharp-darwin-arm64@0.35.5                              | Apache-2.0        | [92](#notice-92)                     |
+| @img/sharp-darwin-arm64@0.35.6                              | Apache-2.0        | [92](#notice-92)                     |
+| @img/sharp-libvips-darwin-arm64@1.3.4                       | LGPL-3.0-or-later | Not included in installed package    |
+| @img/sharp-libvips-darwin-arm64@1.3.5                       | LGPL-3.0-or-later | Not included in installed package    |
+| @internationalized/date@3.12.4                              | Apache-2.0        | [102](#notice-102)                   |
+| @jridgewell/gen-mapping@0.3.13                              | MIT               | [97](#notice-97)                     |
+| @jridgewell/remapping@2.3.5                                 | MIT               | [97](#notice-97)                     |
+| @jridgewell/resolve-uri@3.1.3                               | MIT               | [135](#notice-135)                   |
+| @jridgewell/sourcemap-codec@1.6.0                           | MIT               | [97](#notice-97)                     |
+| @jridgewell/trace-mapping@0.3.31                            | MIT               | [97](#notice-97)                     |
+| @jridgewell/trace-mapping@0.3.9                             | MIT               | [8](#notice-8)                       |
+| @lit-labs/ssr-dom-shim@1.6.0                                | BSD-3-Clause      | Not included in installed package    |
+| @lit/reactive-element@2.1.2                                 | BSD-3-Clause      | [56](#notice-56)                     |
+| @lucide/svelte@1.98.0                                       | ISC               | [133](#notice-133)                   |
+| @napi-rs/wasm-runtime@1.2.2                                 | MIT               | Not included in installed package    |
+| @oxc-project/types@0.164.0                                  | MIT               | [115](#notice-115)                   |
+| @oxfmt/binding-darwin-arm64@0.85.0                          | MIT               | Not included in installed package    |
+| @oxlint-tsgolint/darwin-arm64@7.1.2000                      | MIT               | [146](#notice-146)                   |
+| @oxlint/binding-darwin-arm64@1.100.0                        | MIT               | Not included in installed package    |
+| @pixi/app@7.4.3                                             | MIT               | [73](#notice-73)                     |
+| @pixi/color@7.4.3                                           | MIT               | [166](#notice-166)                   |
+| @pixi/colord@2.9.6                                          | MIT               | Not included in installed package    |
+| @pixi/constants@7.4.3                                       | MIT               | [73](#notice-73)                     |
+| @pixi/core@7.4.3                                            | MIT               | [73](#notice-73)                     |
+| @pixi/display@7.4.3                                         | MIT               | [73](#notice-73)                     |
+| @pixi/extensions@7.4.3                                      | MIT               | [96](#notice-96)                     |
+| @pixi/filter-blur@7.4.3                                     | MIT               | [73](#notice-73)                     |
+| @pixi/filter-bulge-pinch@5.1.1                              | MIT               | [66](#notice-66)                     |
+| @pixi/filter-color-matrix@7.4.3                             | MIT               | [73](#notice-73)                     |
+| @pixi/math@7.4.3                                            | MIT               | [73](#notice-73)                     |
+| @pixi/runner@7.4.3                                          | MIT               | [73](#notice-73)                     |
+| @pixi/settings@7.4.3                                        | MIT               | [73](#notice-73)                     |
+| @pixi/sprite@7.4.3                                          | MIT               | [73](#notice-73)                     |
+| @pixi/ticker@7.4.3                                          | MIT               | [73](#notice-73)                     |
+| @pixi/utils@7.4.3                                           | MIT               | [73](#notice-73)                     |
+| @polka/url@1.0.0-next.29                                    | MIT               | Not included in installed package    |
+| @poppinss/colors@4.1.6                                      | MIT               | [147](#notice-147)                   |
+| @poppinss/dumper@0.6.5                                      | MIT               | [138](#notice-138)                   |
+| @poppinss/exception@1.2.3                                   | MIT               | [138](#notice-138)                   |
+| @quiple/aster@1.0.15                                        | OFL-1.1           | Not included in installed package    |
+| @resvg/resvg-wasm@2.6.2                                     | MPL-2.0           | Not included in installed package    |
+| @rolldown/binding-darwin-arm64@1.6.0                        | MIT               | [27](#notice-27)                     |
+| @rolldown/pluginutils@1.1.2                                 | MIT               | [169](#notice-169)                   |
+| @shuding/opentype.js@1.4.0-beta.0                           | MIT               | [123](#notice-123)                   |
+| @sindresorhus/is@7.2.0                                      | MIT               | [72](#notice-72)                     |
+| @speed-highlight/core@1.2.24                                | CC0-1.0           | [122](#notice-122)                   |
+| @standard-schema/spec@1.1.0                                 | MIT               | [82](#notice-82)                     |
+| @sveltejs/acorn-typescript@1.0.13                           | MIT               | [68](#notice-68)                     |
+| @sveltejs/adapter-cloudflare@10.1.0                         | MIT               | [129](#notice-129)                   |
+| @sveltejs/kit@3.7.1                                         | MIT               | [129](#notice-129)                   |
+| @sveltejs/load-config@0.2.4                                 | MIT               | [130](#notice-130)                   |
+| @sveltejs/ts-content-mapper@0.2.2                           | MIT               | [130](#notice-130)                   |
+| @sveltejs/vite-plugin-svelte@7.4.0                          | MIT               | [29](#notice-29)                     |
+| @swc/helpers@0.5.24                                         | Apache-2.0        | [161](#notice-161)                   |
+| @tailwindcss/node@4.3.5                                     | MIT               | [78](#notice-78)                     |
+| @tailwindcss/oxide-darwin-arm64@4.3.5                       | MIT               | [78](#notice-78)                     |
+| @tailwindcss/oxide-wasm32-wasi@4.3.5                        | MIT               | Not included in installed package    |
+| @tailwindcss/oxide@4.3.5                                    | MIT               | [78](#notice-78)                     |
+| @tailwindcss/typography@0.5.20                              | MIT               | [78](#notice-78)                     |
+| @tailwindcss/vite@4.3.5                                     | MIT               | [78](#notice-78)                     |
+| @tybys/wasm-util@0.10.3                                     | MIT               | Not included in installed package    |
+| @types/css-font-loading-module@0.0.12                       | MIT               | [148](#notice-148)                   |
+| @types/debug@4.1.13                                         | MIT               | [148](#notice-148)                   |
+| @types/earcut@2.1.4                                         | MIT               | [148](#notice-148)                   |
+| @types/estree-jsx@1.0.5                                     | MIT               | [148](#notice-148)                   |
+| @types/estree@1.0.11                                        | MIT               | [148](#notice-148)                   |
+| @types/hast@3.0.5                                           | MIT               | [148](#notice-148)                   |
+| @types/mdast@3.0.15                                         | MIT               | [148](#notice-148)                   |
+| @types/mdast@4.0.4                                          | MIT               | [148](#notice-148)                   |
+| @types/ms@2.1.0                                             | MIT               | [148](#notice-148)                   |
+| @types/nlcst@2.0.3                                          | MIT               | [148](#notice-148)                   |
+| @types/node@26.6.12                                         | MIT               | [148](#notice-148)                   |
+| @types/trusted-types@2.0.7                                  | MIT               | [148](#notice-148)                   |
+| @types/unist@2.0.11                                         | MIT               | [148](#notice-148)                   |
+| @types/unist@3.0.3                                          | MIT               | [148](#notice-148)                   |
+| @types/ws@8.5.10                                            | MIT               | [148](#notice-148)                   |
+| @types/yargs-parser@21.0.3                                  | MIT               | [148](#notice-148)                   |
+| @types/yargs@17.0.24                                        | MIT               | [148](#notice-148)                   |
+| @typescript/typescript-darwin-arm64@7.1.2                   | Apache-2.0        | [124](#notice-124), [95](#notice-95) |
+| @ungap/structured-clone@1.4.1                               | ISC               | [164](#notice-164)                   |
+| @xmldom/xmldom@0.9.12                                       | MIT               | [59](#notice-59)                     |
+| acorn-jsx@5.3.2                                             | MIT               | [156](#notice-156)                   |
+| acorn@8.19.2                                                | MIT               | [98](#notice-98)                     |
+| array-iterate@2.0.1                                         | MIT               | [6](#notice-6)                       |
+| async-function@1.0.0                                        | MIT               | [174](#notice-174)                   |
+| async-generator-function@1.0.0                              | MIT               | [174](#notice-174)                   |
+| bail@2.0.2                                                  | MIT               | [81](#notice-81)                     |
+| base64-js@0.0.8                                             | MIT               | [12](#notice-12)                     |
+| bdfparser@2.2.5                                             | MIT               | [94](#notice-94)                     |
+| bezier-easing@3.2.0                                         | MIT               | [40](#notice-40)                     |
+| bits-ui@2.24.5                                              | MIT               | [113](#notice-113)                   |
+| browser-assert@1.2.1                                        | Not declared      | [85](#notice-85)                     |
+| call-bind-apply-helpers@1.0.2                               | MIT               | [75](#notice-75)                     |
+| call-bound@1.0.4                                            | MIT               | [75](#notice-75)                     |
+| camelize@1.0.1                                              | MIT               | [54](#notice-54)                     |
+| ccount@2.0.1                                                | MIT               | [81](#notice-81)                     |
+| cf@1.4.0                                                    | MIT OR Apache-2.0 | [80](#notice-80), [120](#notice-120) |
+| chalk@5.3.0                                                 | MIT               | [72](#notice-72)                     |
+| character-entities-html4@2.1.0                              | MIT               | [81](#notice-81)                     |
+| character-entities-legacy@1.1.4                             | MIT               | [81](#notice-81)                     |
+| character-entities-legacy@3.0.0                             | MIT               | [81](#notice-81)                     |
+| character-entities@1.2.4                                    | MIT               | [81](#notice-81)                     |
+| character-entities@2.0.2                                    | MIT               | [81](#notice-81)                     |
+| character-reference-invalid@1.1.4                           | MIT               | [81](#notice-81)                     |
+| character-reference-invalid@2.0.1                           | MIT               | [81](#notice-81)                     |
+| chokidar@4.0.3                                              | MIT               | [140](#notice-140)                   |
+| clsx@2.1.1                                                  | MIT               | [119](#notice-119)                   |
+| cn@0.3.3                                                    | MIT               | [2](#notice-2)                       |
+| cn@0.5.2                                                    | MIT               | [2](#notice-2)                       |
+| color-name@1.1.4                                            | MIT               | [144](#notice-144)                   |
+| comma-separated-tokens@2.0.3                                | MIT               | [151](#notice-151)                   |
+| commander@14.0.3                                            | MIT               | [5](#notice-5)                       |
+| confbox@0.1.8                                               | MIT               | [34](#notice-34)                     |
+| confbox@0.3.2                                               | MIT               | [150](#notice-150)                   |
+| cookie@1.1.1                                                | MIT               | [143](#notice-143)                   |
+| cookie@2.0.2                                                | MIT               | [143](#notice-143)                   |
+| css-background-parser@0.1.0                                 | MIT               | [162](#notice-162)                   |
+| css-color-keywords@1.0.0                                    | ISC               | [14](#notice-14)                     |
+| css-gradient-parser@0.0.17                                  | MIT               | [11](#notice-11)                     |
+| css-to-react-native@3.2.0                                   | MIT               | [114](#notice-114)                   |
+| debug@4.4.3                                                 | MIT               | [44](#notice-44)                     |
+| decode-named-character-reference@1.3.0                      | MIT               | [165](#notice-165)                   |
+| dedent-js@1.0.1                                             | MIT               | [105](#notice-105)                   |
+| dequal@2.0.3                                                | MIT               | [37](#notice-37)                     |
+| detect-libc@2.1.2                                           | Apache-2.0        | [131](#notice-131)                   |
+| devalue@6.0.4                                               | MIT               | [171](#notice-171)                   |
+| devlop@1.1.0                                                | MIT               | [91](#notice-91)                     |
+| devtools-protocol@0.0.1182435                               | BSD-3-Clause      | [100](#notice-100)                   |
+| dotenv@16.3.1                                               | BSD-2-Clause      | [93](#notice-93)                     |
+| dunder-proto@1.0.1                                          | MIT               | [36](#notice-36)                     |
+| earcut@2.2.4                                                | ISC               | [154](#notice-154)                   |
+| emoji-regex-xs@2.0.1                                        | MIT               | [49](#notice-49)                     |
+| enhanced-resolve@5.27.3                                     | MIT               | [112](#notice-112)                   |
+| error-stack-parser-es@1.0.5                                 | MIT               | [182](#notice-182)                   |
+| es-define-property@1.0.1                                    | MIT               | [75](#notice-75)                     |
+| es-errors@1.3.0                                             | MIT               | [75](#notice-75)                     |
+| es-object-atoms@1.1.2                                       | MIT               | [75](#notice-75)                     |
+| esbuild@0.28.2                                              | MIT               | [132](#notice-132)                   |
+| escape-html@1.0.3                                           | MIT               | [28](#notice-28)                     |
+| escape-string-regexp@5.0.0                                  | MIT               | [72](#notice-72)                     |
+| esm-env@1.2.2                                               | MIT               | [90](#notice-90)                     |
+| esrap@2.4.2                                                 | MIT               | [110](#notice-110)                   |
+| estree-util-is-identifier-name@3.0.0                        | MIT               | [65](#notice-65)                     |
+| estree-util-visit@2.0.0                                     | MIT               | [103](#notice-103)                   |
+| eventemitter3@4.0.7                                         | MIT               | [46](#notice-46)                     |
+| exsolve@1.3.1                                               | MIT               | [159](#notice-159)                   |
+| extend@3.0.2                                                | MIT               | [116](#notice-116)                   |
+| fdir@6.5.0                                                  | MIT               | [118](#notice-118)                   |
+| fflate@0.7.5                                                | MIT               | [79](#notice-79)                     |
+| fsevents@2.3.3                                              | MIT               | [32](#notice-32)                     |
+| function-bind@1.1.2                                         | MIT               | [99](#notice-99)                     |
+| generator-function@2.0.1                                    | MIT               | [16](#notice-16)                     |
+| get-east-asian-width@1.7.0                                  | MIT               | [72](#notice-72)                     |
+| get-intrinsic@1.3.2                                         | MIT               | [43](#notice-43)                     |
+| get-proto@1.0.1                                             | MIT               | [141](#notice-141)                   |
+| giscus@1.6.0                                                | MIT               | Not included in installed package    |
+| gl-matrix@4.0.0-beta.2                                      | MIT               | [23](#notice-23)                     |
+| gopd@1.2.0                                                  | MIT               | [160](#notice-160)                   |
+| graceful-fs@4.2.12                                          | BlueOak-1.0.0     | [108](#notice-108)                   |
+| has-symbols@1.1.0                                           | MIT               | [20](#notice-20)                     |
+| hasown@2.0.4                                                | MIT               | [142](#notice-142)                   |
+| hast-util-is-element@3.0.0                                  | MIT               | [151](#notice-151)                   |
+| hast-util-to-html@9.0.7                                     | MIT               | [165](#notice-165)                   |
+| hast-util-whitespace@3.0.0                                  | MIT               | [151](#notice-151)                   |
+| hex-rgb@4.3.0                                               | MIT               | [72](#notice-72)                     |
+| html-void-elements@3.0.0                                    | MIT               | [151](#notice-151)                   |
+| inline-style-parser@0.2.7                                   | MIT               | [42](#notice-42)                     |
+| inter-ui@4.1.1                                              | OFL-1.1           | [153](#notice-153)                   |
+| is-absolute-url@4.0.1                                       | MIT               | [72](#notice-72)                     |
+| is-alphabetical@1.0.4                                       | MIT               | [151](#notice-151)                   |
+| is-alphabetical@2.0.1                                       | MIT               | [151](#notice-151)                   |
+| is-alphanumerical@1.0.4                                     | MIT               | [151](#notice-151)                   |
+| is-alphanumerical@2.0.1                                     | MIT               | [151](#notice-151)                   |
+| is-decimal@1.0.4                                            | MIT               | [151](#notice-151)                   |
+| is-decimal@2.0.1                                            | MIT               | [151](#notice-151)                   |
+| is-hexadecimal@1.0.4                                        | MIT               | [151](#notice-151)                   |
+| is-hexadecimal@2.0.1                                        | MIT               | [151](#notice-151)                   |
+| is-plain-obj@4.1.0                                          | MIT               | [72](#notice-72)                     |
+| is-reference@3.0.3                                          | MIT               | Not included in installed package    |
+| ismobilejs@1.1.1                                            | MIT               | [69](#notice-69)                     |
+| jiti@2.7.0                                                  | MIT               | [57](#notice-57)                     |
+| kleur@4.1.5                                                 | MIT               | [37](#notice-37)                     |
+| knitwork@1.3.0                                              | MIT               | [149](#notice-149)                   |
+| lefthook-darwin-arm64@2.3.3                                 | MIT               | Not included in installed package    |
+| lefthook@2.3.3                                              | MIT               | Not included in installed package    |
+| lightningcss-darwin-arm64@1.33.0                            | MPL-2.0           | [76](#notice-76)                     |
+| lightningcss@1.33.0                                         | MPL-2.0           | [76](#notice-76)                     |
+| linebreak@1.1.0                                             | MIT               | [155](#notice-155)                   |
+| lit-element@4.2.2                                           | BSD-3-Clause      | [56](#notice-56)                     |
+| lit-html@3.3.3                                              | BSD-3-Clause      | [35](#notice-35)                     |
+| lit@3.3.3                                                   | BSD-3-Clause      | [56](#notice-56)                     |
+| locate-character@3.0.0                                      | MIT               | Not included in installed package    |
+| longest-streak@3.1.0                                        | MIT               | [121](#notice-121)                   |
+| lz-string@1.5.0                                             | MIT               | [52](#notice-52)                     |
+| magic-string@0.30.21                                        | MIT               | [18](#notice-18)                     |
+| magic-string@1.5.4                                          | MIT               | [18](#notice-18)                     |
+| markdown-table@3.1.0                                        | MIT               | [165](#notice-165)                   |
+| math-intrinsics@1.1.0                                       | MIT               | [36](#notice-36)                     |
+| mdast-util-directive@3.2.1                                  | MIT               | [165](#notice-165)                   |
+| mdast-util-find-and-replace@3.0.5                           | MIT               | [165](#notice-165)                   |
+| mdast-util-from-markdown@0.8.5                              | MIT               | [65](#notice-65)                     |
+| mdast-util-from-markdown@2.1.0                              | MIT               | [165](#notice-165)                   |
+| mdast-util-gfm-autolink-literal@2.1.2                       | MIT               | [165](#notice-165)                   |
+| mdast-util-gfm-footnote@2.1.0                               | MIT               | [165](#notice-165)                   |
+| mdast-util-gfm-strikethrough@2.0.1                          | MIT               | [165](#notice-165)                   |
+| mdast-util-gfm-table@2.0.1                                  | MIT               | [165](#notice-165)                   |
+| mdast-util-gfm-task-list-item@2.0.1                         | MIT               | [165](#notice-165)                   |
+| mdast-util-gfm@3.1.0                                        | MIT               | [165](#notice-165)                   |
+| mdast-util-mdx-expression@2.0.1                             | MIT               | [65](#notice-65)                     |
+| mdast-util-mdx-jsx@3.2.2                                    | MIT               | [165](#notice-165)                   |
+| mdast-util-mdx@3.0.0                                        | MIT               | [65](#notice-65)                     |
+| mdast-util-mdxjs-esm@2.0.1                                  | MIT               | [65](#notice-65)                     |
+| mdast-util-phrasing@4.1.0                                   | MIT               | [134](#notice-134)                   |
+| mdast-util-to-hast@13.2.2                                   | MIT               | [165](#notice-165)                   |
+| mdast-util-to-markdown-cjk-friendly-gfm-strikethrough@1.0.4 | MIT               | [181](#notice-181)                   |
+| mdast-util-to-markdown-cjk-friendly@1.0.4                   | MIT               | [181](#notice-181)                   |
+| mdast-util-to-markdown@2.2.6                                | MIT               | [165](#notice-165)                   |
+| mdast-util-to-string@2.0.0                                  | MIT               | [81](#notice-81)                     |
+| mdast-util-to-string@4.0.0                                  | MIT               | [81](#notice-81)                     |
+| micromark-core-commonmark@2.0.4                             | MIT               | [165](#notice-165)                   |
+| micromark-extension-cjk-friendly-gfm-strikethrough@2.0.2    | MIT               | [127](#notice-127)                   |
+| micromark-extension-cjk-friendly-util@3.0.2                 | MIT               | [172](#notice-172)                   |
+| micromark-extension-cjk-friendly@2.0.4                      | MIT               | [137](#notice-137)                   |
+| micromark-extension-directive@4.0.0                         | MIT               | [165](#notice-165)                   |
+| micromark-extension-gfm-autolink-literal@2.1.0              | MIT               | [65](#notice-65)                     |
+| micromark-extension-gfm-footnote@2.1.0                      | MIT               | [103](#notice-103)                   |
+| micromark-extension-gfm-strikethrough@2.1.0                 | MIT               | [65](#notice-65)                     |
+| micromark-extension-gfm-table@2.1.2                         | MIT               | [165](#notice-165)                   |
+| micromark-extension-gfm-tagfilter@2.0.0                     | MIT               | [65](#notice-65)                     |
+| micromark-extension-gfm-task-list-item@2.1.0                | MIT               | [65](#notice-65)                     |
+| micromark-extension-gfm@3.0.0                               | MIT               | [65](#notice-65)                     |
+| micromark-extension-mdx-expression@3.0.1                    | MIT               | [165](#notice-165)                   |
+| micromark-extension-mdx-jsx@3.0.2                           | MIT               | [65](#notice-65)                     |
+| micromark-extension-mdx-md@2.0.0                            | MIT               | [65](#notice-65)                     |
+| micromark-extension-mdxjs-esm@3.0.0                         | MIT               | [65](#notice-65)                     |
+| micromark-extension-mdxjs@3.0.0                             | MIT               | [65](#notice-65)                     |
+| micromark-factory-destination@2.0.1                         | MIT               | [165](#notice-165)                   |
+| micromark-factory-label@2.0.1                               | MIT               | [165](#notice-165)                   |
+| micromark-factory-mdx-expression@2.0.3                      | MIT               | [165](#notice-165)                   |
+| micromark-factory-space@2.1.0                               | MIT               | [165](#notice-165)                   |
+| micromark-factory-title@2.0.1                               | MIT               | [165](#notice-165)                   |
+| micromark-factory-whitespace@2.0.1                          | MIT               | [165](#notice-165)                   |
+| micromark-util-character@2.1.1                              | MIT               | [165](#notice-165)                   |
+| micromark-util-chunked@2.0.1                                | MIT               | [165](#notice-165)                   |
+| micromark-util-classify-character@2.0.1                     | MIT               | [165](#notice-165)                   |
+| micromark-util-combine-extensions@2.0.1                     | MIT               | [165](#notice-165)                   |
+| micromark-util-decode-numeric-character-reference@2.0.2     | MIT               | [165](#notice-165)                   |
+| micromark-util-decode-string@2.0.1                          | MIT               | [165](#notice-165)                   |
+| micromark-util-edit-map@1.0.0                               | MIT               | [165](#notice-165)                   |
+| micromark-util-encode@2.0.1                                 | MIT               | [165](#notice-165)                   |
+| micromark-util-events-to-acorn@2.0.3                        | MIT               | [165](#notice-165)                   |
+| micromark-util-html-tag-name@2.0.1                          | MIT               | [165](#notice-165)                   |
+| micromark-util-normalize-identifier@2.0.1                   | MIT               | [165](#notice-165)                   |
+| micromark-util-resolve-all@2.0.1                            | MIT               | [165](#notice-165)                   |
+| micromark-util-sanitize-uri@2.0.1                           | MIT               | [165](#notice-165)                   |
+| micromark-util-subtokenize@2.1.0                            | MIT               | [165](#notice-165)                   |
+| micromark-util-symbol@2.0.1                                 | MIT               | [165](#notice-165)                   |
+| micromark-util-types@2.0.3                                  | MIT               | [165](#notice-165)                   |
+| micromark@2.11.4                                            | MIT               | [65](#notice-65)                     |
+| micromark@4.0.3                                             | MIT               | [165](#notice-165)                   |
+| miniflare@5.20261217.1                                      | MIT               | Not included in installed package    |
+| mlly@1.8.2                                                  | MIT               | [57](#notice-57)                     |
+| mode-watcher@1.1.0                                          | MIT               | [180](#notice-180)                   |
+| mri@1.2.0                                                   | MIT               | [37](#notice-37)                     |
+| mrmime@2.0.1                                                | MIT               | [136](#notice-136)                   |
+| ms@2.1.3                                                    | MIT               | [13](#notice-13)                     |
+| nanoid@3.3.20                                               | MIT               | [163](#notice-163)                   |
+| nlcst-to-string@4.0.0                                       | MIT               | [117](#notice-117)                   |
+| node-fetch-native@1.6.7                                     | MIT               | [24](#notice-24)                     |
+| object-inspect@1.14.0                                       | MIT               | [139](#notice-139)                   |
+| obug@3.0.0                                                  | MIT               | [178](#notice-178)                   |
+| oxfmt@0.85.0                                                | MIT               | [115](#notice-115)                   |
+| oxlint-tsgolint@7.1.2000                                    | MIT               | [146](#notice-146)                   |
+| oxlint@1.100.0                                              | MIT               | [115](#notice-115)                   |
+| pako@0.2.9                                                  | MIT               | [47](#notice-47)                     |
+| parse-css-color@0.2.1                                       | MIT               | [48](#notice-48)                     |
+| parse-entities@2.0.0                                        | MIT               | [121](#notice-121)                   |
+| parse-entities@4.0.2                                        | MIT               | [74](#notice-74)                     |
+| parse-latin@7.0.0                                           | MIT               | [117](#notice-117)                   |
+| path-to-regexp@6.3.0                                        | MIT               | [62](#notice-62)                     |
+| pathe@2.0.3                                                 | MIT               | [64](#notice-64)                     |
+| picocolors@1.1.1                                            | ISC               | [83](#notice-83)                     |
+| picomatch@4.0.7                                             | MIT               | [158](#notice-158)                   |
+| pkg-types@1.3.1                                             | MIT               | [152](#notice-152)                   |
+| pkg-types@2.4.0                                             | MIT               | [152](#notice-152)                   |
+| playwright-core@1.66.1                                      | Apache-2.0        | [55](#notice-55), [89](#notice-89)   |
+| playwright@1.66.1                                           | Apache-2.0        | [55](#notice-55), [89](#notice-89)   |
+| postcss-selector-parser@7.2.1                               | MIT               | [31](#notice-31)                     |
+| postcss-value-parser@4.2.0                                  | MIT               | [41](#notice-41)                     |
+| postcss@8.5.35                                              | MIT               | [71](#notice-71)                     |
+| property-information@7.2.0                                  | MIT               | [74](#notice-74)                     |
+| punycode@1.4.1                                              | MIT               | [58](#notice-58)                     |
+| qs@6.17.2                                                   | BSD-3-Clause      | [173](#notice-173)                   |
+| readdirp@4.1.2                                              | MIT               | [167](#notice-167)                   |
+| rehype-external-links@3.0.0                                 | MIT               | [151](#notice-151)                   |
+| rehype-stringify@10.0.1                                     | MIT               | [168](#notice-168)                   |
+| remark-cjk-friendly-gfm-strikethrough@2.3.5                 | MIT               | [181](#notice-181)                   |
+| remark-cjk-friendly@2.3.6                                   | MIT               | [181](#notice-181)                   |
+| remark-directive@4.0.0                                      | MIT               | [165](#notice-165)                   |
+| remark-gfm@4.0.1                                            | MIT               | [165](#notice-165)                   |
+| remark-github-alerts@0.1.1                                  | MIT               | [67](#notice-67)                     |
+| remark-mdx@3.2.0                                            | MIT               | [87](#notice-87)                     |
+| remark-parse@11.0.0                                         | MIT               | [51](#notice-51)                     |
+| remark-parse@9.0.0                                          | MIT               | Not included in installed package    |
+| remark-rehype@11.1.2                                        | MIT               | [165](#notice-165)                   |
+| remark-ruby@0.4.0                                           | MIT               | [128](#notice-128)                   |
+| remark-smartypants@3.1.0                                    | MIT               | [101](#notice-101)                   |
+| remark-stringify@11.0.0                                     | MIT               | [51](#notice-51)                     |
+| remark@15.0.1                                               | MIT               | [51](#notice-51)                     |
+| retext-latin@4.0.0                                          | MIT               | Not included in installed package    |
+| retext-smartypants@6.2.0                                    | MIT               | [165](#notice-165)                   |
+| retext-stringify@4.0.0                                      | MIT               | Not included in installed package    |
+| retext@9.0.0                                                | MIT               | Not included in installed package    |
+| rolldown@1.6.0                                              | MIT               | [27](#notice-27)                     |
+| runed@0.23.4                                                | Not declared      | [106](#notice-106)                   |
+| runed@0.25.0                                                | Not declared      | [106](#notice-106)                   |
+| runed@0.38.0                                                | MIT               | [106](#notice-106)                   |
+| sade@1.8.1                                                  | MIT               | [136](#notice-136)                   |
+| satori-html@0.3.2                                           | MIT               | Not included in installed package    |
+| satori@0.67.2                                               | MPL-2.0           | [19](#notice-19)                     |
+| scule@1.3.0                                                 | MIT               | [57](#notice-57)                     |
+| semver@7.8.6                                                | ISC               | [61](#notice-61)                     |
+| shadcn-svelte@1.8.2                                         | MIT               | [26](#notice-26)                     |
+| sharp@0.35.5                                                | Apache-2.0        | [92](#notice-92)                     |
+| sharp@0.35.6                                                | Apache-2.0        | [92](#notice-92)                     |
+| side-channel-list@1.0.1                                     | MIT               | [75](#notice-75)                     |
+| side-channel-map@1.0.1                                      | MIT               | [75](#notice-75)                     |
+| side-channel-weakmap@1.0.2                                  | MIT               | [157](#notice-157)                   |
+| side-channel@1.1.1                                          | MIT               | [157](#notice-157)                   |
+| simple-icons@16.42.0                                        | CC0-1.0           | [111](#notice-111)                   |
+| sirv@3.0.2                                                  | MIT               | Not included in installed package    |
+| source-map-js@1.3.0                                         | BSD-3-Clause      | [88](#notice-88)                     |
+| space-separated-tokens@2.0.2                                | MIT               | [151](#notice-151)                   |
+| std-env@3.10.0                                              | MIT               | [126](#notice-126)                   |
+| string.prototype.codepointat@0.2.1                          | MIT               | [58](#notice-58)                     |
+| stringify-entities@4.0.5                                    | MIT               | [74](#notice-74)                     |
+| strip-markdown@6.0.0                                        | MIT               | [81](#notice-81)                     |
+| style-to-object@1.0.14                                      | MIT               | [107](#notice-107)                   |
+| supports-color@10.2.2                                       | MIT               | [72](#notice-72)                     |
+| svelte-check@4.8.2                                          | MIT               | [130](#notice-130)                   |
+| svelte-sonner@1.2.3                                         | MIT               | [38](#notice-38)                     |
+| svelte-toolbelt@0.10.7                                      | Not declared      | [106](#notice-106)                   |
+| svelte-toolbelt@0.7.1                                       | Not declared      | [106](#notice-106)                   |
+| svelte@5.64.0                                               | MIT               | [177](#notice-177)                   |
+| svelte2tsx@0.7.68                                           | MIT               | [60](#notice-60)                     |
+| tabbable@6.5.3                                              | MIT               | [109](#notice-109)                   |
+| tailwind-variants@4.2.2                                     | MIT               | [15](#notice-15)                     |
+| tailwindcss@4.3.5                                           | MIT               | [78](#notice-78)                     |
+| tapable@2.3.6                                               | MIT               | [104](#notice-104)                   |
+| tiny-inflate@1.0.3                                          | MIT               | [145](#notice-145)                   |
+| tinyglobby@0.2.17                                           | MIT               | [25](#notice-25)                     |
+| tinypool@2.2.0                                              | MIT               | [7](#notice-7)                       |
+| totalist@3.0.1                                              | MIT               | [37](#notice-37)                     |
+| trim-lines@3.0.1                                            | MIT               | [121](#notice-121)                   |
+| trough@2.2.0                                                | MIT               | [86](#notice-86)                     |
+| tslib@2.8.1                                                 | 0BSD              | [22](#notice-22)                     |
+| tw-animate-css@1.5.0                                        | MIT               | [4](#notice-4)                       |
+| typescript@7.1.2                                            | Apache-2.0        | [124](#notice-124), [95](#notice-95) |
+| ufo@1.6.4                                                   | MIT               | [57](#notice-57)                     |
+| ultrahtml@1.7.0                                             | MIT               | [63](#notice-63)                     |
+| undici-types@8.9.0                                          | MIT               | [125](#notice-125)                   |
+| undici@8.13.1                                               | MIT               | [125](#notice-125)                   |
+| unenv@2.0.0-rc.24                                           | MIT               | [57](#notice-57)                     |
+| unicode-trie@2.0.0                                          | MIT               | [53](#notice-53)                     |
+| unified@11.0.6                                              | MIT               | [87](#notice-87)                     |
+| unist-util-is@6.0.2                                         | MIT               | [10](#notice-10)                     |
+| unist-util-modify-children@4.0.0                            | MIT               | [81](#notice-81)                     |
+| unist-util-position-from-estree@2.0.0                       | MIT               | [103](#notice-103)                   |
+| unist-util-position@5.0.0                                   | MIT               | [81](#notice-81)                     |
+| unist-util-stringify-position@2.0.3                         | MIT               | [151](#notice-151)                   |
+| unist-util-stringify-position@4.0.0                         | MIT               | [151](#notice-151)                   |
+| unist-util-visit-children@3.0.0                             | MIT               | [81](#notice-81)                     |
+| unist-util-visit-parents@6.1.0                              | MIT               | [165](#notice-165)                   |
+| unist-util-visit@5.2.0                                      | MIT               | [165](#notice-165)                   |
+| unwasm@0.5.3                                                | MIT               | [57](#notice-57)                     |
+| url@0.11.4                                                  | MIT               | [1](#notice-1)                       |
+| util-deprecate@1.0.2                                        | MIT               | [3](#notice-3)                       |
+| valibot@1.6.0                                               | MIT               | [17](#notice-17)                     |
+| vfile-message@4.0.4                                         | MIT               | [165](#notice-165)                   |
+| vfile@6.0.4                                                 | MIT               | [87](#notice-87)                     |
+| vite@8.4.6                                                  | MIT               | [39](#notice-39)                     |
+| vitefu@1.1.4                                                | MIT               | [176](#notice-176)                   |
+| vscode-jsonrpc@8.2.1                                        | MIT               | [175](#notice-175)                   |
+| workerd@1.20261217.1                                        | Apache-2.0        | Not included in installed package    |
+| wrangler@4.177.0                                            | MIT OR Apache-2.0 | Not included in installed package    |
+| ws@8.23.1                                                   | MIT               | [33](#notice-33)                     |
+| yaml@2.9.1                                                  | ISC               | [70](#notice-70)                     |
+| youch-core@0.3.3                                            | MIT               | [30](#notice-30)                     |
+| youch@4.1.0-beta.10                                         | MIT               | [138](#notice-138)                   |
+| zimmerframe@1.1.5                                           | MIT               | [77](#notice-77)                     |
+| zod@4.6.6                                                   | MIT               | [50](#notice-50)                     |
+| zwitch@2.0.4                                                | MIT               | [151](#notice-151)                   |
 
 ## Notice 1
 
@@ -585,46 +595,6 @@ THE SOFTWARE.
 ## Notice 7
 
 ```text
-Copyright (c) 2016-2025 [Svelte Contributors](https://github.com/sveltejs/svelte/graphs/contributors)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-```
-
-## Notice 8
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2015, Jon Schlinkert.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 9
-
-```text
 The MIT License (MIT)
 
 Copyright (c) 2020 James M Snell and the Piscina contributors
@@ -652,7 +622,7 @@ SOFTWARE.
 
 ```
 
-## Notice 10
+## Notice 8
 
 ```text
 Copyright 2022 Justin Ridgewell <justin@ridgewell.name>
@@ -677,7 +647,7 @@ SOFTWARE.
 
 ```
 
-## Notice 11
+## Notice 9
 
 ```text
 MIT License
@@ -703,7 +673,35 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 12
+## Notice 10
+
+```text
+(The MIT license)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+## Notice 11
 
 ```text
 MIT License
@@ -730,7 +728,7 @@ SOFTWARE.
 
 ```
 
-## Notice 13
+## Notice 12
 
 ```text
 The MIT License (MIT)
@@ -757,7 +755,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 14
+## Notice 13
 
 ```text
 The MIT License (MIT)
@@ -784,7 +782,7 @@ SOFTWARE.
 
 ```
 
-## Notice 15
+## Notice 14
 
 ```text
 ISC License
@@ -805,15 +803,43 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ```
 
+## Notice 15
+
+```text
+MIT License
+
+Copyright (c) 2020 Tailwind Variants
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
 ## Notice 16
 
 ```text
-This software is released to the public domain.
+Copyright (c) 2015 Tiancheng “Timothy” Gu
 
-It is based in part on the deepFreeze function from:
-https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Object/freeze
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-https://developer.mozilla.org/en-US/docs/Project:Copyrights
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
@@ -1254,6 +1280,33 @@ SOFTWARE.
 ## Notice 21
 
 ```text
+MIT License
+
+Copyright (c) 2021-present Toyobayashi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+## Notice 22
+
+```text
 Copyright (c) Microsoft Corporation.
 
 Permission to use, copy, modify, and/or distribute this software for any
@@ -1268,7 +1321,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## Notice 22
+## Notice 23
 
 ```text
 Copyright 2024 Brandon Jones, Colin MacKenzie IV
@@ -1280,7 +1333,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## Notice 23
+## Notice 24
 
 ```text
 MIT License
@@ -1400,7 +1453,7 @@ SOFTWARE.
 
 ```
 
-## Notice 24
+## Notice 25
 
 ```text
 MIT License
@@ -1427,7 +1480,7 @@ SOFTWARE.
 
 ```
 
-## Notice 25
+## Notice 26
 
 ```text
 MIT License
@@ -1456,7 +1509,7 @@ SOFTWARE.
 
 ```
 
-## Notice 26
+## Notice 27
 
 ```text
 MIT License
@@ -1487,7 +1540,7 @@ The licenses of externally maintained libraries from which parts of the Software
 
 ```
 
-## Notice 27
+## Notice 28
 
 ```text
 (The MIT License)
@@ -1517,7 +1570,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 28
+## Notice 29
 
 ```text
 MIT License
@@ -1544,7 +1597,7 @@ SOFTWARE.
 
 ```
 
-## Notice 29
+## Notice 30
 
 ```text
 # The MIT License
@@ -1559,7 +1612,7 @@ THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 30
+## Notice 31
 
 ```text
 Copyright (c) Ben Briggs <beneb.info@gmail.com> (http://beneb.info)
@@ -1587,7 +1640,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 31
+## Notice 32
 
 ```text
 MIT License
@@ -1615,7 +1668,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 32
+## Notice 33
 
 ```text
 Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
@@ -1641,7 +1694,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 33
+## Notice 34
 
 ```text
 MIT License
@@ -1765,7 +1818,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 34
+## Notice 35
 
 ```text
 BSD 3-Clause License
@@ -1799,7 +1852,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
-## Notice 35
+## Notice 36
 
 ```text
 MIT License
@@ -1826,7 +1879,7 @@ SOFTWARE.
 
 ```
 
-## Notice 36
+## Notice 37
 
 ```text
 The MIT License (MIT)
@@ -1853,7 +1906,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 37
+## Notice 38
 
 ```text
 MIT License
@@ -1880,63 +1933,7 @@ SOFTWARE.
 
 ```
 
-## Notice 38
-
-```text
-Copyright (c) 2014 Gaëtan Renaudeau
-
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
-
-```
-
 ## Notice 39
-
-```text
-Copyright (c) Bogdan Chadkin <trysound@yandex.ru>
-
-Permission is hereby granted, free of charge, to any person
-obtaining a copy of this software and associated documentation
-files (the "Software"), to deal in the Software without
-restriction, including without limitation the rights to use,
-copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the
-Software is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
-HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
-
-```
-
-## Notice 40
 
 ```text
 # Vite core license
@@ -2070,215 +2067,6 @@ Repository: https://github.com/rollup/plugins
 > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 > THE SOFTWARE.
-
----------------------------------------
-
-## @vercel/detect-agent
-License: Apache-2.0
-By: Vercel
-Repository: https://github.com/vercel/vercel
-
-> Apache License
->                            Version 2.0, January 2004
->                         http://www.apache.org/licenses/
->
->    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
->
->    1. Definitions.
->
->       "License" shall mean the terms and conditions for use, reproduction,
->       and distribution as defined by Sections 1 through 9 of this document.
->
->       "Licensor" shall mean the copyright owner or entity authorized by
->       the copyright owner that is granting the License.
->
->       "Legal Entity" shall mean the union of the acting entity and all
->       other entities that control, are controlled by, or are under common
->       control with that entity. For the purposes of this definition,
->       "control" means (i) the power, direct or indirect, to cause the
->       direction or management of such entity, whether by contract or
->       otherwise, or (ii) ownership of fifty percent (50%) or more of the
->       outstanding shares, or (iii) beneficial ownership of such entity.
->
->       "You" (or "Your") shall mean an individual or Legal Entity
->       exercising permissions granted by this License.
->
->       "Source" form shall mean the preferred form for making modifications,
->       including but not limited to software source code, documentation
->       source, and configuration files.
->
->       "Object" form shall mean any form resulting from mechanical
->       transformation or translation of a Source form, including but
->       not limited to compiled object code, generated documentation,
->       and conversions to other media types.
->
->       "Work" shall mean the work of authorship, whether in Source or
->       Object form, made available under the License, as indicated by a
->       copyright notice that is included in or attached to the work
->       (an example is provided in the Appendix below).
->
->       "Derivative Works" shall mean any work, whether in Source or Object
->       form, that is based on (or derived from) the Work and for which the
->       editorial revisions, annotations, elaborations, or other modifications
->       represent, as a whole, an original work of authorship. For the purposes
->       of this License, Derivative Works shall not include works that remain
->       separable from, or merely link (or bind by name) to the interfaces of,
->       the Work and Derivative Works thereof.
->
->       "Contribution" shall mean any work of authorship, including
->       the original version of the Work and any modifications or additions
->       to that Work or Derivative Works thereof, that is intentionally
->       submitted to Licensor for inclusion in the Work by the copyright owner
->       or by an individual or Legal Entity authorized to submit on behalf of
->       the copyright owner. For the purposes of this definition, "submitted"
->       means any form of electronic, verbal, or written communication sent
->       to the Licensor or its representatives, including but not limited to
->       communication on electronic mailing lists, source code control systems,
->       and issue tracking systems that are managed by, or on behalf of, the
->       Licensor for the purpose of discussing and improving the Work, but
->       excluding communication that is conspicuously marked or otherwise
->       designated in writing by the copyright owner as "Not a Contribution."
->
->       "Contributor" shall mean Licensor and any individual or Legal Entity
->       on behalf of whom a Contribution has been received by Licensor and
->       subsequently incorporated within the Work.
->
->    2. Grant of Copyright License. Subject to the terms and conditions of
->       this License, each Contributor hereby grants to You a perpetual,
->       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
->       copyright license to reproduce, prepare Derivative Works of,
->       publicly display, publicly perform, sublicense, and distribute the
->       Work and such Derivative Works in Source or Object form.
->
->    3. Grant of Patent License. Subject to the terms and conditions of
->       this License, each Contributor hereby grants to You a perpetual,
->       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
->       (except as stated in this section) patent license to make, have made,
->       use, offer to sell, sell, import, and otherwise transfer the Work,
->       where such license applies only to those patent claims licensable
->       by such Contributor that are necessarily infringed by their
->       Contribution(s) alone or by combination of their Contribution(s)
->       with the Work to which such Contribution(s) was submitted. If You
->       institute patent litigation against any entity (including a
->       cross-claim or counterclaim in a lawsuit) alleging that the Work
->       or a Contribution incorporated within the Work constitutes direct
->       or contributory patent infringement, then any patent licenses
->       granted to You under this License for that Work shall terminate
->       as of the date such litigation is filed.
->
->    4. Redistribution. You may reproduce and distribute copies of the
->       Work or Derivative Works thereof in any medium, with or without
->       modifications, and in Source or Object form, provided that You
->       meet the following conditions:
->
->       (a) You must give any other recipients of the Work or
->           Derivative Works a copy of this License; and
->
->       (b) You must cause any modified files to carry prominent notices
->           stating that You changed the files; and
->
->       (c) You must retain, in the Source form of any Derivative Works
->           that You distribute, all copyright, patent, trademark, and
->           attribution notices from the Source form of the Work,
->           excluding those notices that do not pertain to any part of
->           the Derivative Works; and
->
->       (d) If the Work includes a "NOTICE" text file as part of its
->           distribution, then any Derivative Works that You distribute must
->           include a readable copy of the attribution notices contained
->           within such NOTICE file, excluding those notices that do not
->           pertain to any part of the Derivative Works, in at least one
->           of the following places: within a NOTICE text file distributed
->           as part of the Derivative Works; within the Source form or
->           documentation, if provided along with the Derivative Works; or,
->           within a display generated by the Derivative Works, if and
->           wherever such third-party notices normally appear. The contents
->           of the NOTICE file are for informational purposes only and
->           do not modify the License. You may add Your own attribution
->           notices within Derivative Works that You distribute, alongside
->           or as an addendum to the NOTICE text from the Work, provided
->           that such additional attribution notices cannot be construed
->           as modifying the License.
->
->       You may add Your own copyright statement to Your modifications and
->       may provide additional or different license terms and conditions
->       for use, reproduction, or distribution of Your modifications, or
->       for any such Derivative Works as a whole, provided Your use,
->       reproduction, and distribution of the Work otherwise complies with
->       the conditions stated in this License.
->
->    5. Submission of Contributions. Unless You explicitly state otherwise,
->       any Contribution intentionally submitted for inclusion in the Work
->       by You to the Licensor shall be under the terms and conditions of
->       this License, without any additional terms or conditions.
->       Notwithstanding the above, nothing herein shall supersede or modify
->       the terms of any separate license agreement you may have executed
->       with Licensor regarding such Contributions.
->
->    6. Trademarks. This License does not grant permission to use the trade
->       names, trademarks, service marks, or product names of the Licensor,
->       except as required for reasonable and customary use in describing the
->       origin of the Work and reproducing the content of the NOTICE file.
->
->    7. Disclaimer of Warranty. Unless required by applicable law or
->       agreed to in writing, Licensor provides the Work (and each
->       Contributor provides its Contributions) on an "AS IS" BASIS,
->       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
->       implied, including, without limitation, any warranties or conditions
->       of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
->       PARTICULAR PURPOSE. You are solely responsible for determining the
->       appropriateness of using or redistributing the Work and assume any
->       risks associated with Your exercise of permissions under this License.
->
->    8. Limitation of Liability. In no event and under no legal theory,
->       whether in tort (including negligence), contract, or otherwise,
->       unless required by applicable law (such as deliberate and grossly
->       negligent acts) or agreed to in writing, shall any Contributor be
->       liable to You for damages, including any direct, indirect, special,
->       incidental, or consequential damages of any character arising as a
->       result of this License or out of the use or inability to use the
->       Work (including but not limited to damages for loss of goodwill,
->       work stoppage, computer failure or malfunction, or any and all
->       other commercial damages or losses), even if such Contributor
->       has been advised of the possibility of such damages.
->
->    9. Accepting Warranty or Additional Liability. While redistributing
->       the Work or Derivative Works thereof, You may choose to offer,
->       and charge a fee for, acceptance of support, warranty, indemnity,
->       or other liability obligations and/or rights consistent with this
->       License. However, in accepting such obligations, You may act only
->       on Your own behalf and on Your sole responsibility, not on behalf
->       of any other Contributor, and only if You agree to indemnify,
->       defend, and hold each Contributor harmless for any liability
->       incurred by, or claims asserted against, such Contributor by reason
->       of your accepting any such warranty or additional liability.
->
->    END OF TERMS AND CONDITIONS
->
->    APPENDIX: How to apply the Apache License to your work.
->
->       To apply the Apache License to your work, attach the following
->       boilerplate notice, with the fields enclosed by brackets "[]"
->       replaced with your own identifying information. (Don't include
->       the brackets!)  The text should be enclosed in the appropriate
->       comment syntax for the file format. We also recommend that a
->       file or class name and description of purpose be included on the
->       same "printed page" as the copyright notice for easier
->       identification within third-party archives.
->
->    Copyright 2017 Vercel, Inc.
->
->    Licensed under the Apache License, Version 2.0 (the "License");
->    you may not use this file except in compliance with the License.
->    You may obtain a copy of the License at
->
->        http://www.apache.org/licenses/LICENSE-2.0
->
->    Unless required by applicable law or agreed to in writing, software
->    distributed under the License is distributed on an "AS IS" BASIS,
->    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
->    See the License for the specific language governing permissions and
->    limitations under the License.
 
 ---------------------------------------
 
@@ -2465,12 +2253,39 @@ Repositories: https://github.com/sindresorhus/bundle-name, https://github.com/si
 
 ## cac
 License: MIT
-By: egoist
+By: egoist, Kevin Deng <sxzz@sxzz.moe>
 Repository: https://github.com/cacjs/cac
 
 > The MIT License (MIT)
 >
 > Copyright (c) EGOIST <0x142857@gmail.com> (https://github.com/egoist)
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in
+> all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> THE SOFTWARE.
+>
+> ---
+>
+> src/mri.ts is forked from mri (https://github.com/lukeed/mri),
+> distributed under the following license:
+>
+> The MIT License (MIT)
+>
+> Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
 >
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal
@@ -2612,35 +2427,6 @@ Repository: https://github.com/expressjs/cors
 > CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 > TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 > SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----------------------------------------
-
-## cross-spawn
-License: MIT
-By: André Cruz
-Repository: https://github.com/moxystudio/node-cross-spawn
-
-> The MIT License (MIT)
->
-> Copyright (c) 2018 Made With MOXY Lda <hello@moxy.studio>
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy
-> of this software and associated documentation files (the "Software"), to deal
-> in the Software without restriction, including without limitation the rights
-> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-> copies of the Software, and to permit persons to whom the Software is
-> furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in
-> all copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-> THE SOFTWARE.
 
 ---------------------------------------
 
@@ -2842,36 +2628,6 @@ Repository: https://github.com/Rich-Harris/estree-walker
 > The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 >
 > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----------------------------------------
-
-## etag
-License: MIT
-By: Douglas Christopher Wilson, David Björklund
-Repository: https://github.com/jshttp/etag
-
-> (The MIT License)
->
-> Copyright (c) 2014-2016 Douglas Christopher Wilson
->
-> Permission is hereby granted, free of charge, to any person obtaining
-> a copy of this software and associated documentation files (the
-> 'Software'), to deal in the Software without restriction, including
-> without limitation the rights to use, copy, modify, merge, publish,
-> distribute, sublicense, and/or sell copies of the Software, and to
-> permit persons to whom the Software is furnished to do so, subject to
-> the following conditions:
->
-> The above copyright notice and this permission notice shall be
-> included in all copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-> EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-> MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-> IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-> CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-> TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-> SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ---------------------------------------
 
@@ -3167,29 +2923,6 @@ Repository: https://github.com/Rich-Harris/is-reference
 
 ---------------------------------------
 
-## isexe, which
-License: ISC
-By: Isaac Z. Schlueter
-Repositories: https://github.com/isaacs/isexe, https://github.com/isaacs/node-which
-
-> The ISC License
->
-> Copyright (c) Isaac Z. Schlueter and Contributors
->
-> Permission to use, copy, modify, and/or distribute this software for any
-> purpose with or without fee is hereby granted, provided that the above
-> copyright notice and this permission notice appear in all copies.
->
-> THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-> WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-> MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-> ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-> WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-> ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-> IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
----------------------------------------
-
 ## js-tokens
 License: MIT
 By: Simon Lydell
@@ -3363,7 +3096,7 @@ Repository: https://github.com/lodash/lodash
 ## magic-string
 License: MIT
 By: Rich Harris
-Repository: https://github.com/Rich-Harris/magic-string
+Repository: https://github.com/made-in-common/magic-string
 
 > Copyright 2018 Rich Harris
 >
@@ -3610,23 +3343,6 @@ Repository: https://github.com/pillarjs/parseurl
 
 ---------------------------------------
 
-## path-key, shebang-regex
-License: MIT
-By: Sindre Sorhus
-Repositories: https://github.com/sindresorhus/path-key, https://github.com/sindresorhus/shebang-regex
-
-> MIT License
->
-> Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----------------------------------------
-
 ## periscopic
 License: MIT
 Repository: https://github.com/Rich-Harris/periscopic
@@ -3821,7 +3537,7 @@ Repository: https://github.com/css-modules/postcss-modules-values
 
 ## postcss-selector-parser
 License: MIT
-By: Ben Briggs, Chris Eppstein
+By: Maxime Thirouin, Ben Briggs, Chris Eppstein
 Repository: https://github.com/postcss/postcss-selector-parser
 
 > Copyright (c) Ben Briggs <beneb.info@gmail.com> (http://beneb.info)
@@ -3937,23 +3653,6 @@ Repositories: https://github.com/lukeed/resolve.exports, https://github.com/luke
 
 ---------------------------------------
 
-## shebang-command
-License: MIT
-By: Kevin Mårtensson
-Repository: https://github.com/kevva/shebang-command
-
-> MIT License
->
-> Copyright (c) Kevin Mårtensson <kevinmartensson@gmail.com> (github.com/kevva)
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----------------------------------------
-
 ## shell-quote
 License: MIT
 By: James Halliday
@@ -4023,6 +3722,34 @@ Repository: https://github.com/jshttp/statuses
 
 ---------------------------------------
 
+## std-env
+License: MIT
+Repository: https://github.com/unjs/std-env
+
+> MIT License
+>
+> Copyright (c) Pooya Parsa <pooya@pi0.io>
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+---------------------------------------
+
 ## string-hash
 License: CC0-1.0
 By: The Dark Sky Company
@@ -4038,6 +3765,35 @@ Repository: https://github.com/antfu/strip-literal
 > MIT License
 >
 > Copyright (c) 2022 Anthony Fu <https://github.com/antfu>
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+---------------------------------------
+
+## tinyexec
+License: MIT
+By: James Garbutt
+Repository: https://github.com/tinylibs/tinyexec
+
+> MIT License
+>
+> Copyright (c) 2024 Tinylibs
 >
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal
@@ -4208,6 +3964,215 @@ Repository: https://github.com/jshttp/vary
 
 ---------------------------------------
 
+## wasm-feature-detect
+License: Apache-2.0
+By: Surma
+Repository: https://github.com/GoogleChromeLabs/wasm-feature-detect
+
+> Apache License
+>                            Version 2.0, January 2004
+>                         http://www.apache.org/licenses/
+>
+>    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+>
+>    1. Definitions.
+>
+>       "License" shall mean the terms and conditions for use, reproduction,
+>       and distribution as defined by Sections 1 through 9 of this document.
+>
+>       "Licensor" shall mean the copyright owner or entity authorized by
+>       the copyright owner that is granting the License.
+>
+>       "Legal Entity" shall mean the union of the acting entity and all
+>       other entities that control, are controlled by, or are under common
+>       control with that entity. For the purposes of this definition,
+>       "control" means (i) the power, direct or indirect, to cause the
+>       direction or management of such entity, whether by contract or
+>       otherwise, or (ii) ownership of fifty percent (50%) or more of the
+>       outstanding shares, or (iii) beneficial ownership of such entity.
+>
+>       "You" (or "Your") shall mean an individual or Legal Entity
+>       exercising permissions granted by this License.
+>
+>       "Source" form shall mean the preferred form for making modifications,
+>       including but not limited to software source code, documentation
+>       source, and configuration files.
+>
+>       "Object" form shall mean any form resulting from mechanical
+>       transformation or translation of a Source form, including but
+>       not limited to compiled object code, generated documentation,
+>       and conversions to other media types.
+>
+>       "Work" shall mean the work of authorship, whether in Source or
+>       Object form, made available under the License, as indicated by a
+>       copyright notice that is included in or attached to the work
+>       (an example is provided in the Appendix below).
+>
+>       "Derivative Works" shall mean any work, whether in Source or Object
+>       form, that is based on (or derived from) the Work and for which the
+>       editorial revisions, annotations, elaborations, or other modifications
+>       represent, as a whole, an original work of authorship. For the purposes
+>       of this License, Derivative Works shall not include works that remain
+>       separable from, or merely link (or bind by name) to the interfaces of,
+>       the Work and Derivative Works thereof.
+>
+>       "Contribution" shall mean any work of authorship, including
+>       the original version of the Work and any modifications or additions
+>       to that Work or Derivative Works thereof, that is intentionally
+>       submitted to Licensor for inclusion in the Work by the copyright owner
+>       or by an individual or Legal Entity authorized to submit on behalf of
+>       the copyright owner. For the purposes of this definition, "submitted"
+>       means any form of electronic, verbal, or written communication sent
+>       to the Licensor or its representatives, including but not limited to
+>       communication on electronic mailing lists, source code control systems,
+>       and issue tracking systems that are managed by, or on behalf of, the
+>       Licensor for the purpose of discussing and improving the Work, but
+>       excluding communication that is conspicuously marked or otherwise
+>       designated in writing by the copyright owner as "Not a Contribution."
+>
+>       "Contributor" shall mean Licensor and any individual or Legal Entity
+>       on behalf of whom a Contribution has been received by Licensor and
+>       subsequently incorporated within the Work.
+>
+>    2. Grant of Copyright License. Subject to the terms and conditions of
+>       this License, each Contributor hereby grants to You a perpetual,
+>       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+>       copyright license to reproduce, prepare Derivative Works of,
+>       publicly display, publicly perform, sublicense, and distribute the
+>       Work and such Derivative Works in Source or Object form.
+>
+>    3. Grant of Patent License. Subject to the terms and conditions of
+>       this License, each Contributor hereby grants to You a perpetual,
+>       worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+>       (except as stated in this section) patent license to make, have made,
+>       use, offer to sell, sell, import, and otherwise transfer the Work,
+>       where such license applies only to those patent claims licensable
+>       by such Contributor that are necessarily infringed by their
+>       Contribution(s) alone or by combination of their Contribution(s)
+>       with the Work to which such Contribution(s) was submitted. If You
+>       institute patent litigation against any entity (including a
+>       cross-claim or counterclaim in a lawsuit) alleging that the Work
+>       or a Contribution incorporated within the Work constitutes direct
+>       or contributory patent infringement, then any patent licenses
+>       granted to You under this License for that Work shall terminate
+>       as of the date such litigation is filed.
+>
+>    4. Redistribution. You may reproduce and distribute copies of the
+>       Work or Derivative Works thereof in any medium, with or without
+>       modifications, and in Source or Object form, provided that You
+>       meet the following conditions:
+>
+>       (a) You must give any other recipients of the Work or
+>           Derivative Works a copy of this License; and
+>
+>       (b) You must cause any modified files to carry prominent notices
+>           stating that You changed the files; and
+>
+>       (c) You must retain, in the Source form of any Derivative Works
+>           that You distribute, all copyright, patent, trademark, and
+>           attribution notices from the Source form of the Work,
+>           excluding those notices that do not pertain to any part of
+>           the Derivative Works; and
+>
+>       (d) If the Work includes a "NOTICE" text file as part of its
+>           distribution, then any Derivative Works that You distribute must
+>           include a readable copy of the attribution notices contained
+>           within such NOTICE file, excluding those notices that do not
+>           pertain to any part of the Derivative Works, in at least one
+>           of the following places: within a NOTICE text file distributed
+>           as part of the Derivative Works; within the Source form or
+>           documentation, if provided along with the Derivative Works; or,
+>           within a display generated by the Derivative Works, if and
+>           wherever such third-party notices normally appear. The contents
+>           of the NOTICE file are for informational purposes only and
+>           do not modify the License. You may add Your own attribution
+>           notices within Derivative Works that You distribute, alongside
+>           or as an addendum to the NOTICE text from the Work, provided
+>           that such additional attribution notices cannot be construed
+>           as modifying the License.
+>
+>       You may add Your own copyright statement to Your modifications and
+>       may provide additional or different license terms and conditions
+>       for use, reproduction, or distribution of Your modifications, or
+>       for any such Derivative Works as a whole, provided Your use,
+>       reproduction, and distribution of the Work otherwise complies with
+>       the conditions stated in this License.
+>
+>    5. Submission of Contributions. Unless You explicitly state otherwise,
+>       any Contribution intentionally submitted for inclusion in the Work
+>       by You to the Licensor shall be under the terms and conditions of
+>       this License, without any additional terms or conditions.
+>       Notwithstanding the above, nothing herein shall supersede or modify
+>       the terms of any separate license agreement you may have executed
+>       with Licensor regarding such Contributions.
+>
+>    6. Trademarks. This License does not grant permission to use the trade
+>       names, trademarks, service marks, or product names of the Licensor,
+>       except as required for reasonable and customary use in describing the
+>       origin of the Work and reproducing the content of the NOTICE file.
+>
+>    7. Disclaimer of Warranty. Unless required by applicable law or
+>       agreed to in writing, Licensor provides the Work (and each
+>       Contributor provides its Contributions) on an "AS IS" BASIS,
+>       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+>       implied, including, without limitation, any warranties or conditions
+>       of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+>       PARTICULAR PURPOSE. You are solely responsible for determining the
+>       appropriateness of using or redistributing the Work and assume any
+>       risks associated with Your exercise of permissions under this License.
+>
+>    8. Limitation of Liability. In no event and under no legal theory,
+>       whether in tort (including negligence), contract, or otherwise,
+>       unless required by applicable law (such as deliberate and grossly
+>       negligent acts) or agreed to in writing, shall any Contributor be
+>       liable to You for damages, including any direct, indirect, special,
+>       incidental, or consequential damages of any character arising as a
+>       result of this License or out of the use or inability to use the
+>       Work (including but not limited to damages for loss of goodwill,
+>       work stoppage, computer failure or malfunction, or any and all
+>       other commercial damages or losses), even if such Contributor
+>       has been advised of the possibility of such damages.
+>
+>    9. Accepting Warranty or Additional Liability. While redistributing
+>       the Work or Derivative Works thereof, You may choose to offer,
+>       and charge a fee for, acceptance of support, warranty, indemnity,
+>       or other liability obligations and/or rights consistent with this
+>       License. However, in accepting such obligations, You may act only
+>       on Your own behalf and on Your sole responsibility, not on behalf
+>       of any other Contributor, and only if You agree to indemnify,
+>       defend, and hold each Contributor harmless for any liability
+>       incurred by, or claims asserted against, such Contributor by reason
+>       of your accepting any such warranty or additional liability.
+>
+>    END OF TERMS AND CONDITIONS
+>
+>    APPENDIX: How to apply the Apache License to your work.
+>
+>       To apply the Apache License to your work, attach the following
+>       boilerplate notice, with the fields enclosed by brackets "[]"
+>       replaced with your own identifying information. (Don't include
+>       the brackets!)  The text should be enclosed in the appropriate
+>       comment syntax for the file format. We also recommend that a
+>       file or class name and description of purpose be included on the
+>       same "printed page" as the copyright notice for easier
+>       identification within third-party archives.
+>
+>    Copyright 2017 Google Inc.
+>
+>    Licensed under the Apache License, Version 2.0 (the "License");
+>    you may not use this file except in compliance with the License.
+>    You may obtain a copy of the License at
+>
+>        http://www.apache.org/licenses/LICENSE-2.0
+>
+>    Unless required by applicable law or agreed to in writing, software
+>    distributed under the License is distributed on an "AS IS" BASIS,
+>    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+>    See the License for the specific language governing permissions and
+>    limitations under the License.
+
+---------------------------------------
+
 ## ws
 License: MIT
 By: Einar Otto Stangvik
@@ -4264,7 +4229,63 @@ Repository: https://github.com/sveltejs/zimmerframe
 
 ```
 
+## Notice 40
+
+```text
+Copyright (c) 2014 Gaëtan Renaudeau
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
 ## Notice 41
+
+```text
+Copyright (c) Bogdan Chadkin <trysound@yandex.ru>
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+## Notice 42
 
 ```text
 (The MIT License)
@@ -4279,7 +4300,7 @@ THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 42
+## Notice 43
 
 ```text
 MIT License
@@ -4306,7 +4327,7 @@ SOFTWARE.
 
 ```
 
-## Notice 43
+## Notice 44
 
 ```text
 (The MIT License)
@@ -4332,7 +4353,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 44
+## Notice 45
 
 ```text
 The MIT License (MIT)
@@ -4359,7 +4380,7 @@ SOFTWARE.
 
 ```
 
-## Notice 45
+## Notice 46
 
 ```text
 The MIT License (MIT)
@@ -4386,7 +4407,7 @@ SOFTWARE.
 
 ```
 
-## Notice 46
+## Notice 47
 
 ```text
 (The MIT License)
@@ -4413,7 +4434,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 47
+## Notice 48
 
 ```text
 The MIT License (MIT)
@@ -4440,7 +4461,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 48
+## Notice 49
 
 ```text
 MIT License
@@ -4467,7 +4488,34 @@ SOFTWARE.
 
 ```
 
-## Notice 49
+## Notice 50
+
+```text
+MIT License
+
+Copyright (c) 2025 Colin McDonnell
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+## Notice 51
 
 ```text
 (The MIT License)
@@ -4494,7 +4542,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 50
+## Notice 52
 
 ```text
 MIT License
@@ -4521,7 +4569,7 @@ SOFTWARE.
 
 ```
 
-## Notice 51
+## Notice 53
 
 ```text
 Copyright 2018
@@ -4535,7 +4583,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 52
+## Notice 54
 
 ```text
 This software is released under the MIT license:
@@ -4559,7 +4607,215 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 53
+## Notice 55
+
+```text
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Portions Copyright (c) Microsoft Corporation.
+   Portions Copyright 2017 Google Inc.
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+```
+
+## Notice 56
 
 ```text
 BSD 3-Clause License
@@ -4592,7 +4848,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## Notice 54
+## Notice 57
 
 ```text
 MIT License
@@ -4619,7 +4875,7 @@ SOFTWARE.
 
 ```
 
-## Notice 55
+## Notice 58
 
 ```text
 Copyright Mathias Bynens <https://mathiasbynens.be/>
@@ -4645,34 +4901,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 56
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2014-2017, Jon Schlinkert.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 57
+## Notice 59
 
 ```text
 Copyright 2019 - present Christopher J. Brody and other contributors, as listed in: https://github.com/xmldom/xmldom/graphs/contributors
@@ -4686,7 +4915,34 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 58
+## Notice 60
+
+```text
+MIT License
+
+Copyright (c) 2019 David Pershouse
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+## Notice 61
 
 ```text
 The ISC License
@@ -4707,7 +4963,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ```
 
-## Notice 59
+## Notice 62
 
 ```text
 The MIT License (MIT)
@@ -4734,7 +4990,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 60
+## Notice 63
 
 ```text
 MIT License Copyright (c) 2022 Nate Moore
@@ -4775,7 +5031,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 61
+## Notice 64
 
 ```text
 MIT License
@@ -4851,7 +5107,7 @@ DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 62
+## Notice 65
 
 ```text
 (The MIT License)
@@ -4879,7 +5135,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 63
+## Notice 66
 
 ```text
 The MIT License
@@ -4906,7 +5162,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 64
+## Notice 67
 
 ```text
 MIT License
@@ -4933,7 +5189,7 @@ SOFTWARE.
 
 ```
 
-## Notice 65
+## Notice 68
 
 ```text
 MIT License
@@ -4961,7 +5217,7 @@ SOFTWARE.
 
 ```
 
-## Notice 66
+## Notice 69
 
 ```text
 MIT License
@@ -4988,7 +5244,7 @@ SOFTWARE.
 
 ```
 
-## Notice 67
+## Notice 70
 
 ```text
 Copyright Eemeli Aro <eemeli@gmail.com>
@@ -5007,7 +5263,7 @@ THIS SOFTWARE.
 
 ```
 
-## Notice 68
+## Notice 71
 
 ```text
 The MIT License (MIT)
@@ -5033,7 +5289,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 69
+## Notice 72
 
 ```text
 MIT License
@@ -5048,7 +5304,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 70
+## Notice 73
 
 ```text
 The MIT License
@@ -5075,7 +5331,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 71
+## Notice 74
 
 ```text
 (The MIT License)
@@ -5103,7 +5359,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 72
+## Notice 75
 
 ```text
 MIT License
@@ -5130,7 +5386,7 @@ SOFTWARE.
 
 ```
 
-## Notice 73
+## Notice 76
 
 ```text
  Mozilla Public License Version 2.0
@@ -5509,7 +5765,7 @@ defined by the Mozilla Public License, v. 2.0.
 
 ```
 
-## Notice 74
+## Notice 77
 
 ```text
 MIT License
@@ -5536,7 +5792,7 @@ SOFTWARE.
 
 ```
 
-## Notice 75
+## Notice 78
 
 ```text
 MIT License
@@ -5563,7 +5819,7 @@ SOFTWARE.
 
 ```
 
-## Notice 76
+## Notice 79
 
 ```text
 MIT License
@@ -5589,7 +5845,189 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Notice 77
+## Notice 80
+
+```text
+                              Apache License
+                        Version 2.0, January 2004
+                     http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
+
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
+
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
+
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
+
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
+
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
+
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   copyright notice that is included in or attached to the work
+   (an example is provided in the Appendix below).
+
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
+
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
+
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare Derivative Works of,
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
+
+   (a) You must give any other recipients of the Work or
+       Derivative Works a copy of this License; and
+
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
+
+   (c) You must retain, in the Source form of any Derivative Works
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
+
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works, in at least one
+       of the following places: within a NOTICE text file distributed
+       as part of the Derivative Works; within the Source form or
+       documentation, if provided along with the Derivative Works; or,
+       within a display generated by the Derivative Works, if and
+       wherever such third-party notices normally appear. The contents
+       of the NOTICE file are for informational purposes only and
+       do not modify the License. You may add Your own attribution
+       notices within Derivative Works that You distribute, alongside
+       or as an addendum to the NOTICE text from the Work, provided
+       that such additional attribution notices cannot be construed
+       as modifying the License.
+
+   You may add Your own copyright statement to Your modifications and
+   may provide additional or different license terms and conditions
+   for use, reproduction, or distribution of Your modifications, or
+   for any such Derivative Works as a whole, provided Your use,
+   reproduction, and distribution of the Work otherwise complies with
+   the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+   Notwithstanding the above, nothing herein shall supersede or modify
+   the terms of any separate license agreement you may have executed
+   with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE. You are solely responsible for determining the
+   appropriateness of using or redistributing the Work and assume any
+   risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work (including but not limited to damages for loss of goodwill,
+   work stoppage, computer failure or malfunction, or any and all
+   other commercial damages or losses), even if such Contributor
+   has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+```
+
+## Notice 81
 
 ```text
 (The MIT License)
@@ -5617,7 +6055,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 78
+## Notice 82
 
 ```text
 MIT License
@@ -5643,7 +6081,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Notice 79
+## Notice 83
 
 ```text
 ISC License
@@ -5664,7 +6102,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ```
 
-## Notice 80
+## Notice 84
 
 ```text
                     GNU AFFERO GENERAL PUBLIC LICENSE
@@ -6331,7 +6769,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
 
 ```
 
-## Notice 81
+## Notice 85
 
 ```text
 The MIT License (MIT)
@@ -6357,34 +6795,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 82
-
-```text
-MIT License
-
-Copyright (c) 2019 Connor Peet
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Notice 83
+## Notice 86
 
 ```text
 (The MIT License)
@@ -6411,7 +6822,34 @@ THE SOFTWARE.
 
 ```
 
-## Notice 84
+## Notice 87
+
+```text
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+```
+
+## Notice 88
 
 ```text
 
@@ -6445,61 +6883,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
-## Notice 85
+## Notice 89
 
 ```text
-The MIT License (MIT)
+Playwright
+Copyright (c) Microsoft Corporation
 
-Copyright (c) 2012 James Halliday, Josh Duff, and other contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+This software contains code derived from the Puppeteer project (https://github.com/puppeteer/puppeteer),
+available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).
 
 ```
 
-## Notice 86
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2017, Jon Schlinkert.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Notice 87
+## Notice 90
 
 ```text
 Copyright 2022 Benjamin McCann
@@ -6512,7 +6907,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 ```
 
-## Notice 88
+## Notice 91
 
 ```text
 (The MIT License)
@@ -6540,7 +6935,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 89
+## Notice 92
 
 ```text
 Apache License
@@ -6737,7 +7132,36 @@ third-party archives.
 
 ```
 
-## Notice 90
+## Notice 93
+
+```text
+Copyright (c) 2015, Scott Motte
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+```
+
+## Notice 94
 
 ```text
 MIT License
@@ -6764,7 +7188,418 @@ SOFTWARE.
 
 ```
 
-## Notice 91
+## Notice 95
+
+```text
+NOTICES AND INFORMATION
+Do Not Translate or Localize
+
+This software incorporates material from third parties.
+Microsoft makes certain open source code available at https://3rdpartysource.microsoft.com,
+or you may send a check or money order for US $5.00, including the product name,
+the open source component name, platform, and version number, to:
+
+Source Code Compliance Team
+Microsoft Corporation
+One Microsoft Way
+Redmond, WA 98052
+USA
+
+Notwithstanding any other terms, you may reverse engineer this software to the extent
+required to debug changes to any libraries licensed under the GNU Lesser General Public License.
+
+
+------------------- DefinitelyTyped --------------------
+This file is based on or incorporates material from the projects listed below (collectively "Third Party Code"). Microsoft is not the original author of the Third Party Code. The original copyright notice and the license, under which Microsoft received such Third Party Code, are set forth below. Such licenses and notices are provided for informational purposes only. Microsoft, not the third party, licenses the Third Party Code to you under the terms set forth in the EULA for the Microsoft Product. Microsoft reserves all other rights not expressly granted under this agreement, whether by implication, estoppel or otherwise.
+DefinitelyTyped
+This project is licensed under the MIT license. Copyrights are respective of each contributor listed at the beginning of each definition file. Provided for Informational Purposes Only
+
+MIT License
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ""Software""), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--------------------------------------------------------------------------------------
+
+------------------- Unicode --------------------
+UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
+
+Unicode Data Files include all data files under the directories
+http://www.unicode.org/Public/, http://www.unicode.org/reports/,
+http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and
+http://www.unicode.org/utility/trac/browser/.
+
+Unicode Data Files do not include PDF online code charts under the
+directory http://www.unicode.org/Public/.
+
+Software includes any source code published in the Unicode Standard
+or under the directories
+http://www.unicode.org/Public/, http://www.unicode.org/reports/,
+http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and
+http://www.unicode.org/utility/trac/browser/.
+
+NOTICE TO USER: Carefully read the following legal agreement.
+BY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S
+DATA FILES ("DATA FILES"), AND/OR SOFTWARE ("SOFTWARE"),
+YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT.
+IF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE
+THE DATA FILES OR SOFTWARE.
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright (c) 1991-2017 Unicode, Inc. All rights reserved.
+Distributed under the Terms of Use in http://www.unicode.org/copyright.html.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Unicode data files and any associated documentation
+(the "Data Files") or Unicode software and any associated documentation
+(the "Software") to deal in the Data Files or Software
+without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, and/or sell copies of
+the Data Files or Software, and to permit persons to whom the Data Files
+or Software are furnished to do so, provided that either
+(a) this copyright and permission notice appear with all copies
+of the Data Files or Software, or
+(b) this copyright and permission notice appear in associated
+Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT OF THIRD PARTY RIGHTS.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder
+shall not be used in advertising or otherwise to promote the sale,
+use or other dealings in these Data Files or Software without prior
+written authorization of the copyright holder.
+-------------------------------------------------------------------------------------
+
+-------------------Document Object Model-----------------------------
+DOM
+
+W3C License
+This work is being provided by the copyright holders under the following license.
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.
+Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following
+on ALL copies of the work or portions thereof, including modifications:
+* The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.
+* Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C Software and Document Short Notice should be included.
+* Notice of any changes or modifications, through a copyright statement on the new code or document such as "This software or document includes material copied from or derived
+from [title and URI of the W3C document]. Copyright © [YEAR] W3C® (MIT, ERCIM, Keio, Beihang)."
+Disclaimers
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR
+FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission.
+Title to copyright in this work will at all times remain with copyright holders.
+
+---------
+
+DOM
+Copyright © 2018 WHATWG (Apple, Google, Mozilla, Microsoft). This work is licensed under a Creative Commons Attribution 4.0 International License: Attribution 4.0 International
+=======================================================================
+Creative Commons Corporation ("Creative Commons") is not a law firm and does not provide legal services or legal advice. Distribution of Creative Commons public licenses does not create a lawyer-client or other relationship. Creative Commons makes its licenses and related information available on an "as-is" basis. Creative Commons gives no warranties regarding its licenses, any material licensed under their terms and conditions, or any related information. Creative Commons disclaims all liability for damages resulting from their use to the fullest extent possible. Using Creative Commons Public Licenses Creative Commons public licenses provide a standard set of terms and conditions that creators and other rights holders may use to share original works of authorship and other material subject to copyright and certain other rights specified in the public license below. The following considerations are for informational purposes only, are not exhaustive, and do not form part of our licenses. Considerations for licensors: Our public licenses are intended for use by those authorized to give the public permission to use material in ways otherwise restricted by copyright and certain other rights. Our licenses are irrevocable. Licensors should read and understand the terms and conditions of the license they choose before applying it. Licensors should also secure all rights necessary before applying our licenses so that the public can reuse the material as expected. Licensors should clearly mark any material not subject to the license. This includes other CC- licensed material, or material used under an exception or limitation to copyright. More considerations for licensors:
+
+wiki.creativecommons.org/Considerations_for_licensors Considerations for the public: By using one of our public licenses, a licensor grants the public permission to use the licensed material under specified terms and conditions. If the licensor's permission is not necessary for any reason--for example, because of any applicable exception or limitation to copyright--then that use is not regulated by the license. Our licenses grant only permissions under copyright and certain other rights that a licensor has authority to grant. Use of the licensed material may still be restricted for other reasons, including because others have copyright or other rights in the material. A licensor may make special requests, such as asking that all changes be marked or described. Although not required by our licenses, you are encouraged to respect those requests where reasonable. More_considerations for the public: wiki.creativecommons.org/Considerations_for_licensees =======================================================================
+Creative Commons Attribution 4.0 International Public License By exercising the Licensed Rights (defined below), You accept and agree to be bound by the terms and conditions of this Creative Commons Attribution 4.0 International Public License ("Public License"). To the extent this Public License may be interpreted as a contract, You are granted the Licensed Rights in consideration of Your acceptance of these terms and conditions, and the Licensor grants You such rights in consideration of benefits the Licensor receives from making the Licensed Material available under these terms and conditions. Section 1 -- Definitions. a. Adapted Material means material subject to Copyright and Similar Rights that is derived from or based upon the Licensed Material and in which the Licensed Material is translated, altered, arranged, transformed, or otherwise modified in a manner requiring permission under the Copyright and Similar Rights held by the Licensor. For purposes of this Public License, where the Licensed Material is a musical work, performance, or sound recording, Adapted Material is always produced where the Licensed Material is synched in timed relation with a moving image. b. Adapter's License means the license You apply to Your Copyright and Similar Rights in Your contributions to Adapted Material in accordance with the terms and conditions of this Public License. c. Copyright and Similar Rights means copyright and/or similar rights closely related to copyright including, without limitation, performance, broadcast, sound recording, and Sui Generis Database Rights, without regard to how the rights are labeled or categorized. For purposes of this Public License, the rights specified in Section 2(b)(1)-(2) are not Copyright and Similar Rights. d. Effective Technological Measures means those measures that, in the absence of proper authority, may not be circumvented under laws fulfilling obligations under Article 11 of the WIPO Copyright Treaty adopted on December 20, 1996, and/or similar international agreements. e. Exceptions and Limitations means fair use, fair dealing, and/or any other exception or limitation to Copyright and Similar Rights that applies to Your use of the Licensed Material. f. Licensed Material means the artistic or literary work, database, or other material to which the Licensor applied this Public License. g. Licensed Rights means the rights granted to You subject to the terms and conditions of this Public License, which are limited to all Copyright and Similar Rights that apply to Your use of the Licensed Material and that the Licensor has authority to license. h. Licensor means the individual(s) or entity(ies) granting rights under this Public License. i. Share means to provide material to the public by any means or process that requires permission under the Licensed Rights, such as reproduction, public display, public performance, distribution, dissemination, communication, or importation, and to make material available to the public including in ways that members of the public may access the material from a place and at a time individually chosen by them. j. Sui Generis Database Rights means rights other than copyright resulting from Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, as amended and/or succeeded, as well as other essentially equivalent rights anywhere in the world. k. You means the individual or entity exercising the Licensed Rights under this Public License. Your has a corresponding meaning. Section 2 -- Scope. a. License grant. 1. Subject to the terms and conditions of this Public License, the Licensor hereby grants You a worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise the Licensed Rights in the Licensed Material to: a. reproduce and Share the Licensed Material, in whole or in part; and b. produce, reproduce, and Share Adapted Material. 2. Exceptions and Limitations. For the avoidance of doubt, where Exceptions and Limitations apply to Your use, this Public License does not apply, and You do not need to comply with its terms and conditions. 3. Term. The term of this Public License is specified in Section 6(a). 4. Media and formats; technical modifications allowed. The Licensor authorizes You to exercise the Licensed Rights in all media and formats whether now known or hereafter created, and to make technical modifications necessary to do so. The Licensor waives and/or agrees not to assert any right or authority to forbid You from making technical modifications necessary to exercise the Licensed Rights, including technical modifications necessary to circumvent Effective Technological Measures. For purposes of this Public License, simply making modifications authorized by this Section 2(a) (4) never produces Adapted Material. 5. Downstream recipients. a. Offer from the Licensor -- Licensed Material. Every recipient of the Licensed Material automatically receives an offer from the Licensor to exercise the Licensed Rights under the terms and conditions of this Public License. b. No downstream restrictions. You may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, the Licensed Material if doing so restricts exercise of the Licensed Rights by any recipient of the Licensed Material. 6. No endorsement. Nothing in this Public License constitutes or may be construed as permission to assert or imply that You are, or that Your use of the Licensed Material is, connected with, or sponsored, endorsed, or granted official status by, the Licensor or others designated to receive attribution as provided in Section 3(a)(1)(A)(i). b. Other rights. 1. Moral rights, such as the right of integrity, are not licensed under this Public License, nor are publicity, privacy, and/or other similar personality rights; however, to the extent possible, the Licensor waives and/or agrees not to assert any such rights held by the Licensor to the limited extent necessary to allow You to exercise the Licensed Rights, but not otherwise. 2. Patent and trademark rights are not licensed under this Public License. 3. To the extent possible, the Licensor waives any right to collect royalties from You for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary or waivable statutory or compulsory licensing scheme. In all other cases the Licensor expressly reserves any right to collect such royalties. Section 3 -- License Conditions. Your exercise of the Licensed Rights is expressly made subject to the following conditions. a. Attribution. 1. If You Share the Licensed Material (including in modified form), You must: a. retain the following if it is supplied by the Licensor with the Licensed Material: i. identification of the creator(s) of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor (including by pseudonym if designated); ii. a copyright notice; iii. a notice that refers to this Public License; iv. a notice that refers to the disclaimer of warranties; v. a URI or hyperlink to the Licensed Material to the extent reasonably practicable; b. indicate if You modified the Licensed Material and retain an indication of any previous modifications; and c. indicate the Licensed Material is licensed under this Public License, and include the text of, or the URI or hyperlink to, this Public License. 2. You may satisfy the conditions in Section 3(a)(1) in any reasonable manner based on the medium, means, and context in which You Share the Licensed Material. For example, it may be reasonable to satisfy the conditions by providing a URI or hyperlink to a resource that includes the required information. 3. If requested by the Licensor, You must remove any of the information required by Section 3(a)(1)(A) to the extent reasonably practicable. 4. If You Share Adapted Material You produce, the Adapter's License You apply must not prevent recipients of the Adapted Material from complying with this Public License. Section 4 -- Sui Generis Database Rights. Where the Licensed Rights include Sui Generis Database Rights that apply to Your use of the Licensed Material: a. for the avoidance of doubt, Section 2(a)(1) grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database; b. if You include all or a substantial portion of the database contents in a database in which You have Sui Generis Database Rights, then the database in which You have Sui Generis Database Rights (but not its individual contents) is Adapted Material; and c. You must comply with the conditions in Section 3(a) if You Share all or a substantial portion of the contents of the database. For the avoidance of doubt, this Section 4 supplements and does not replace Your obligations under this Public License where the Licensed Rights include other Copyright and Similar Rights. Section 5 -- Disclaimer of Warranties and Limitation of Liability. a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION, WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS, ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU. b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION, NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT, INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES, COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR IN PART, THIS LIMITATION MAY NOT APPLY TO YOU. c. The disclaimer of warranties and limitation of liability provided above shall be interpreted in a manner that, to the extent possible, most closely approximates an absolute disclaimer and waiver of all liability. Section 6 -- Term and Termination. a. This Public License applies for the term of the Copyright and Similar Rights licensed here. However, if You fail to comply with this Public License, then Your rights under this Public License terminate automatically. b. Where Your right to use the Licensed Material has terminated under Section 6(a), it reinstates: 1. automatically as of the date the violation is cured, provided it is cured within 30 days of Your discovery of the violation; or 2. upon express reinstatement by the Licensor. For the avoidance of doubt, this Section 6(b) does not affect any right the Licensor may have to seek remedies for Your violations of this Public License. c. For the avoidance of doubt, the Licensor may also offer the Licensed Material under separate terms or conditions or stop distributing the Licensed Material at any time; however, doing so will not terminate this Public License. d. Sections 1, 5, 6, 7, and 8 survive termination of this Public License. Section 7 -- Other Terms and Conditions. a. The Licensor shall not be bound by any additional or different terms or conditions communicated by You unless expressly agreed. b. Any arrangements, understandings, or agreements regarding the Licensed Material not stated herein are separate from and independent of the terms and conditions of this Public License. Section 8 -- Interpretation. a. For the avoidance of doubt, this Public License does not, and shall not be interpreted to, reduce, limit, restrict, or impose conditions on any use of the Licensed Material that could lawfully be made without permission under this Public License. b. To the extent possible, if any provision of this Public License is deemed unenforceable, it shall be automatically reformed to the minimum extent necessary to make it enforceable. If the provision cannot be reformed, it shall be severed from this Public License without affecting the enforceability of the remaining terms and conditions. c. No term or condition of this Public License will be waived and no failure to comply consented to unless expressly agreed to by the Licensor. d. Nothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority. ======================================================================= Creative Commons is not a party to its public licenses. Notwithstanding, Creative Commons may elect to apply one of its public licenses to material it publishes and in those instances will be considered the "Licensor." Except for the limited purpose of indicating that material is shared under a Creative Commons public license or as otherwise permitted by the Creative Commons policies published at creativecommons.org/policies, Creative Commons does not authorize the use of the trademark "Creative Commons" or any other trademark or logo of Creative Commons without its prior written consent including, without limitation, in connection with any unauthorized modifications to any of its public licenses or any other arrangements, understandings, or agreements concerning use of licensed material. For the avoidance of doubt, this paragraph does not form part of the public licenses. Creative Commons may be contacted at creativecommons.org.
+
+--------------------------------------------------------------------------------
+
+----------------------Web Background Synchronization------------------------------
+
+Web Background Synchronization Specification
+Portions of spec © by W3C
+
+W3C Community Final Specification Agreement
+To secure commitments from participants for the full text of a Community or Business Group Report, the group may call for voluntary commitments to the following terms; a "summary" is
+available. See also the related "W3C Community Contributor License Agreement".
+1. The Purpose of this Agreement.
+This Agreement sets forth the terms under which I make certain copyright and patent rights available to you for your implementation of the Specification.
+Any other capitalized terms not specifically defined herein have the same meaning as those terms have in the "W3C Patent Policy", and if not defined there, in the "W3C Process Document".
+2. Copyrights.
+2.1. Copyright Grant. I grant to you a perpetual (for the duration of the applicable copyright), worldwide, non-exclusive, no-charge, royalty-free, copyright license, without any obligation for accounting to me, to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, distribute, and implement the Specification to the full extent of my copyright interest in the Specification.
+2.2. Attribution. As a condition of the copyright grant, you must include an attribution to the Specification in any derivative work you make based on the Specification. That attribution must include, at minimum, the Specification name and version number.
+3. Patents.
+3.1. Patent Licensing Commitment. I agree to license my Essential Claims under the W3C Community RF Licensing Requirements. This requirement includes Essential Claims that I own and any that I have the right to license without obligation of payment or other consideration to an unrelated third party. W3C Community RF Licensing Requirements obligations made concerning the Specification and described in this policy are binding on me for the life of the patents in question and encumber the patents containing Essential Claims, regardless of changes in participation status or W3C Membership. I also agree to license my Essential Claims under the W3C Community RF Licensing Requirements in derivative works of the Specification so long as all normative portions of the Specification are maintained and that this licensing commitment does not extend to any portion of the derivative work that was not included in the Specification.
+3.2. Optional, Additional Patent Grant. In addition to the provisions of Section 3.1, I may also, at my option, make certain intellectual property rights infringed by implementations of the Specification, including Essential Claims, available by providing those terms via the W3C Web site.
+4. No Other Rights. Except as specifically set forth in this Agreement, no other express or implied patent, trademark, copyright, or other property rights are granted under this Agreement, including by implication, waiver, or estoppel.
+5. Antitrust Compliance. I acknowledge that I may compete with other participants, that I am under no obligation to implement the Specification, that each participant is free to develop competing technologies and standards, and that each party is free to license its patent rights to third parties, including for the purpose of enabling competing technologies and standards.
+6. Non-Circumvention. I agree that I will not intentionally take or willfully assist any third party to take any action for the purpose of circumventing my obligations under this Agreement.
+7. Transition to W3C Recommendation Track. The Specification developed by the Project may transition to the W3C Recommendation Track. The W3C Team is responsible for notifying me that a Corresponding Working Group has been chartered. I have no obligation to join the Corresponding Working Group. If the Specification developed by the Project transitions to the W3C Recommendation Track, the following terms apply:
+7.1. If I join the Corresponding Working Group. If I join the Corresponding Working Group, I will be subject to all W3C rules, obligations, licensing commitments, and policies that govern that Corresponding Working Group.
+7.2. If I Do Not Join the Corresponding Working Group.
+7.2.1. Licensing Obligations to Resulting Specification. If I do not join the Corresponding Working Group, I agree to offer patent licenses according to the W3C Royalty-Free licensing requirements described in Section 5 of the W3C Patent Policy for the portions of the Specification included in the resulting Recommendation. This licensing commitment does not extend to any portion of an implementation of the Recommendation that was not included in the Specification. This licensing commitment may not be revoked but may be modified through the exclusion process defined in Section 4 of the W3C Patent Policy. I am not required to join the Corresponding Working Group to exclude patents from the W3C Royalty-Free licensing commitment, but must otherwise follow the normal exclusion procedures defined by the W3C Patent Policy. The W3C Team will notify me of any Call for Exclusion in the Corresponding Working Group as set forth in Section 4.5 of the W3C Patent Policy.
+7.2.2. No Disclosure Obligation. If I do not join the Corresponding Working Group, I have no patent disclosure obligations outside of those set forth in Section 6 of the W3C Patent Policy.
+8. Conflict of Interest. I will disclose significant relationships when those relationships might reasonably be perceived as creating a conflict of interest with my role. I will notify W3C of any change in my affiliation using W3C-provided mechanisms.
+9. Representations, Warranties and Disclaimers. I represent and warrant that I am legally entitled to grant the rights and promises set forth in this Agreement. IN ALL OTHER RESPECTS THE SPECIFICATION IS PROVIDED “AS IS.” The entire risk as to implementing or otherwise using the Specification is assumed by the implementer and user. Except as stated herein, I expressly disclaim any warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to the Specification. IN NO EVENT WILL ANY PARTY BE LIABLE TO ANY OTHER PARTY FOR LOST PROFITS OR ANY FORM OF INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER FROM ANY CAUSES OF ACTION OF ANY KIND WITH RESPECT TO THIS AGREEMENT, WHETHER BASED ON BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, AND WHETHER OR NOT THE OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. All of my obligations under Section 3 regarding the transfer, successors in interest, or assignment of Granted Claims will be satisfied if I notify the transferee or assignee of any patent that I know contains Granted Claims of the obligations under Section 3. Nothing in this Agreement requires me to undertake a patent search.
+10. Definitions.
+10.1. Agreement. “Agreement” means this W3C Community Final Specification Agreement.
+10.2. Corresponding Working Group. “Corresponding Working Group” is a W3C Working Group that is chartered to develop a Recommendation, as defined in the W3C Process Document, that takes the Specification as an input.
+10.3. Essential Claims. “Essential Claims” shall mean all claims in any patent or patent application in any jurisdiction in the world that would necessarily be infringed by implementation of the Specification. A claim is necessarily infringed hereunder only when it is not possible to avoid infringing it because there is no non-infringing alternative for implementing the normative portions of the Specification. Existence of a non-infringing alternative shall be judged based on the state of the art at the time of the publication of the Specification. The following are expressly excluded from and shall not be deemed to constitute Essential Claims:
+10.3.1. any claims other than as set forth above even if contained in the same patent as Essential Claims; and
+10.3.2. claims which would be infringed only by:
+portions of an implementation that are not specified in the normative portions of the Specification, or
+enabling technologies that may be necessary to make or use any product or portion thereof that complies with the Specification and are not themselves expressly set forth in the Specification (e.g., semiconductor manufacturing technology, compiler technology, object-oriented technology, basic operating system technology, and the like); or
+the implementation of technology developed elsewhere and merely incorporated by reference in the body of the Specification.
+10.3.3. design patents and design registrations.
+For purposes of this definition, the normative portions of the Specification shall be deemed to include only architectural and interoperability requirements. Optional features in the RFC 2119 sense are considered normative unless they are specifically identified as informative. Implementation examples or any other material that merely illustrate the requirements of the Specification are informative, rather than normative.
+10.4. I, Me, or My. “I,” “me,” or “my” refers to the signatory.
+10.5 Project. “Project” means the W3C Community Group or Business Group for which I executed this Agreement.
+10.6. Specification. “Specification” means the Specification identified by the Project as the target of this agreement in a call for Final Specification Commitments. W3C shall provide the authoritative mechanisms for the identification of this Specification.
+10.7. W3C Community RF Licensing Requirements. “W3C Community RF Licensing Requirements” license shall mean a non-assignable, non-sublicensable license to make, have made, use, sell, have sold, offer to sell, import, and distribute and dispose of implementations of the Specification that:
+10.7.1. shall be available to all, worldwide, whether or not they are W3C Members;
+10.7.2. shall extend to all Essential Claims owned or controlled by me;
+10.7.3. may be limited to implementations of the Specification, and to what is required by the Specification;
+10.7.4. may be conditioned on a grant of a reciprocal RF license (as defined in this policy) to all Essential Claims owned or controlled by the licensee. A reciprocal license may be required to be available to all, and a reciprocal license may itself be conditioned on a further reciprocal license from all.
+10.7.5. may not be conditioned on payment of royalties, fees or other consideration;
+10.7.6. may be suspended with respect to any licensee when licensor issued by licensee for infringement of claims essential to implement the Specification or any W3C Recommendation;
+10.7.7. may not impose any further conditions or restrictions on the use of any technology, intellectual property rights, or other restrictions on behavior of the licensee, but may include reasonable, customary terms relating to operation or maintenance of the license relationship such as the following: choice of law and dispute resolution;
+10.7.8. shall not be considered accepted by an implementer who manifests an intent not to accept the terms of the W3C Community RF Licensing Requirements license as offered by the licensor.
+10.7.9. The RF license conforming to the requirements in this policy shall be made available by the licensor as long as the Specification is in effect. The term of such license shall be for the life of the patents in question.
+I am encouraged to provide a contact from which licensing information can be obtained and other relevant licensing information. Any such information will be made publicly available.
+10.8. You or Your. “You,” “you,” or “your” means any person or entity who exercises copyright or patent rights granted under this Agreement, and any person that person or entity controls.
+
+-------------------------------------------------------------------------------------
+
+------------------- WebGL -----------------------------
+Copyright (c) 2018 The Khronos Group Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and/or associated documentation files (the
+"Materials"), to deal in the Materials without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Materials, and to
+permit persons to whom the Materials are furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Materials.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+------------------------------------------------------
+
+---------------------------------------------------------
+
+github.com/zeebo/xxh3 v1.1.0 - BSD-2-Clause
+
+
+Copyright (c) 2019, Jeff Wendling
+Copyright (c) 2012-2014, Yann Collet
+
+Copyright (c) <year> <owner> . All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+   2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+golang.org/x/sync v0.23.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+
+Copyright 2009 The Go Authors
+Copyright 2013 The Go Authors
+Copyright 2016 The Go Authors
+Copyright 2017 The Go Authors
+Copyright 2019 The Go Authors
+
+BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+golang.org/x/sys v0.48.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+
+Copyright 2009 The Go Authors
+Copyright 2010 The Go Authors
+Copyright 2011 The Go Authors
+Copyright 2012 The Go Authors
+Copyright 2013 The Go Authors
+Copyright 2014 The Go Authors
+Copyright 2015 The Go Authors
+Copyright 2016 The Go Authors
+Copyright 2017 The Go Authors
+Copyright 2018 The Go Authors
+Copyright 2019 The Go Authors
+Copyright 2020 The Go Authors
+Copyright 2021 The Go Authors
+Copyright 2022 The Go Authors
+Copyright 2023 The Go Authors
+Copyright 2024 The Go Authors
+Copyright 2025 The Go Authors
+Copyright 2009,2010 The Go Authors
+
+BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+golang.org/x/term v0.46.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+
+Copyright 2009 The Go Authors
+Copyright 2011 The Go Authors
+Copyright 2013 The Go Authors
+Copyright 2019 The Go Authors
+Copyright 2021 The Go Authors
+
+BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+golang.org/x/text v0.42.0 - BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+
+(c) AeHa (c)
+(c) EeAoq (c)
+(c) EAiE (c) A
+(c) lEEe (c) AE
+(c) (c) AAEE (c)
+(c) oav!A (c) AY
+(c) aA"AE (c) 1AE (c)
+Copyright 2009 The Go Authors
+Copyright 2011 The Go Authors
+Copyright 2012 The Go Authors
+Copyright 2013 The Go Authors
+Copyright 2014 The Go Authors
+Copyright 2015 The Go Authors
+Copyright 2016 The Go Authors
+Copyright 2017 The Go Authors
+Copyright 2018 The Go Authors
+Copyright 2019 The Go Authors
+Copyright 2021 The Go Authors
+Copyright 2025 The Go Authors
+
+BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+github.com/klauspost/cpuid/v2 v2.2.10 - MIT
+
+
+Copyright (c) 2015 Klaus Post
+Copyright (c) 2020 Klaus Post
+Copyright (c) 2021 Klaus Post
+Copyright 2018 The Go Authors
+Copyright (c) 2015- Klaus Post & Contributors
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+github.com/Microsoft/go-winio v0.6.2 - MIT
+
+
+Copyright (c) 2015 Microsoft
+Copyright 2013 The Go Authors
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+github.com/mackerelio/go-osstat v0.2.8 - Apache-2.0
+
+
+Copyright 2017-2019 Hatena Co., Ltd.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---------------------------------------------------------
+
+---------------------------------------------------------
+
+parcel-bundler/watcher 8926bb8b281733bbfcaf69bb4e62ab7a1431c42a - MIT
+
+
+Copyright Node.js contributors
+Copyright 2012-2020 Facebook, Inc.
+Copyright (c) 2017-present Devon Govett
+
+MIT License
+
+Copyright (c) 2017-present Devon Govett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+---------------------------------------------------------
+
+```
+
+## Notice 96
 
 ```text
 The MIT License
@@ -6791,7 +7626,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 92
+## Notice 97
 
 ```text
 Copyright 2024 Justin Ridgewell <justin@ridgewell.name>
@@ -6816,7 +7651,7 @@ SOFTWARE.
 
 ```
 
-## Notice 93
+## Notice 98
 
 ```text
 MIT License
@@ -6843,7 +7678,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 94
+## Notice 99
 
 ```text
 Copyright (c) 2013 Raynos.
@@ -6869,7 +7704,40 @@ THE SOFTWARE.
 
 ```
 
-## Notice 95
+## Notice 100
+
+```text
+// Copyright 2014 The Chromium Authors. All rights reserved.
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+```
+
+## Notice 101
 
 ```text
 MIT License
@@ -6884,7 +7752,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 96
+## Notice 102
 
 ```text
                                  Apache License
@@ -7091,7 +7959,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 97
+## Notice 103
 
 ```text
 (The MIT License)
@@ -7119,7 +7987,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 98
+## Notice 104
 
 ```text
 The MIT License
@@ -7146,35 +8014,32 @@ THE SOFTWARE.
 
 ```
 
-## Notice 99
+## Notice 105
 
 ```text
-(The MIT license)
+Copyright (c) 2015 Martin Kolárik
 
-Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 ```
 
-## Notice 100
+## Notice 106
 
 ```text
 MIT License
@@ -7202,7 +8067,7 @@ SOFTWARE.
 
 ```
 
-## Notice 101
+## Notice 107
 
 ```text
 The MIT License (MIT)
@@ -7230,7 +8095,68 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 102
+## Notice 108
+
+```text
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules.  The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice.  If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+
+## No Liability
+
+***As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim.***
+
+```
+
+## Notice 109
 
 ```text
 The MIT License (MIT)
@@ -7258,7 +8184,7 @@ SOFTWARE.
 
 ```
 
-## Notice 103
+## Notice 110
 
 ```text
 Copyright (c) 2023-2025 [these people](https://github.com/sveltejs/esrap/graphs/contributors)
@@ -7271,7 +8197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 104
+## Notice 111
 
 ```text
 # CC0 1.0 Universal
@@ -7307,7 +8233,7 @@ For more information, please see <https://creativecommons.org/publicdomain/zero/
 
 ```
 
-## Notice 105
+## Notice 112
 
 ```text
 Copyright JS Foundation and other contributors
@@ -7333,7 +8259,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 106
+## Notice 113
 
 ```text
 MIT License
@@ -7360,7 +8286,7 @@ SOFTWARE.
 
 ```
 
-## Notice 107
+## Notice 114
 
 ```text
 MIT License
@@ -7387,34 +8313,7 @@ SOFTWARE.
 
 ```
 
-## Notice 108
-
-```text
-Copyright JS Foundation and other contributors, https://js.foundation/
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-  * Redistributions of source code must retain the above copyright
-    notice, this list of conditions and the following disclaimer.
-  * Redistributions in binary form must reproduce the above copyright
-    notice, this list of conditions and the following disclaimer in the
-    documentation and/or other materials provided with the distribution.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
-THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-```
-
-## Notice 109
+## Notice 115
 
 ```text
 MIT License
@@ -7442,7 +8341,7 @@ SOFTWARE.
 
 ```
 
-## Notice 110
+## Notice 116
 
 ```text
 The MIT License (MIT)
@@ -7471,7 +8370,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 111
+## Notice 117
 
 ```text
 (The MIT License)
@@ -7499,7 +8398,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 112
+## Notice 118
 
 ```text
 Copyright 2023 Abdullah Atta
@@ -7512,7 +8411,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 113
+## Notice 119
 
 ```text
 MIT License
@@ -7527,7 +8426,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 114
+## Notice 120
+
+```text
+Copyright (c) 2020 Cloudflare, Inc. <wrangler@cloudflare.com>
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+```
+
+## Notice 121
 
 ```text
 (The MIT License)
@@ -7555,61 +8485,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 115
-
-```text
-(The MIT License)
-
-Copyright (C) 2011-2015 by Vitaly Puzrin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 116
-
-```text
-(The MIT License)
-
-Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 117
+## Notice 122
 
 ```text
 Creative Commons Legal Code
@@ -7736,37 +8612,7 @@ express Statement of Purpose.
 
 ```
 
-## Notice 118
-
-```text
-Copyright (c) 2007-2014, Alexandru Marasteanu <hello [at) alexei (dot] ro>
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-* Redistributions of source code must retain the above copyright
-  notice, this list of conditions and the following disclaimer.
-* Redistributions in binary form must reproduce the above copyright
-  notice, this list of conditions and the following disclaimer in the
-  documentation and/or other materials provided with the distribution.
-* Neither the name of this software nor the names of its contributors may be
-  used to endorse or promote products derived from this software without
-  specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
-ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
-ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-```
-
-## Notice 119
+## Notice 123
 
 ```text
 The MIT License (MIT)
@@ -7792,96 +8638,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 120
-
-```text
-MIT License
-
-Copyright (c) Matteo Collina and Undici contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Notice 121
-
-```text
-MIT License
-
-Copyright (c) Pooya Parsa <pooya@pi0.io>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-
-```
-
-## Notice 122
-
-```text
-Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
-
-MIT LICENSE
-
-Based on micromark and micromark-core-commonmark & micromark-extension-gfm-strikethrough
-
-(The MIT License)
-
-Copyright (c) Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-```
-
-## Notice 123
+## Notice 124
 
 ```text
 Apache License
@@ -7942,12 +8699,12 @@ END OF TERMS AND CONDITIONS
 
 ```
 
-## Notice 124
+## Notice 125
 
 ```text
-The MIT License (MIT)
+MIT License
 
-Copyright (c) 2015, 2017, Jon Schlinkert
+Copyright (c) Matteo Collina and Undici contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -7956,20 +8713,82 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ```
 
-## Notice 125
+## Notice 126
+
+```text
+MIT License
+
+Copyright (c) Pooya Parsa <pooya@pi0.io>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+```
+
+## Notice 127
+
+```text
+Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
+
+MIT LICENSE
+
+Based on micromark and micromark-core-commonmark & micromark-extension-gfm-strikethrough
+
+(The MIT License)
+
+Copyright (c) Titus Wormer <tituswormer@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+## Notice 128
 
 ```text
 MIT License
@@ -7997,7 +8816,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 126
+## Notice 129
 
 ```text
 Copyright (c) 2020 [these people](https://github.com/sveltejs/kit/graphs/contributors)
@@ -8009,7 +8828,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## Notice 127
+## Notice 130
 
 ```text
 Copyright (c) 2020-Present [these people](https://github.com/sveltejs/language-tools/graphs/contributors)
@@ -8022,7 +8841,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 128
+## Notice 131
 
 ```text
                                  Apache License
@@ -8229,7 +9048,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 129
+## Notice 132
 
 ```text
 MIT License
@@ -8256,7 +9075,7 @@ SOFTWARE.
 
 ```
 
-## Notice 130
+## Notice 133
 
 ```text
 ISC License
@@ -8305,7 +9124,7 @@ SOFTWARE.
 
 ```
 
-## Notice 131
+## Notice 134
 
 ```text
 (The MIT License)
@@ -8334,7 +9153,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 132
+## Notice 135
 
 ```text
 Copyright 2019 Justin Ridgewell <jridgewell@google.com>
@@ -8358,7 +9177,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Notice 133
+## Notice 136
 
 ```text
 The MIT License (MIT)
@@ -8385,7 +9204,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 134
+## Notice 137
 
 ```text
 Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
@@ -8419,7 +9238,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 135
+## Notice 138
 
 ```text
 # The MIT License
@@ -8434,7 +9253,7 @@ THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 136
+## Notice 139
 
 ```text
 MIT License
@@ -8461,7 +9280,7 @@ SOFTWARE.
 
 ```
 
-## Notice 137
+## Notice 140
 
 ```text
 The MIT License (MIT)
@@ -8488,7 +9307,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 138
+## Notice 141
 
 ```text
 MIT License
@@ -8515,7 +9334,7 @@ SOFTWARE.
 
 ```
 
-## Notice 139
+## Notice 142
 
 ```text
 MIT License
@@ -8542,7 +9361,7 @@ SOFTWARE.
 
 ```
 
-## Notice 140
+## Notice 143
 
 ```text
 (The MIT License)
@@ -8572,7 +9391,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 141
+## Notice 144
 
 ```text
 The MIT License (MIT)
@@ -8585,7 +9404,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## Notice 142
+## Notice 145
 
 ```text
 MIT License
@@ -8612,7 +9431,7 @@ SOFTWARE.
 
 ```
 
-## Notice 143
+## Notice 146
 
 ```text
 MIT License
@@ -8640,7 +9459,7 @@ SOFTWARE.
 
 ```
 
-## Notice 144
+## Notice 147
 
 ```text
 # The MIT License
@@ -8655,7 +9474,7 @@ THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 145
+## Notice 148
 
 ```text
     MIT License
@@ -8682,34 +9501,7 @@ THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 146
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 147
+## Notice 149
 
 ```text
 MIT License
@@ -8736,7 +9528,7 @@ SOFTWARE.
 
 ```
 
-## Notice 148
+## Notice 150
 
 ```text
 MIT License
@@ -8766,240 +9558,6 @@ SOFTWARE.
 This software includes bundled third-party dependencies. The licenses and
 copyright notices for these dependencies are available in
 `dist/THIRD-PARTY-LICENSES.md` within the distributed package.
-
-```
-
-## Notice 149
-
-```text
-(The MIT License)
-
-Copyright (C) 2012 by Vitaly Puzrin
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 150
-
-```text
-Apache License
-Version 2.0, January 2004
-http://www.apache.org/licenses/
-
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1. Definitions.
-
-"License" shall mean the terms and conditions for use, reproduction,
-and distribution as defined by Sections 1 through 9 of this document.
-
-"Licensor" shall mean the copyright owner or entity authorized by
-the copyright owner that is granting the License.
-
-"Legal Entity" shall mean the union of the acting entity and all
-other entities that control, are controlled by, or are under common
-control with that entity. For the purposes of this definition,
-"control" means (i) the power, direct or indirect, to cause the
-direction or management of such entity, whether by contract or
-otherwise, or (ii) ownership of fifty percent (50%) or more of the
-outstanding shares, or (iii) beneficial ownership of such entity.
-
-"You" (or "Your") shall mean an individual or Legal Entity
-exercising permissions granted by this License.
-
-"Source" form shall mean the preferred form for making modifications,
-including but not limited to software source code, documentation
-source, and configuration files.
-
-"Object" form shall mean any form resulting from mechanical
-transformation or translation of a Source form, including but
-not limited to compiled object code, generated documentation,
-and conversions to other media types.
-
-"Work" shall mean the work of authorship, whether in Source or
-Object form, made available under the License, as indicated by a
-copyright notice that is included in or attached to the work
-(an example is provided in the Appendix below).
-
-"Derivative Works" shall mean any work, whether in Source or Object
-form, that is based on (or derived from) the Work and for which the
-editorial revisions, annotations, elaborations, or other modifications
-represent, as a whole, an original work of authorship. For the purposes
-of this License, Derivative Works shall not include works that remain
-separable from, or merely link (or bind by name) to the interfaces of,
-the Work and Derivative Works thereof.
-
-"Contribution" shall mean any work of authorship, including
-the original version of the Work and any modifications or additions
-to that Work or Derivative Works thereof, that is intentionally
-submitted to Licensor for inclusion in the Work by the copyright owner
-or by an individual or Legal Entity authorized to submit on behalf of
-the copyright owner. For the purposes of this definition, "submitted"
-means any form of electronic, verbal, or written communication sent
-to the Licensor or its representatives, including but not limited to
-communication on electronic mailing lists, source code control systems,
-and issue tracking systems that are managed by, or on behalf of, the
-Licensor for the purpose of discussing and improving the Work, but
-excluding communication that is conspicuously marked or otherwise
-designated in writing by the copyright owner as "Not a Contribution."
-
-"Contributor" shall mean Licensor and any individual or Legal Entity
-on behalf of whom a Contribution has been received by Licensor and
-subsequently incorporated within the Work.
-
-2. Grant of Copyright License. Subject to the terms and conditions of
-this License, each Contributor hereby grants to You a perpetual,
-worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-copyright license to reproduce, prepare Derivative Works of,
-publicly display, publicly perform, sublicense, and distribute the
-Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of
-this License, each Contributor hereby grants to You a perpetual,
-worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-(except as stated in this section) patent license to make, have made,
-use, offer to sell, sell, import, and otherwise transfer the Work,
-where such license applies only to those patent claims licensable
-by such Contributor that are necessarily infringed by their
-Contribution(s) alone or by combination of their Contribution(s)
-with the Work to which such Contribution(s) was submitted. If You
-institute patent litigation against any entity (including a
-cross-claim or counterclaim in a lawsuit) alleging that the Work
-or a Contribution incorporated within the Work constitutes direct
-or contributory patent infringement, then any patent licenses
-granted to You under this License for that Work shall terminate
-as of the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the
-Work or Derivative Works thereof in any medium, with or without
-modifications, and in Source or Object form, provided that You
-meet the following conditions:
-
-(a) You must give any other recipients of the Work or
-Derivative Works a copy of this License; and
-
-(b) You must cause any modified files to carry prominent notices
-stating that You changed the files; and
-
-(c) You must retain, in the Source form of any Derivative Works
-that You distribute, all copyright, patent, trademark, and
-attribution notices from the Source form of the Work,
-excluding those notices that do not pertain to any part of
-the Derivative Works; and
-
-(d) If the Work includes a "NOTICE" text file as part of its
-distribution, then any Derivative Works that You distribute must
-include a readable copy of the attribution notices contained
-within such NOTICE file, excluding those notices that do not
-pertain to any part of the Derivative Works, in at least one
-of the following places: within a NOTICE text file distributed
-as part of the Derivative Works; within the Source form or
-documentation, if provided along with the Derivative Works; or,
-within a display generated by the Derivative Works, if and
-wherever such third-party notices normally appear. The contents
-of the NOTICE file are for informational purposes only and
-do not modify the License. You may add Your own attribution
-notices within Derivative Works that You distribute, alongside
-or as an addendum to the NOTICE text from the Work, provided
-that such additional attribution notices cannot be construed
-as modifying the License.
-
-You may add Your own copyright statement to Your modifications and
-may provide additional or different license terms and conditions
-for use, reproduction, or distribution of Your modifications, or
-for any such Derivative Works as a whole, provided Your use,
-reproduction, and distribution of the Work otherwise complies with
-the conditions stated in this License.
-
-5. Submission of Contributions. Unless You explicitly state otherwise,
-any Contribution intentionally submitted for inclusion in the Work
-by You to the Licensor shall be under the terms and conditions of
-this License, without any additional terms or conditions.
-Notwithstanding the above, nothing herein shall supersede or modify
-the terms of any separate license agreement you may have executed
-with Licensor regarding such Contributions.
-
-6. Trademarks. This License does not grant permission to use the trade
-names, trademarks, service marks, or product names of the Licensor,
-except as required for reasonable and customary use in describing the
-origin of the Work and reproducing the content of the NOTICE file.
-
-7. Disclaimer of Warranty. Unless required by applicable law or
-agreed to in writing, Licensor provides the Work (and each
-Contributor provides its Contributions) on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied, including, without limitation, any warranties or conditions
-of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-PARTICULAR PURPOSE. You are solely responsible for determining the
-appropriateness of using or redistributing the Work and assume any
-risks associated with Your exercise of permissions under this License.
-
-8. Limitation of Liability. In no event and under no legal theory,
-whether in tort (including negligence), contract, or otherwise,
-unless required by applicable law (such as deliberate and grossly
-negligent acts) or agreed to in writing, shall any Contributor be
-liable to You for damages, including any direct, indirect, special,
-incidental, or consequential damages of any character arising as a
-result of this License or out of the use or inability to use the
-Work (including but not limited to damages for loss of goodwill,
-work stoppage, computer failure or malfunction, or any and all
-other commercial damages or losses), even if such Contributor
-has been advised of the possibility of such damages.
-
-9. Accepting Warranty or Additional Liability. While redistributing
-the Work or Derivative Works thereof, You may choose to offer,
-and charge a fee for, acceptance of support, warranty, indemnity,
-or other liability obligations and/or rights consistent with this
-License. However, in accepting such obligations, You may act only
-on Your own behalf and on Your sole responsibility, not on behalf
-of any other Contributor, and only if You agree to indemnify,
-defend, and hold each Contributor harmless for any liability
-incurred by, or claims asserted against, such Contributor by reason
-of your accepting any such warranty or additional liability.
-
-END OF TERMS AND CONDITIONS
-
-APPENDIX: How to apply the Apache License to your work.
-
-To apply the Apache License to your work, attach the following
-boilerplate notice, with the fields enclosed by brackets "{}"
-replaced with your own identifying information. (Don't include
-the brackets!)  The text should be enclosed in the appropriate
-comment syntax for the file format. We also recommend that a
-file or class name and description of purpose be included on the
-same "printed page" as the copyright notice for easier
-identification within third-party archives.
-
-Copyright 2020 A11yance
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
 
 ```
 
@@ -9428,33 +9986,6 @@ IN THE SOFTWARE.
 ```text
 MIT License
 
-Copyright (c) 2021 Dany Castillo
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Notice 161
-
-```text
-MIT License
-
 Copyright (c) 2022 Jordan Harband
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -9477,7 +10008,7 @@ SOFTWARE.
 
 ```
 
-## Notice 162
+## Notice 161
 
 ```text
                               Apache License
@@ -9683,7 +10214,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-## Notice 163
+## Notice 162
 
 ```text
 The MIT License (MIT)
@@ -9711,7 +10242,7 @@ SOFTWARE.
 
 ```
 
-## Notice 164
+## Notice 163
 
 ```text
 The MIT License (MIT)
@@ -9737,34 +10268,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 165
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2014-2015, Jon Schlinkert.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 166
+## Notice 164
 
 ```text
 ISC License
@@ -9785,7 +10289,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ```
 
-## Notice 167
+## Notice 165
 
 ```text
 (The MIT License)
@@ -9813,7 +10317,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 168
+## Notice 166
 
 ```text
 The MIT License
@@ -9839,7 +10343,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## Notice 169
+## Notice 167
 
 ```text
 MIT License
@@ -9866,7 +10370,7 @@ SOFTWARE.
 
 ```
 
-## Notice 170
+## Notice 168
 
 ```text
 (The MIT License)
@@ -9893,7 +10397,7 @@ THE SOFTWARE.
 
 ```
 
-## Notice 171
+## Notice 169
 
 ```text
 MIT License
@@ -9920,7 +10424,7 @@ SOFTWARE.
 
 ```
 
-## Notice 172
+## Notice 170
 
 ```text
 # Licensing
@@ -10008,7 +10512,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 173
+## Notice 171
 
 ```text
 Copyright (c) 2018-19 [these people](https://github.com/rich-harris/devalue/graphs/contributors)
@@ -10021,7 +10525,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Notice 174
+## Notice 172
 
 ```text
 Copyright (c) 2025 Tatsunori Uchino <tats.u@live.jp>
@@ -10055,34 +10559,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
-## Notice 175
-
-```text
-The MIT License (MIT)
-
-Copyright (c) 2014-2018, Jon Schlinkert.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-```
-
-## Notice 176
+## Notice 173
 
 ```text
 BSD 3-Clause License
@@ -10117,7 +10594,51 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ```
 
-## Notice 177
+## Notice 174
+
+```text
+MIT License
+
+Copyright (c) 2016 EduardoRFS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+## Notice 175
+
+```text
+Copyright (c) Microsoft Corporation
+
+All rights reserved.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+## Notice 176
 
 ```text
 MIT License
@@ -10141,6 +10662,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+```
+
+## Notice 177
+
+```text
+Copyright (c) 2016-2026 [Svelte Contributors](https://github.com/sveltejs/svelte/graphs/contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ```
 
@@ -10262,54 +10796,6 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 ## Notice 182
-
-```text
-MIT License
-
-Copyright (c) 2020 Tailwid Variants
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Notice 183
-
-```text
-The ISC License
-
-Copyright (c) 2011-2022 Isaac Z. Schlueter, Ben Noordhuis, and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
-```
-
-## Notice 184
 
 ```text
 MIT License

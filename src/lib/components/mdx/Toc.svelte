@@ -380,7 +380,7 @@
   </nav>
 {/if}
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   .toc {
     @apply sticky mt-5 hidden pt-2 text-pretty break-keep lg:block noscript:hidden;

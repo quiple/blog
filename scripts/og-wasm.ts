@@ -37,9 +37,10 @@ export function ogWasm(): Plugin {
           return satori(node, options);
         }`
     },
-    transform(code, id) {
+    transform(code, id, options) {
+      if (id !== renderer) return
       // Satori caches parsed fonts by buffer identity. Copy the options without copying the font data.
-      if (id === renderer) return code.replace('structuredClone(imageOptions)', '{...imageOptions}')
+      return {code: (options.magicString ?? code).replace('structuredClone(imageOptions)', '{...imageOptions}')}
     },
   }
 }

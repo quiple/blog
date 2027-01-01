@@ -8,7 +8,7 @@
   </section>
 </footer>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   footer {
     @apply py-6;

@@ -11,7 +11,7 @@
   <p>{page.error?.message}</p>
 </section>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   section {
     @apply flex h-[calc(100dvh-var(--header-height)-2rem)] items-center justify-center gap-6 md:h-[calc(100dvh-3.5rem)];

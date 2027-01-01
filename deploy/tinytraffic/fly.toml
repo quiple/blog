@@ -5,28 +5,28 @@ kill_signal = "SIGTERM"
 kill_timeout = 15
 
 [env]
-  TT_ADDR = "0.0.0.0:8080"
-  TT_DATA_DIR = "/data"
-  TT_MEMORY_LIMIT = "256MB"
-  TT_TRUST_PROXY = "true"
+TT_ADDR = "0.0.0.0:8080"
+TT_DATA_DIR = "/data"
+TT_MEMORY_LIMIT = "256MB"
+TT_TRUST_PROXY = "true"
 
 [mounts]
-  source = "tinytraffic_data"
-  destination = "/data"
+source = "tinytraffic_data"
+destination = "/data"
 
 [http_service]
-  internal_port = 8080
-  force_https = true
-  auto_stop_machines = "off"
-  auto_start_machines = true
+internal_port = 8080
+force_https = true
+auto_stop_machines = "off"
+auto_start_machines = true
 
 [[http_service.checks]]
-  method = "GET"
-  path = "/healthz"
-  grace_period = "15s"
-  interval = "30s"
-  timeout = "5s"
+method = "GET"
+path = "/healthz"
+grace_period = "15s"
+interval = "30s"
+timeout = "5s"
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "512mb"
+size = "shared-cpu-1x"
+memory = "512mb"

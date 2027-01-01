@@ -66,7 +66,7 @@
   {/if}
 </div>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   .empty-state {
     @apply py-16 text-center text-muted-foreground;

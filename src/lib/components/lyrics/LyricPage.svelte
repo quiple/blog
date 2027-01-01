@@ -118,8 +118,9 @@
 </script>
 
 {#snippet textLines(value: LocalizedLyricLine[], bold = false)}
-  {#each value as line, index}{#if index > 0 && !line.translatedLyric && !value[index - 1].translatedLyric}<br
-      />{/if}<LyricText {line} {bold} />{/each}
+  {#each value as line, index}
+    {#if index > 0 && !line.translatedLyric && !value[index - 1].translatedLyric}<br />{/if}<LyricText {line} {bold} />
+  {/each}
 {/snippet}
 
 <div
@@ -129,9 +130,8 @@
     {#if source}
       <div class="mb-3 flex flex-wrap gap-2" role="group" aria-label="음악 소스 선택">
         {#each sources as item (item.key)}
-          {@const restart = restarts(item)}
-          {@const label = `${item.label}${restart ? ' · 처음부터' : ''}`}
-          {@const color = item.provider === 'spotify' ? '#1ED760' : '#FF0000'}
+          {const label = $derived(`${item.label}${restarts(item) ? ' · 처음부터' : ''}`)}
+          {const color = $derived(item.provider === 'spotify' ? '#1ED760' : '#FF0000')}
           <Button
             size="icon-sm"
             variant={source.key === item.key ? 'default' : 'outline'}
@@ -169,8 +169,9 @@
               class="block aspect-video min-h-50 w-full bg-black object-contain"
             ></video>
           </div>
-        {:else}{#key source.key}
-            {@const activeSource = source}
+        {:else}
+          {#key source.key}
+            {const activeSource = $derived(source)}
             <MusicEmbed
               source={activeSource}
               {request}
@@ -182,7 +183,8 @@
                 if (source?.key === activeSource.key) mediaFailed = value
               }}
             />
-          {/key}{/if}
+          {/key}
+        {/if}
       </div>
     {/if}
     <h1
@@ -198,10 +200,10 @@
     {/if}
     {#if artists.length || song.year}
       <div class="mt-3 text-muted-foreground">
-        {#if song.year}{song.year}년{#if artists.length}&#8194;&middot;&#8194;{/if}{/if}{#each artists as artist, index (artist.slug)}{#if index > 0}{', '}{/if}<a
-            href={`/artist/${artist.slug}`}
-            class="hover:underline"
-          >
+        {#if song.year}{song.year}년{#if artists.length}&#8194;&middot;&#8194;{/if}{/if}{#each
+          artists as artist, index (artist.slug)
+        }
+          {#if index > 0}{', '}{/if}<a href={`/artist/${artist.slug}`} class="hover:underline">
             <span lang={artist.translation || artist.lang === 'ko' ? undefined : (artist.lang ?? '')}>
               {artist.translation || artist.name}
             </span>
@@ -237,9 +239,11 @@
         </Button>
       {/if}
     </div>
-    {#if failed}<p class="mb-4 text-sm text-muted-foreground" role="status">
+    {#if failed}
+      <p class="mb-4 text-sm text-muted-foreground" role="status">
         동기화 보기를 불러오지 못해 전체 가사를 표시합니다.
-      </p>{/if}
+      </p>
+    {/if}
     {#if animated}
       <SyncedLyrics
         lines={visibleTimed}

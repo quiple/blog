@@ -1,16 +1,13 @@
 import {error} from '@sveltejs/kit'
-import {getCompiledContent} from '#lib/compiled-content.js'
-import {getPostMetadataFromMatter, parseMatter, rawBlogContent} from '#lib/content.js'
+import {compiledBlogContent} from '#lib/compiled-content.js'
+import {getPostMetadataFromMatter} from '#lib/content.js'
 import type {PageServerLoad} from './$types'
 
-export const load: PageServerLoad = async ({params}) => {
-  const matchPath = `/src/posts/${params.category}/${params.slug}.md`
-  const rawContent = rawBlogContent[matchPath]
-  const compiledContent = getCompiledContent(matchPath)
-  if (!rawContent || !compiledContent) error(404)
+export const load: PageServerLoad = ({params}) => {
+  const compiledContent = compiledBlogContent[`/src/posts/${params.category}/${params.slug}.md`]
+  if (!compiledContent) error(404)
 
-  const {data} = parseMatter(rawContent)
-  const postMetadata = getPostMetadataFromMatter(params.category, params.slug, data)
+  const postMetadata = getPostMetadataFromMatter(params.category, params.slug, compiledContent.data)
   return {
     media: undefined,
     source: undefined,

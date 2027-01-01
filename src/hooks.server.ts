@@ -1,7 +1,8 @@
 import type {Handle} from '@sveltejs/kit/hooks'
 
 import {GA_PATCH_POST} from '#lib/constants.js'
-import {getAllBlogContentMetadata, rawBlogContent} from '#lib/content.js'
+import {compiledBlogContent} from '#lib/compiled-content.js'
+import {getAllBlogContentMetadata} from '#lib/content.js'
 
 function createMarkdownResponse(content: string) {
   const tokens = Math.ceil(new TextEncoder().encode(content).length / 4)
@@ -50,8 +51,8 @@ const handleRequest: Handle = async ({event, resolve}) => {
     }
 
     // 2. Post Detail Pages
-    const rawContent = rawBlogContent[`/src/posts${cleanPathname}.md`]
-    if (rawContent) return createMarkdownResponse(rawContent)
+    const post = compiledBlogContent[`/src/posts${cleanPathname}.md`]
+    if (post) return createMarkdownResponse(post.frontmatter + post.content)
   }
 
   return resolve(event)

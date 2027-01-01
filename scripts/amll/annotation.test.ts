@@ -128,7 +128,8 @@ void test('annotations and mixed line timing fade with the native brightness lay
         [last.samples, 450, 1, 0.2],
       ] as const) {
         for (const sample of samples) {
-          assert.equal(sample.duration, duration, `${sample.label}: fade duration`)
+          // Chromium can report fractional milliseconds even for integer CSS durations.
+          assert.ok(Math.abs(sample.duration - duration) < 0.001, `${sample.label}: fade duration ${sample.duration}ms`)
           assert.ok(Math.abs(sample.values[0] - from) < 0.001)
           assert.ok(sample.values[1] > 0.2 && sample.values[1] < 1, `${sample.label}: must interpolate`)
           assert.ok(Math.abs(sample.values[2] - to) < 0.001)

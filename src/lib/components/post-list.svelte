@@ -41,8 +41,9 @@
       node.parentElement?.classList.remove('animate-pulse', 'bg-muted')
     }
 
-    if (node.complete && node.naturalWidth) show()
-    else node.addEventListener('load', show, {once: true})
+    if (node.complete && node.naturalWidth) return show()
+    node.addEventListener('load', show, {once: true})
+    return () => node.removeEventListener('load', show)
   }
 </script>
 
@@ -74,9 +75,10 @@
     {/each}
   {:else}
     {#each posts as post (post.relativeURL)}
-      {@const displayDate =
-        post.origDate instanceof Date ? post.origDate : new Date(`${post.origDate ?? post.pubDate}+09:00`)}
-      {@const commentCount = commentCounts?.[getGiscusTerm(post.relativeURL)] ?? 0}
+      {const displayDate = $derived(
+        post.origDate instanceof Date ? post.origDate : new Date(`${post.origDate ?? post.pubDate}+09:00`),
+      )}
+      {const commentCount = $derived(commentCounts?.[getGiscusTerm(post.relativeURL)] ?? 0)}
       <li>
         <a href={post.relativeURL} class="post-list-item list-item">
           <div class="flex gap-4">
@@ -94,8 +96,8 @@
               <p class="mb-1 line-clamp-3 text-sm text-chart-4 dark:text-chart-1">{post.description}</p>
             </div>
             {#if post.image}
-              {@const isPixelImage = post.imageType === 'pixel'}
-              {@const thumbnail = getPostThumbnail(post.image, isPixelImage)}
+              {const isPixelImage = $derived(post.imageType === 'pixel')}
+              {const thumbnail = $derived(getPostThumbnail(post.image, isPixelImage))}
               <div class="img animate-pulse bg-muted">
                 <img
                   alt=""
@@ -107,7 +109,7 @@
                   ]}
                   srcset={thumbnail.srcset}
                   src={thumbnail.src}
-                  use:revealThumbnail
+                  {@attach revealThumbnail}
                   loading="lazy"
                   decoding="async"
                 />
@@ -117,7 +119,8 @@
           <div class="mt-px flex items-start justify-between gap-2">
             <small class="text-muted-foreground">
               {#if post.media}
-                {post.media}&#8194;&middot;&#8194;{/if}{formatPostDate(displayDate)}{#if commentCount > 0}
+                {post.media}&#8194;&middot;&#8194;
+              {/if}{formatPostDate(displayDate)}{#if commentCount > 0}
                 &#8194;&middot;&#8194;<span class="whitespace-nowrap">
                   <MessageCircle class="mr-1 inline-block size-[1em] align-[-0.125em]" aria-hidden="true" /><span
                     class="sr-only"
@@ -136,7 +139,7 @@
 
 <PostPagination {currentPage} {totalPages} {searchQuery} />
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   .list-item :global(.img) {
     @apply relative size-22 shrink-0 overflow-hidden squircle-[length:var(--post-list-thumbnail-radius)]/[1] shadow-xs;

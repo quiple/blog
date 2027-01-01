@@ -3,10 +3,12 @@ blockExoticSubdeps: false
 trustPolicy: off
 
 overrides:
-  '@ethercorps/sveltekit-og>satori': 0.66.1
-  '@tailwindcss/typography>postcss-selector-parser': 6.1.5
+  '@ethercorps/sveltekit-og>satori': 0.67.2
+  '@tailwindcss/typography>postcss-selector-parser': 7.2.1
   'fflate@>=0.7.0 <0.7.5': 0.7.5
   remark-smartypants>retext-smartypants: github:quiple/retext-smartypants#cjk
+  # bits-ui and svelte-toolbelt still request the SvelteKit 2 peer.
+  'runed@^0.35.1': 0.38.0
 
 allowBuilds:
   esbuild: true

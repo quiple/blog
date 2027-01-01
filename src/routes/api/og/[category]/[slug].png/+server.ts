@@ -4,9 +4,9 @@ import {INTERNAL_IMAGE_SECRET} from '$app/env/private'
 import {read} from '$app/server'
 import astrFontPath from '#lib/assets/fonts/AstrDisplay-SemiBold.otf?url'
 import plexSansJPFontPath from '#lib/assets/fonts/IBMPlexSansJP-Bold.otf?url'
-import {getCompiledContent} from '#lib/compiled-content.js'
+import {compiledBlogContent} from '#lib/compiled-content.js'
 import OgImage from '#lib/components/og/post.svelte'
-import {getAllBlogContentMetadata, parseMatter, rawBlogContent} from '#lib/content.js'
+import {getAllBlogContentMetadata} from '#lib/content.js'
 import {OG_IMAGE_HEIGHT} from '#lib/image-presets.js'
 import {songArtists} from '#lib/lyrics/artists.server.js'
 import {songMetadata} from '#lib/lyrics/catalog.server.js'
@@ -77,11 +77,9 @@ export const GET: RequestHandler = async ({params, fetch}) => {
       imageForeground: '09090b',
     }
   } else {
-    const matchPath = `/src/posts/${params.category}/${params.slug}.md`
-    const rawContent = rawBlogContent[matchPath]
-    const compiledContent = getCompiledContent(matchPath)
-    if (!rawContent || !compiledContent) return new Response(null, {status: 404})
-    const {data} = parseMatter(rawContent)
+    const compiledContent = compiledBlogContent[`/src/posts/${params.category}/${params.slug}.md`]
+    if (!compiledContent) return new Response(null, {status: 404})
+    const {data} = compiledContent
     const image = data.originalImage ?? data.image
     if (typeof image === 'string') {
       backgroundImage = await loadOgImage(image, fetch)

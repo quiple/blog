@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {installRenderClock} from './browser.ts'
 import {prepareRenderFrame} from './crop.ts'
 
-test('export clock advances animation, respects AMLL pause and keeps scrolling on its clock', async () => {
+void test('export clock advances animation, respects AMLL pause and keeps scrolling on its clock', async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const page = await browser.newPage({viewport: {width: 800, height: 600}})
@@ -56,7 +56,7 @@ test('export clock advances animation, respects AMLL pause and keeps scrolling o
   }
 })
 
-test('AMLL float animation reverses smoothly after reaching its end', async () => {
+void test('AMLL float animation reverses smoothly after reaching its end', async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const page = await browser.newPage()
@@ -95,7 +95,7 @@ test('AMLL float animation reverses smoothly after reaching its end', async () =
   }
 })
 
-test('export frame centers left metadata and a two-line lyric against the video', async () => {
+void test('export frame centers left metadata and a two-line lyric against the video', async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const page = await browser.newPage({viewport: {width: 1920, height: 1200}})
@@ -159,7 +159,7 @@ test('export frame centers left metadata and a two-line lyric against the video'
   }
 })
 
-test('captured floating syllables retain subpixel motion and release their layer', async () => {
+void test('captured floating syllables retain subpixel motion and release their layer', async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const page = await browser.newPage({viewport: {width: 400, height: 200}})
@@ -199,7 +199,7 @@ test('captured floating syllables retain subpixel motion and release their layer
   }
 })
 
-test('scaling glyphs keep their raster through return and completion, releasing it on removal', async () => {
+void test('scaling glyphs keep their raster through return and completion, releasing it on removal', async () => {
   const browser = await chromium.launch({headless: true})
   try {
     const page = await browser.newPage({viewport: {width: 320, height: 240}})

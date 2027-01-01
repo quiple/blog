@@ -1,6 +1,5 @@
 import {readFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
-import matter from 'gray-matter'
 import type {Root as HastRoot} from 'hast'
 import type {Root} from 'mdast'
 import rehypeExternalLinks from 'rehype-external-links'
@@ -16,6 +15,8 @@ import remarkRehype from 'remark-rehype'
 import smartypants from 'remark-smartypants'
 import {SKIP, visit} from 'unist-util-visit'
 import type {Plugin} from 'vite'
+import {parse} from 'yaml'
+import type {CompiledPostContent} from '../src/lib/compiled-content.ts'
 import {parseRenderedLanguageTemplate} from '../src/lib/language-template.ts'
 import {ARTICLE_IMAGE_WIDTHS} from '../src/lib/image-presets.ts'
 import {generateDescription, processTitle} from '../src/lib/markdown.ts'
@@ -33,13 +34,6 @@ const imageSizeMap = JSON.parse(await readFile(imageSizesPath, 'utf8')) as Recor
 const widthClassRegex = /(^|\s)w-/
 const maxHeightClassRegex = /\bmax-h-(\d+(?:\.\d+)?)\b/
 const DEFAULT_SIZES = '(min-width: 1536px) 672px, (min-width: calc(576px + 32px)) 576px, calc(100vw - 32px)'
-
-export interface CompiledPostContent {
-  contentHtml: string
-  description: string
-  title: string
-  imagePaths: string[]
-}
 
 function escapeHtmlAttr(value: unknown) {
   return String(value)
@@ -280,48 +274,58 @@ function figure() {
 }
 
 function createMarkdownProcessor(isProduction: boolean) {
-  return (
-    remark()
-      // MDX expressions are not rendered; let line-leading ruby be parsed as inline content.
-      .data('micromarkExtensions', [{disable: {null: ['mdxFlowExpression']}}])
-      .use(remarkDirective)
-      .use(remarkMdx)
-      .use(remarkRuby)
-      .use(figure)
-      .use(remarkGfm)
-      .use(remarkCjkFriendly)
-      .use(remarkCjkFriendlyGfmStrikethrough)
-      .use(remarkGithubAlerts, {
-        titles: {
-          note: '참고',
-          tip: '팁',
-          important: '중요',
-          warning: '경고',
-          caution: '주의',
-        },
-      })
-      // @ts-expect-error Custom MDX handlers produce valid HAST but use narrower local types.
-      .use(remarkRehype, {allowDangerousHtml: true, handlers: mdxHandlers()})
-      .use(rehypeRubyLanguageTemplates)
-      .use(() => rehypeImageSizes(isProduction))
-      .use(smartypants)
-      .use(rehypeExternalLinks, {target: '_blank', rel: ['nofollow', 'noreferrer', 'noopener']})
-      .use(rehypeStringify, {allowDangerousHtml: true})
-  )
+  return remark()
+    // MDX expressions are not rendered; let line-leading ruby be parsed as inline content.
+    .data('micromarkExtensions', [{disable: {null: ['mdxFlowExpression']}}])
+    .use(remarkDirective)
+    .use(remarkMdx)
+    .use(remarkRuby)
+    .use(figure)
+    .use(remarkGfm)
+    .use(remarkCjkFriendly)
+    .use(remarkCjkFriendlyGfmStrikethrough)
+    .use(remarkGithubAlerts, {
+      titles: {
+        note: '참고',
+        tip: '팁',
+        important: '중요',
+        warning: '경고',
+        caution: '주의',
+      },
+    })
+    // @ts-expect-error Custom MDX handlers produce valid HAST but use narrower local types.
+    .use(remarkRehype, {allowDangerousHtml: true, handlers: mdxHandlers()})
+    .use(rehypeRubyLanguageTemplates)
+    .use(() => rehypeImageSizes(isProduction))
+    .use(smartypants)
+    .use(rehypeExternalLinks, {target: '_blank', rel: ['nofollow', 'noreferrer', 'noopener']})
+    .use(rehypeStringify, {allowDangerousHtml: true})
+}
+
+export function parsePostSource(rawContent: string) {
+  // Keep the original delimiters and line endings for the downloadable Markdown.
+  const match = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(rawContent)
+  if (!match) throw new Error('Missing YAML front matter')
+  const [frontmatter, yaml] = match
+  const data: Record<string, unknown> = parse(yaml)
+  if (typeof data?.title !== 'string') throw new Error('Missing title in YAML front matter')
+  return {frontmatter, data, content: rawContent.slice(frontmatter.length), title: data.title}
 }
 
 async function compilePost(
   rawContent: string,
   processor: ReturnType<typeof createMarkdownProcessor>,
 ): Promise<CompiledPostContent> {
-  const {content, data} = matter(rawContent)
+  const source = parsePostSource(rawContent)
+  const {content} = source
   const imagePaths: string[] = []
   const contentHtml = (await processor.process({value: preprocessMdx(content), data: {imagePaths}})).toString()
 
   return {
+    ...source,
     contentHtml,
     description: await generateDescription(content),
-    title: await processTitle(String(data.title ?? '')),
+    title: await processTitle(source.title),
     imagePaths,
   }
 }

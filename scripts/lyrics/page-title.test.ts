@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {lyricPageTitle} from '../../src/lib/lyrics/page-title.ts'
 
-test('lyric page titles include translated titles and displayed artist names', () => {
+void test('lyric page titles include translated titles and displayed artist names', () => {
   assert.equal(
     lyricPageTitle({title: '原題', titleTranslation: '번역'}, [
       {name: 'Artist', translation: '아티스트'},

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {needsLyricAutospace} from '../../src/lib/lyrics/autospace.ts'
 
-test('adds spacing at Japanese and Chinese ideograph and Latin or number boundaries', () => {
+void test('adds spacing at Japanese and Chinese ideograph and Latin or number boundaries', () => {
   for (const lang of ['ja', 'ja-JP', 'zh', 'zh-Hans', 'zh-TW']) {
     for (const [left, right] of [
       ['日本', 'ABC'],
@@ -17,7 +17,7 @@ test('adds spacing at Japanese and Chinese ideograph and Latin or number boundar
   }
 })
 
-test('only examines the characters at the boundary', () => {
+void test('only examines the characters at the boundary', () => {
   for (const [left, right] of [
     ['', 'A'],
     ['日', ''],
@@ -33,7 +33,7 @@ test('only examines the characters at the boundary', () => {
   }
 })
 
-test('does not add spacing for other or unspecified lyric languages', () => {
+void test('does not add spacing for other or unspecified lyric languages', () => {
   for (const lang of ['ko', 'en', undefined]) {
     assert.equal(needsLyricAutospace('日本', 'ABC', lang), false, String(lang))
     assert.equal(needsLyricAutospace('한글', 'ABC', lang), false, String(lang))

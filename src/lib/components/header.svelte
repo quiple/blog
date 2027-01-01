@@ -167,8 +167,7 @@
 </script>
 
 <header
-  class={headerClassName}
-  class:grade-down-logo={usesHeroGradeDownLogo}
+  class={[headerClassName, usesHeroGradeDownLogo && 'grade-down-logo']}
   style:--hero-foreground={heroForeground ?? undefined}
   style:--outline-color={heroOutline ?? undefined}
 >
@@ -176,8 +175,7 @@
     <div class="flex w-full items-center gap-4">
       <a
         href="/"
-        class:wordmark-logo={usesWordmarkLogo}
-        class="logo"
+        class={['logo', usesWordmarkLogo && 'wordmark-logo']}
         aria-label="홈"
         style={`--svg-outline: url("${svgOutline}"); --svg-grade-down: url("${svgGradeDown}"); --wordmark: url("${wordmark}"); --wordmark-grade-down: url("${wordmarkGradeDown}")`}
       >
@@ -299,7 +297,7 @@
   </section>
 </header>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   header {
     view-transition-name: header;

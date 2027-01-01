@@ -11,7 +11,6 @@
   import {HERO_IMAGE_WIDTHS} from '#lib/image-presets.js'
   import {formatPostDate, getCategoryName, getPostThumbnail, getResponsiveImage} from '#lib/utils.js'
   import {mode} from 'mode-watcher'
-  import type {Action} from 'svelte/action'
   import type {PageProps} from './$types'
   import 'remark-github-alerts/styles/github-colors-light.css'
   import 'remark-github-alerts/styles/github-colors-dark-class.css'
@@ -56,39 +55,21 @@
     return shuffled
   }
 
-  const randomizeAstrPreviews: Action<HTMLElement, boolean> = (node, enabled) => {
-    let active = enabled
-    let frame = 0
+  function randomizeAstrPreviews(node: HTMLElement) {
+    if (!isAstr) return
+    const frame = requestAnimationFrame(() => {
+      for (const {selector, texts} of astrPreviewGroups) {
+        const elements = node.querySelectorAll<HTMLElement>(selector)
+        if (!elements.length || texts.length < elements.length || new Set(texts).size !== texts.length) continue
 
-    const schedule = () => {
-      if (frame) cancelAnimationFrame(frame)
-      if (!active) return
-
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        for (const {selector, texts} of astrPreviewGroups) {
-          const elements = node.querySelectorAll<HTMLElement>(selector)
-          if (!elements.length || texts.length < elements.length || new Set(texts).size !== texts.length) continue
-
-          const next = shuffle(texts)
-          elements.forEach((element, index) => (element.textContent = next[index]))
-        }
-      })
-    }
-
-    schedule()
-    return {
-      update(nextEnabled) {
-        active = nextEnabled
-        schedule()
-      },
-      destroy() {
-        if (frame) cancelAnimationFrame(frame)
-      },
-    }
+        const next = shuffle(texts)
+        elements.forEach((element, index) => (element.textContent = next[index]))
+      }
+    })
+    return () => cancelAnimationFrame(frame)
   }
 
-  const manageHeroParallax: Action<HTMLElement> = (node) => {
+  function manageHeroParallax(node: HTMLElement) {
     if (isLowPowerDevice() || !CSS.supports('animation-timeline: scroll()')) return
 
     const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
@@ -117,17 +98,15 @@
     update()
     media.addEventListener('change', update)
 
-    return {
-      destroy() {
-        observer?.disconnect()
-        media.removeEventListener('change', update)
-        setActive(false)
-      },
+    return () => {
+      observer?.disconnect()
+      media.removeEventListener('change', update)
+      setActive(false)
     }
   }
 
-  const revealImage: Action<HTMLImageElement, boolean> = (node, animate) => {
-    if (!animate || imageReady(node)) return
+  function revealImage(node: HTMLImageElement) {
+    if (isPixelImage || imageReady(node)) return
 
     let cancelled = false
     const fallback = node.parentElement?.querySelector<HTMLImageElement>('.hero-image-fallback')
@@ -177,13 +156,11 @@
     }
     void reveal()
 
-    return {
-      destroy() {
-        cancelled = true
-        cancelPreview?.()
-        transitionPreview?.remove()
-        releaseLayer()
-      },
+    return () => {
+      cancelled = true
+      cancelPreview?.()
+      transitionPreview?.remove()
+      releaseLayer()
     }
   }
   const ogImageUrl = $derived(absoluteUrl(`/api/og/${data.category}/${data.slug}.png`))
@@ -287,9 +264,11 @@
     </span>
     <span
       class="metadata-content"
-      style={isOutline
-        ? `--content: '${data.media ? `${data.media} · ` : ''}${data.author ? `${data.author} · ` : ''}${formattedDate}'`
-        : null}
+      style={
+        isOutline
+          ? `--content: '${data.media ? `${data.media} · ` : ''}${data.author ? `${data.author} · ` : ''}${formattedDate}'`
+          : null
+      }
     >
       {#if data.media}
         <a target="_blank" rel="nofollow noreferrer noopener" href={data.source}>
@@ -330,7 +309,7 @@
 {#if hasHero}
   <div class={['hero bg', isAstr && 'astr']}>
     {#if heroImage}
-      <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} use:manageHeroParallax>
+      <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} {@attach manageHeroParallax}>
         {#key data.relativeURL}
           {#if heroPreview}
             <img
@@ -345,8 +324,7 @@
             />
           {/if}
           <img
-            class="hero-image-full opacity-100 transition-opacity"
-            class:pixel-image={isPixelImage}
+            class={['hero-image-full opacity-100 transition-opacity', isPixelImage && 'pixel-image']}
             sizes={heroImage.srcset ? '100vw' : undefined}
             srcset={heroImage.srcset}
             src={heroImage.src}
@@ -356,7 +334,7 @@
             decoding="async"
             fetchpriority="high"
             draggable="false"
-            use:revealImage={!isPixelImage}
+            {@attach revealImage}
           />
         {/key}
       </div>
@@ -386,7 +364,7 @@
 
 <section class="flex lg:gap-6 xl:gap-12 2xl:gap-18">
   <div class="flex-1"></div>
-  <article use:prepareArticle use:randomizeAstrPreviews={isAstr}>
+  <article {@attach prepareArticle} {@attach randomizeAstrPreviews}>
     {#if !hasHero}
       <h1 class="mb-3!">{data.title}</h1>
       {@render metadata()}
@@ -418,7 +396,7 @@
   </div>
 </section>
 
-<style>
+<style lang="postcss">
   @reference '#app.css';
   @keyframes hero-parallax {
     from {
