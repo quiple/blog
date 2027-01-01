@@ -6,7 +6,7 @@
   import * as Tooltip from '#lib/components/ui/tooltip/index.js'
 
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
-  import {astrPreviewTextPools} from '#lib/astr-preview-texts.js'
+  import {previewTextPools} from '#lib/preview-texts.js'
   import {imageReady, nextFrame, scheduleImagePreview} from '#lib/image-preview.js'
   import {HERO_IMAGE_WIDTHS} from '#lib/image-presets.js'
   import {formatPostDate, getCategoryName, getPostThumbnail, getResponsiveImage} from '#lib/utils.js'
@@ -42,8 +42,8 @@
   )
 
   const astrPreviewGroups = [
-    {selector: '.astr-preview-big', texts: astrPreviewTextPools.big},
-    {selector: '.astr-preview-mid', texts: astrPreviewTextPools.mid},
+    {selector: '.astr-preview-big', texts: previewTextPools.big},
+    {selector: '.astr-preview-mid', texts: previewTextPools.mid},
   ] as const
 
   function shuffle<T>(items: readonly T[]) {

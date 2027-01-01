@@ -1,4 +1,4 @@
-export const astrPreviewTextPools = {
+export const previewTextPools = {
   big: [
     'Ingredients 원재료명',
     'Nutrition facts 영양정보',
