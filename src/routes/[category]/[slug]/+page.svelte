@@ -41,9 +41,11 @@
     outlineColor ? `background-color: ${outlineColor}; color: ${heroForeground};` : undefined,
   )
 
-  const astrPreviewGroups = [
+  const previewGroups = [
     {selector: '.astr-preview-big', texts: previewTextPools.big},
     {selector: '.astr-preview-mid', texts: previewTextPools.mid},
+    {selector: '.suifite-preview-big', texts: previewTextPools.big},
+    {selector: '.suifite-preview-mid', texts: previewTextPools.mid},
   ] as const
 
   function shuffle<T>(items: readonly T[]) {
@@ -58,7 +60,7 @@
   function randomizeAstrPreviews(node: HTMLElement) {
     if (!isAstr) return
     const frame = requestAnimationFrame(() => {
-      for (const {selector, texts} of astrPreviewGroups) {
+      for (const {selector, texts} of previewGroups) {
         const elements = node.querySelectorAll<HTMLElement>(selector)
         if (!elements.length || texts.length < elements.length || new Set(texts).size !== texts.length) continue
 
@@ -419,7 +421,7 @@
   :global(html:has(.hero.bg)) {
     overscroll-behavior-y: none;
   }
-  :global(html:has(.astr-preview-section)) {
+  :global(html:has(:is(.astr-preview-section, .suifite-preview-section))) {
     overflow-x: clip;
   }
 
@@ -541,10 +543,10 @@
   :global(article :is(.astr-preview, .suifite-preview)) {
     @apply columns-1 gap-6 *:text-base! *:leading-6! sm:*:leading-7! md:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5;
   }
-  :global(article :is(.astr-preview > :first-child, .suifite-preview > :first-child)) {
+  :global(article :is(.astr-preview, .suifite-preview) > :first-child) {
     @apply mt-0!;
   }
-  :global(article :is(.astr-preview > :last-child, .suifite-preview > :last-child)) {
+  :global(article :is(.astr-preview, .suifite-preview) > :last-child) {
     @apply mb-0!;
   }
 
