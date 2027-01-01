@@ -1,6 +1,6 @@
 module blog/lyrics/japanese
 
-go 1.19
+go 1.25.0
 
 require github.com/hangulize/hangulize v0.5.0
 
@@ -11,5 +11,5 @@ require (
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rivo/uniseg v0.2.0 // indirect
 	github.com/suapapa/go_hangul v1.2.1 // indirect
-	golang.org/x/text v0.5.0 // indirect
+	golang.org/x/text v0.39.0 // indirect
 )
