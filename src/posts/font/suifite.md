@@ -1,6 +1,6 @@
 ---
 title: Suifite
-downloadURL: https://github.com/quiple/astr/releases/latest
+downloadURL: https://github.com/quiple/suifite/releases/latest
 origDate: 2027-01-01T17:43
 pubDate: 2027-01-01T21:16
 ---
