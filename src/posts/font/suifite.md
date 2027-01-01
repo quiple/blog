@@ -42,6 +42,9 @@ SUITE의 몇몇 문제를 고치고 각 마스터가 놓인 굵기 좌표를 Out
 <p class="suifite-preview-title">Black</p>
 <p class="suifite-preview-big font-black" contenteditable="plaintext-only" spellcheck="false" aria-label="Black 미리보기 문구"></p>
 
+<p class="suifite-preview-title">Thin</p>
+<p class="suifite-preview-mid font-thin" contenteditable="plaintext-only" spellcheck="false" aria-label="Thin 미리보기 문구"></p>
+
 <p class="suifite-preview-title">ExtraLight</p>
 <p class="suifite-preview-mid font-extralight" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraLight 미리보기 문구"></p>
 
@@ -56,6 +59,15 @@ SUITE의 몇몇 문제를 고치고 각 마스터가 놓인 굵기 좌표를 Out
 
 <p class="suifite-preview-title">SemiBold</p>
 <p class="suifite-preview-mid font-semibold" contenteditable="plaintext-only" spellcheck="false" aria-label="SemiBold 미리보기 문구"></p>
+
+<p class="suifite-preview-title">Bold</p>
+<p class="suifite-preview-mid font-bold" contenteditable="plaintext-only" spellcheck="false" aria-label="Bold 미리보기 문구"></p>
+
+<p class="suifite-preview-title">ExtraBold</p>
+<p class="suifite-preview-mid font-extrabold" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraBold 미리보기 문구"></p>
+
+<p class="suifite-preview-title">Black</p>
+<p class="suifite-preview-mid font-black" contenteditable="plaintext-only" spellcheck="false" aria-label="Black 미리보기 문구"></p>
 
 <p class="suifite-preview-title">Regular 16px</p>
 <div class="suifite-preview font-[400]">
