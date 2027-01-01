@@ -45,6 +45,9 @@
     if (font === 'astr') {
       return {family: 'Astr', weight: previewFontWeight, stretch: 'normal'}
     }
+    if (font === 'suifite') {
+      return {family: 'Suifite', weight: previewFontWeight, stretch: 'normal'}
+    }
     if (font === 'maruminya') {
       return {family: 'x12y12pxMaruMinyaHangul-web', weight: 400, stretch: 'normal'}
     }
@@ -296,7 +299,7 @@
       bind:value={previewFontSize}
       min={fontSize}
       max={previewFontSizeMax}
-      step={font === 'astr' ? 1 : fontSize}
+      step={font === 'astr' || font === 'suifite' ? 1 : fontSize}
     />
   </div>
   <div class="flex items-center gap-1.5 tabular-nums print:hidden">
@@ -306,14 +309,23 @@
     </Label>
     <Slider id="line-height" type="single" bind:value={previewLineHeight} min={1} max={2} step={0.01} />
   </div>
-  {#if font === 'astr'}
+  {#if font === 'astr' || font === 'suifite'}
     <div class="flex items-center gap-1.5 tabular-nums print:hidden">
       <Label for="font-weight" class="gap-1 text-muted-foreground">
         <span class="font-mono text-xs font-bold">wght</span>
         {previewFontWeight}
       </Label>
-      <Slider id="font-weight" type="single" bind:value={previewFontWeight} min={200} max={600} step={1} />
+      <Slider
+        id="font-weight"
+        type="single"
+        bind:value={previewFontWeight}
+        min={font === 'astr' ? 200 : 100}
+        max={font === 'astr' ? 600 : 900}
+        step={1}
+      />
     </div>
+  {/if}
+  {#if font === 'astr'}
     <div class="flex items-center gap-1.5 tabular-nums print:hidden">
       <Label for="optical-size" class="gap-1 text-muted-foreground">
         <span class="font-mono text-xs font-bold">opsz</span>
