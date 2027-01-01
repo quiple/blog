@@ -515,32 +515,36 @@
     }
   }
 
-  :global(article .astr-preview-section) {
+  :global(article :is(.astr-preview-section, .suifite-preview-section)) {
     @apply relative left-1/2 z-20 mt-10 w-screen -translate-x-1/2 bg-background;
     :global(& > *) {
       @apply mx-4 sm:mx-6 xl:mx-8;
     }
   }
-  :global(article .astr-preview-title) {
+  :global(article :is(.astr-preview-title, .suifite-preview-title)) {
     @apply mt-8! text-base! text-muted-foreground!;
   }
   :global(article :is(.astr-preview-big, .astr-preview-mid, .astr-preview)) {
     font-family: Astr, sans-serif;
     font-feature-settings: normal;
   }
-  :global(article .astr-preview-big) {
+  :global(article :is(.suifite-preview-big, .suifite-preview-mid, .suifite-preview)) {
+    font-family: Suifite, sans-serif;
+    font-feature-settings: normal;
+  }
+  :global(article :is(.astr-preview-big, .suifite-preview-big)) {
     @apply mx-0 mt-[-0.25em]! max-w-full cursor-text overflow-x-auto overflow-y-hidden px-4 text-[10vw]! leading-tight! whitespace-nowrap text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-6 sm:tracking-tight xl:px-8;
   }
-  :global(article .astr-preview-mid) {
+  :global(article :is(.astr-preview-mid, .suifite-preview-mid)) {
     @apply mt-[-0.125em]! cursor-text text-[6vw]! leading-tight! text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
   }
-  :global(article .astr-preview) {
+  :global(article :is(.astr-preview, .suifite-preview)) {
     @apply columns-1 gap-6 *:text-base! *:leading-6! sm:*:leading-7! md:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5;
   }
-  :global(article .astr-preview > :first-child) {
+  :global(article :is(.astr-preview > :first-child, .suifite-preview > :first-child)) {
     @apply mt-0!;
   }
-  :global(article .astr-preview > :last-child) {
+  :global(article :is(.astr-preview > :last-child, .suifite-preview > :last-child)) {
     @apply mb-0!;
   }
 
