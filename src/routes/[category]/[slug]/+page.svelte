@@ -24,6 +24,8 @@
   const isArticle = $derived(data.category === 'article')
   const isFont = $derived(data.category === 'font')
   const isAstr = $derived(isFont && data.slug === 'astr')
+  const isSuifite = $derived(isFont && data.slug === 'suifite')
+  const isAstrOrSuifite = $derived(isFont && (data.slug === 'astr' || data.slug === 'suifite'))
   const isPixelImage = $derived(data.imageType === 'pixel')
 
   const heroImage = $derived(
@@ -34,8 +36,8 @@
       : undefined,
   )
   const heroPreview = $derived(data.image && !isPixelImage ? getPostThumbnail(data.image) : undefined)
-  const hasHero = $derived(Boolean(heroImage) || isAstr)
-  const heroForeground = $derived(isAstr ? '#fff' : `#${data.imageForeground?.toString() ?? '09090b'}`)
+  const hasHero = $derived(Boolean(heroImage) || isAstrOrSuifite)
+  const heroForeground = $derived(isAstrOrSuifite ? '#fff' : `#${data.imageForeground?.toString() ?? '09090b'}`)
   const outlineColor = $derived(data.outline ? `#${data.outline.toString()}` : undefined)
   const categoryBadgeStyle = $derived(
     outlineColor ? `background-color: ${outlineColor}; color: ${heroForeground};` : undefined,
@@ -58,7 +60,7 @@
   }
 
   function randomizePreviews(node: HTMLElement) {
-    if (!isAstr) return
+    if (!isAstrOrSuifite) return
     const frame = requestAnimationFrame(() => {
       for (const {selector, texts} of previewGroups) {
         const elements = node.querySelectorAll<HTMLElement>(selector)
@@ -309,7 +311,7 @@
 </svg>
 
 {#if hasHero}
-  <div class={['hero bg', isAstr && 'astr']}>
+  <div class={['hero bg', isAstr && 'astr', isSuifite && 'suifite']}>
     {#if heroImage}
       <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} {@attach manageHeroParallax}>
         {#key data.relativeURL}
@@ -350,6 +352,12 @@
     <div>
       {#if isAstr}
         <h1 class="astr-title mb-3!" aria-label={data.title}>
+          {#each Array.from(data.title) as character, index}
+            <span aria-hidden="true" style:--astr-letter-index={index}>{character}</span>
+          {/each}
+        </h1>
+      {:else if isSuifite}
+        <h1 class="suifite-title mb-3!" aria-label={data.title}>
           {#each Array.from(data.title) as character, index}
             <span aria-hidden="true" style:--astr-letter-index={index}>{character}</span>
           {/each}
@@ -436,6 +444,9 @@
   .hero.bg.astr {
     @apply bg-primary;
   }
+  .hero.bg.suifite {
+    @apply bg-cyan-400;
+  }
   .hero.bg .hero-image-inner {
     @apply absolute inset-0 -z-10 h-full w-full;
   }
@@ -494,7 +505,14 @@
     line-height: 1;
     font-feature-settings: normal;
   }
-  .astr-title span {
+  .hero.title .suifite-title {
+    @apply flex;
+    font-family: Suifite, sans-serif;
+    font-size: clamp(4.5rem, 24vw, 12rem);
+    line-height: 1;
+    font-feature-settings: normal;
+  }
+  :is(.astr-title, .suifite-title) span {
     font-variation-settings: 'opsz' 32;
     animation: astr-weight-wave 3s ease-in-out calc(var(--astr-letter-index) * 0.5s - 3s) infinite both;
   }
