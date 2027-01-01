@@ -210,6 +210,9 @@ importers:
       inter-ui:
         specifier: ^4.1.1
         version: 4.1.1
+      suifite:
+        specifier: ^1.0.0
+        version: 1.0.0
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -2901,6 +2904,9 @@ packages:
 
   style-to-object@1.0.14:
     resolution: {integrity: sha512-LIN7rULI0jBscWQYaSswptyderlarFkjQ+t79nzty8tcIAceVomEVlLzH5VP4Cmsv6MtKhs7qaAiwlcp+Mgaxw==}
+
+  suifite@1.0.0:
+    resolution: {integrity: sha512-P5j+0E3Zuz01YjJYeuCag88+N0epj4tirPiCPbsjakpFLGMfd4SwxF4+pKc7wEkEX81HQ13sA4gsqn9jBv3MAg==}
 
   supports-color@10.2.2:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
@@ -5688,6 +5694,8 @@ snapshots:
   style-to-object@1.0.14:
     dependencies:
       inline-style-parser: 0.2.7
+
+  suifite@1.0.0: {}
 
   supports-color@10.2.2: {}
 
