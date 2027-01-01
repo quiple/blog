@@ -57,7 +57,7 @@
     return shuffled
   }
 
-  function randomizeAstrPreviews(node: HTMLElement) {
+  function randomizePreviews(node: HTMLElement) {
     if (!isAstr) return
     const frame = requestAnimationFrame(() => {
       for (const {selector, texts} of previewGroups) {
@@ -366,7 +366,7 @@
 
 <section class="flex lg:gap-6 xl:gap-12 2xl:gap-18">
   <div class="flex-1"></div>
-  <article {@attach prepareArticle} {@attach randomizeAstrPreviews}>
+  <article {@attach prepareArticle} {@attach randomizePreviews}>
     {#if !hasHero}
       <h1 class="mb-3!">{data.title}</h1>
       {@render metadata()}
