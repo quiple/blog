@@ -42,7 +42,7 @@ SUITE의 몇몇 문제를 고치고 각 마스터가 놓인 굵기 좌표를 Out
 <p class="suifite-preview-title">Black</p>
 <p class="suifite-preview-big font-black" contenteditable="plaintext-only" spellcheck="false" aria-label="Black 미리보기 문구"></p>
 
-<p class="suifite-preview-title">ExtraLight (가장 가는 굵기, Inter보다 굵음)</p>
+<p class="suifite-preview-title">ExtraLight</p>
 <p class="suifite-preview-mid font-extralight" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraLight 미리보기 문구"></p>
 
 <p class="suifite-preview-title">Light</p>
@@ -54,7 +54,7 @@ SUITE의 몇몇 문제를 고치고 각 마스터가 놓인 굵기 좌표를 Out
 <p class="suifite-preview-title">Medium</p>
 <p class="suifite-preview-mid font-medium" contenteditable="plaintext-only" spellcheck="false" aria-label="Medium 미리보기 문구"></p>
 
-<p class="suifite-preview-title">SemiBold (가장 굵은 굵기, Inter보다 가늚)</p>
+<p class="suifite-preview-title">SemiBold</p>
 <p class="suifite-preview-mid font-semibold" contenteditable="plaintext-only" spellcheck="false" aria-label="SemiBold 미리보기 문구"></p>
 
 <p class="suifite-preview-title">Regular 16px</p>
