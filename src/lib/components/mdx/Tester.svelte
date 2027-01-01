@@ -8,6 +8,7 @@
   import {Textarea} from '#lib/components/ui/textarea/index.js'
   import ALargeSmallIcon from '@lucide/svelte/icons/a-large-small'
   import ListChevronsUpDownIcon from '@lucide/svelte/icons/list-chevrons-up-down'
+  import 'suifite'
 
   let {font}: {font?: string} = $props()
   let selectedFontValue = $state('g11')
