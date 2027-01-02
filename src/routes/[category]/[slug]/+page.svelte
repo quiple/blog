@@ -490,7 +490,7 @@
     font-feature-settings: normal;
   }
   .font-title span {
-    animation: font-weight-wave 3s ease-in-out calc(var(--letter-index) * 0.5s - 3s) infinite both;
+    animation: font-weight-wave 3.6s ease-in-out calc(var(--letter-index) * 0.6s - 3.6s) infinite both;
   }
   .hero.title.line h1 {
     @apply relative;
