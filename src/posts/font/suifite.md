@@ -62,7 +62,7 @@ New Directions, 347 Adams Street Brooklyn, N.Y. (「욕망이라는 이름의 �
 
 Suifite는 SIL 오픈 폰트 라이선스 1.1에 따라 이용할 수 있습니다. 이 라이선스는 <https://openfontlicense.org>에서 FAQ와 함께 확인할 수 있습니다.
 
-[라이선스 원문](https://github.com/quiple/Suifite/blob/main/OFL.txt)
+[라이선스 원문](https://github.com/quiple/suifite/blob/main/OFL.txt)
 
 ## 크레딧
 
