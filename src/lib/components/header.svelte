@@ -41,15 +41,11 @@
   let usesWordmarkLogo = $derived(page.url.pathname === '/' || categoryPaths.has(page.url.pathname))
   let isPostPage = $derived(isPostPath(page.url.pathname))
   let overrideScrollY = $state<number | null>(null)
-  let hasHero = $derived(isPostPage && (!!page.data?.image || page.url.pathname === '/font/astr'))
+  let hasHero = $derived(isPostPage && !!(page.data?.image || page.data?.previewFont))
   let tracksHeaderScroll = $state(false)
 
   let heroForeground = $derived(
-    hasHero
-      ? page.url.pathname === '/font/astr'
-        ? '#fff'
-        : `#${page.data?.imageForeground?.toString() ?? '09090b'}`
-      : null,
+    hasHero ? (page.data?.previewFont ? '#fff' : `#${page.data?.imageForeground?.toString() ?? '09090b'}`) : null,
   )
 
   let heroOutline = $derived(isPostPage && page.data?.outline ? `#${page.data.outline.toString()}` : null)

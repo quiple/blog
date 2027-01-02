@@ -1,3 +1,4 @@
+import {fontSamples} from './font-preview.ts'
 import {renderLanguageTemplates} from './language-template.ts'
 
 /**
@@ -179,6 +180,7 @@ export function mdxHandlers() {
   return {
     mdxJsxFlowElement(state: HastState, node: MdxNode) {
       const name = node.name ?? 'div'
+      if (name === 'FontSamples') return fontSamples(extractProps(node.attributes).font)
 
       if (HTML_TAGS.has(name)) {
         return {

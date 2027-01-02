@@ -6,6 +6,8 @@
   import * as Tooltip from '#lib/components/ui/tooltip/index.js'
 
   import {absoluteUrl, jsonLd as stringifyJsonLd, SITE_AUTHOR, SITE_NAME, toKstDateTime} from '#lib/seo.js'
+  import 'suifite/variable.css'
+  import suifiteUrl from 'suifite/fonts/Suifite-Variable.woff2?url'
   import {previewTextPools} from '#lib/preview-texts.js'
   import {imageReady, nextFrame, scheduleImagePreview} from '#lib/image-preview.js'
   import {HERO_IMAGE_WIDTHS} from '#lib/image-presets.js'
@@ -23,9 +25,7 @@
   const hasTweets = $derived(data.contentHtml.includes('class="twitter-tweet"'))
   const isArticle = $derived(data.category === 'article')
   const isFont = $derived(data.category === 'font')
-  const isAstr = $derived(isFont && data.slug === 'astr')
-  const isSuifite = $derived(isFont && data.slug === 'suifite')
-  const isAstrOrSuifite = $derived(isFont && (data.slug === 'astr' || data.slug === 'suifite'))
+  const previewFont = $derived(data.previewFont)
   const isPixelImage = $derived(data.imageType === 'pixel')
 
   const heroImage = $derived(
@@ -36,19 +36,12 @@
       : undefined,
   )
   const heroPreview = $derived(data.image && !isPixelImage ? getPostThumbnail(data.image) : undefined)
-  const hasHero = $derived(Boolean(heroImage) || isAstrOrSuifite)
-  const heroForeground = $derived(isAstrOrSuifite ? '#fff' : `#${data.imageForeground?.toString() ?? '09090b'}`)
+  const hasHero = $derived(!!(heroImage || previewFont))
+  const heroForeground = $derived(previewFont ? '#fff' : `#${data.imageForeground?.toString() ?? '09090b'}`)
   const outlineColor = $derived(data.outline ? `#${data.outline.toString()}` : undefined)
   const categoryBadgeStyle = $derived(
     outlineColor ? `background-color: ${outlineColor}; color: ${heroForeground};` : undefined,
   )
-
-  const previewGroups = [
-    {selector: '.astr-preview-big', texts: previewTextPools.big},
-    {selector: '.astr-preview-mid', texts: previewTextPools.mid},
-    {selector: '.suifite-preview-big', texts: previewTextPools.big},
-    {selector: '.suifite-preview-mid', texts: previewTextPools.mid},
-  ] as const
 
   function shuffle<T>(items: readonly T[]) {
     const shuffled = [...items]
@@ -60,17 +53,12 @@
   }
 
   function randomizePreviews(node: HTMLElement) {
-    if (!isAstrOrSuifite) return
-    const frame = requestAnimationFrame(() => {
-      for (const {selector, texts} of previewGroups) {
-        const elements = node.querySelectorAll<HTMLElement>(selector)
-        if (!elements.length || texts.length < elements.length || new Set(texts).size !== texts.length) continue
-
-        const next = shuffle(texts)
-        elements.forEach((element, index) => (element.textContent = next[index]))
-      }
-    })
-    return () => cancelAnimationFrame(frame)
+    if (!previewFont) return
+    for (const size of ['big', 'mid'] as const) {
+      const samples = node.querySelectorAll<HTMLElement>(`.font-preview-${size}`)
+      const texts = shuffle(previewTextPools[size])
+      samples.forEach((sample, index) => (sample.textContent = texts[index]))
+    }
   }
 
   function manageHeroParallax(node: HTMLElement) {
@@ -228,6 +216,9 @@
 </script>
 
 <svelte:head>
+  {#if previewFont?.family === 'Suifite'}
+    <link rel="preload" href={suifiteUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+  {/if}
   <title>{data.title} — quiple</title>
   <meta name="description" content={data.description} />
 
@@ -311,7 +302,7 @@
 </svg>
 
 {#if hasHero}
-  <div class={['hero bg', isAstr && 'astr', isSuifite && 'suifite']}>
+  <div class={['hero bg', previewFont?.background]}>
     {#if heroImage}
       <div class="hero-image-inner" style:--image-y={`${data.imageVerticalAlign ?? 50}%`} {@attach manageHeroParallax}>
         {#key data.relativeURL}
@@ -350,16 +341,17 @@
     style:--outline-color={outlineColor}
   >
     <div>
-      {#if isAstr}
-        <h1 class="astr-title mb-3!" aria-label={data.title}>
+      {#if previewFont}
+        <h1
+          class="font-title mb-3!"
+          aria-label={data.title}
+          style:font-family={`${previewFont.family}, sans-serif`}
+          style:font-variation-settings={previewFont.opticalSize ? `'opsz' ${previewFont.opticalSize}` : undefined}
+          style:--min-weight={previewFont.minWeight}
+          style:--max-weight={previewFont.maxWeight}
+        >
           {#each Array.from(data.title) as character, index}
-            <span aria-hidden="true" style:--astr-letter-index={index}>{character}</span>
-          {/each}
-        </h1>
-      {:else if isSuifite}
-        <h1 class="suifite-title mb-3!" aria-label={data.title}>
-          {#each Array.from(data.title) as character, index}
-            <span aria-hidden="true" style:--astr-letter-index={index}>{character}</span>
+            <span aria-hidden="true" style:--letter-index={index}>{character}</span>
           {/each}
         </h1>
       {:else}
@@ -374,7 +366,7 @@
 
 <section class="flex lg:gap-6 xl:gap-12 2xl:gap-18">
   <div class="flex-1"></div>
-  <article {@attach prepareArticle} {@attach randomizePreviews}>
+  <article style:--preview-font={previewFont?.family} {@attach prepareArticle} {@attach randomizePreviews}>
     {#if !hasHero}
       <h1 class="mb-3!">{data.title}</h1>
       {@render metadata()}
@@ -416,20 +408,19 @@
       transform: translate3d(0, 25svh, 0);
     }
   }
-  /* The title shows Astr's full variable weight range. */
-  @keyframes astr-weight-wave {
+  @keyframes font-weight-wave {
     0%,
     100% {
-      font-weight: 200;
+      font-weight: var(--min-weight);
     }
     50% {
-      font-weight: 600;
+      font-weight: var(--max-weight);
     }
   }
   :global(html:has(.hero.bg)) {
     overscroll-behavior-y: none;
   }
-  :global(html:has(:is(.astr-preview-section, .suifite-preview-section))) {
+  :global(html:has(.font-preview-section)) {
     overflow-x: clip;
   }
 
@@ -440,12 +431,6 @@
     view-transition-name: var(--post-image, post-image);
     @apply inner-b-border -z-10 h-(--hero-height) w-[calc(100vw-var(--scrollbar-width))] overflow-hidden print:h-[56.25vw];
     contain: paint;
-  }
-  .hero.bg.astr {
-    @apply bg-primary;
-  }
-  .hero.bg.suifite {
-    @apply bg-cyan-400;
   }
   .hero.bg .hero-image-inner {
     @apply absolute inset-0 -z-10 h-full w-full;
@@ -498,23 +483,14 @@
   .hero.title > div .metadata-content a {
     @apply font-normal text-(--hero-foreground)! no-underline;
   }
-  .hero.title .astr-title {
+  .hero.title .font-title {
     @apply flex;
-    font-family: Astr, sans-serif;
     font-size: clamp(4.5rem, 24vw, 12rem);
     line-height: 1;
     font-feature-settings: normal;
   }
-  .hero.title .suifite-title {
-    @apply flex;
-    font-family: Suifite, sans-serif;
-    font-size: clamp(4.5rem, 24vw, 12rem);
-    line-height: 1;
-    font-feature-settings: normal;
-  }
-  :is(.astr-title, .suifite-title) span {
-    font-variation-settings: 'opsz' 32;
-    animation: astr-weight-wave 3s ease-in-out calc(var(--astr-letter-index) * 0.5s - 3s) infinite both;
+  .font-title span {
+    animation: font-weight-wave 3s ease-in-out calc(var(--letter-index) * 0.5s - 3s) infinite both;
   }
   .hero.title.line h1 {
     @apply relative;
@@ -529,42 +505,42 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .astr-title span {
+    .font-title span {
       animation: none;
       font-weight: var(--font-weight-normal);
     }
   }
 
-  :global(article :is(.astr-preview-section, .suifite-preview-section)) {
+  :global(article .font-preview-section) {
     @apply relative left-1/2 z-20 mt-10 w-screen -translate-x-1/2 bg-background;
     :global(& > *) {
       @apply mx-4 sm:mx-6 xl:mx-8;
     }
   }
-  :global(article :is(.astr-preview-title, .suifite-preview-title)) {
+  :global(article .font-preview-title) {
     @apply mt-8! text-base! text-muted-foreground!;
   }
-  :global(article :is(.astr-preview-big, .astr-preview-mid, .astr-preview)) {
-    font-family: Astr, sans-serif;
+  :global(article :is(.font-preview-big, .font-preview-mid, .font-preview-body)) {
+    font-family: var(--preview-font), sans-serif;
     font-feature-settings: normal;
   }
-  :global(article :is(.suifite-preview-big, .suifite-preview-mid, .suifite-preview)) {
-    font-family: Suifite, sans-serif;
-    font-feature-settings: normal;
+  :global(article :is(.font-preview-big, .font-preview-mid)) {
+    @apply cursor-text leading-tight! text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
   }
-  :global(article :is(.astr-preview-big, .suifite-preview-big)) {
-    @apply mx-0 mt-[-0.25em]! max-w-full cursor-text overflow-x-auto overflow-y-hidden px-4 text-[10vw]! leading-tight! whitespace-nowrap text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:px-6 sm:tracking-tight xl:px-8;
+  :global(article .font-preview-big) {
+    @apply mx-0 mt-[-0.25em]! max-w-full overflow-x-auto overflow-y-hidden px-4 text-[10vw]! whitespace-nowrap sm:px-6 sm:tracking-tight xl:px-8;
   }
-  :global(article :is(.astr-preview-mid, .suifite-preview-mid)) {
-    @apply mt-[-0.125em]! cursor-text text-[6vw]! leading-tight! text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary;
+  :global(article .font-preview-mid) {
+    @apply mt-[-0.125em]! text-[6vw]!;
   }
-  :global(article :is(.astr-preview, .suifite-preview)) {
+  :global(article .font-preview-body) {
+    font-weight: 400;
     @apply columns-1 gap-6 *:text-base! *:leading-6! sm:*:leading-7! md:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5;
   }
-  :global(article :is(.astr-preview, .suifite-preview) > :first-child) {
+  :global(article .font-preview-body > :first-child) {
     @apply mt-0!;
   }
-  :global(article :is(.astr-preview, .suifite-preview) > :last-child) {
+  :global(article .font-preview-body > :last-child) {
     @apply mb-0!;
   }
 

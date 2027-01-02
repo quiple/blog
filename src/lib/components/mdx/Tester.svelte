@@ -8,9 +8,10 @@
   import {Textarea} from '#lib/components/ui/textarea/index.js'
   import ALargeSmallIcon from '@lucide/svelte/icons/a-large-small'
   import ListChevronsUpDownIcon from '@lucide/svelte/icons/list-chevrons-up-down'
-  import 'suifite/variable.css'
+  import {getPreviewFont} from '#lib/font-preview.js'
 
   let {font}: {font?: string} = $props()
+  const previewFont = $derived(getPreviewFont(font))
   let selectedFontValue = $state('g11')
   const galmuris = [
     {value: 'g14', label: 'Galmuri14', size: 15, family: 'Galmuri14-web', weight: 400, stretch: 'normal'},
@@ -31,7 +32,7 @@
     {value: 'gm7', label: 'GalmuriMono7', size: 8, family: 'GalmuriMono7-web', weight: 400, stretch: 'normal'},
   ]
   const selectedFont = $derived(galmuris.find((entry) => entry.value === selectedFontValue) ?? galmuris[1])
-  const fontSize = $derived(selectedFont.size)
+  const fontSize = $derived(previewFont ? 12 : selectedFont.size)
   let previewFontSize = $state(24)
   let previewLineHeight = $state(1)
   let previewFontWeight = $state(400)
@@ -43,11 +44,8 @@
   })
 
   const fontProps = $derived.by(() => {
-    if (font === 'astr') {
-      return {family: 'Astr', weight: previewFontWeight, stretch: 'normal'}
-    }
-    if (font === 'suifite') {
-      return {family: 'Suifite', weight: previewFontWeight, stretch: 'normal'}
+    if (previewFont) {
+      return {family: previewFont.family, weight: previewFontWeight, stretch: 'normal'}
     }
     if (font === 'maruminya') {
       return {family: 'x12y12pxMaruMinyaHangul-web', weight: 400, stretch: 'normal'}
@@ -65,7 +63,7 @@
       `font-weight: ${fontProps.weight}`,
       `font-stretch: ${fontProps.stretch}`,
       'font-feature-settings: normal',
-      ...(font === 'astr'
+      ...(previewFont?.opticalSize
         ? [
             `font-optical-sizing: ${automaticOpticalSizing ? 'auto' : 'none'}`,
             ...(automaticOpticalSizing ? [] : [`font-variation-settings: 'opsz' ${previewOpticalSize}`]),
@@ -253,7 +251,7 @@
     prevEn = en
     prevKo = ko
 
-    if (font === 'astr' || font === 'suifite') {
+    if (previewFont) {
       exampleText = [en, ko].join('\n')
       return
     }
@@ -300,7 +298,7 @@
       bind:value={previewFontSize}
       min={fontSize}
       max={previewFontSizeMax}
-      step={font === 'astr' || font === 'suifite' ? 1 : fontSize}
+      step={previewFont ? 1 : fontSize}
     />
   </div>
   <div class="flex items-center gap-1.5 tabular-nums print:hidden">
@@ -310,7 +308,7 @@
     </Label>
     <Slider id="line-height" type="single" bind:value={previewLineHeight} min={1} max={2} step={0.01} />
   </div>
-  {#if font === 'astr' || font === 'suifite'}
+  {#if previewFont}
     <div class="flex items-center gap-1.5 tabular-nums print:hidden">
       <Label for="font-weight" class="gap-1 text-muted-foreground">
         <span class="font-mono text-xs font-bold">wght</span>
@@ -320,13 +318,13 @@
         id="font-weight"
         type="single"
         bind:value={previewFontWeight}
-        min={font === 'astr' ? 200 : 100}
-        max={font === 'astr' ? 600 : 900}
+        min={previewFont.minWeight}
+        max={previewFont.maxWeight}
         step={1}
       />
     </div>
   {/if}
-  {#if font === 'astr'}
+  {#if previewFont?.opticalSize}
     <div class="flex items-center gap-1.5 tabular-nums print:hidden">
       <Label for="optical-size" class="gap-1 text-muted-foreground">
         <span class="font-mono text-xs font-bold">opsz</span>
@@ -337,7 +335,7 @@
         type="single"
         bind:value={previewOpticalSize}
         min={14}
-        max={32}
+        max={previewFont.opticalSize}
         step={1}
         disabled={automaticOpticalSizing}
       />

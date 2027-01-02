@@ -11,66 +11,14 @@ SUITE의 몇몇 문제를 고치고 각 마스터가 놓인 굵기 좌표를 Out
 
 <Tester font="suifite" />
 
-<section class="suifite-preview-section">
+<section class="font-preview-section">
 
 ## 미리보기
 
-<p class="suifite-preview-title">Thin</p>
-<p class="suifite-preview-big font-thin" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraLight 미리보기 문구"></p>
+<FontSamples font="suifite" />
 
-<p class="suifite-preview-title">ExtraLight</p>
-<p class="suifite-preview-big font-extralight" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraLight 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Light</p>
-<p class="suifite-preview-big font-light" contenteditable="plaintext-only" spellcheck="false" aria-label="Light 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Regular</p>
-<p class="suifite-preview-big font-[400]" contenteditable="plaintext-only" spellcheck="false" aria-label="Regular 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Medium</p>
-<p class="suifite-preview-big font-medium" contenteditable="plaintext-only" spellcheck="false" aria-label="Medium 미리보기 문구"></p>
-
-<p class="suifite-preview-title">SemiBold</p>
-<p class="suifite-preview-big font-semibold" contenteditable="plaintext-only" spellcheck="false" aria-label="SemiBold 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Bold</p>
-<p class="suifite-preview-big font-bold" contenteditable="plaintext-only" spellcheck="false" aria-label="Bold 미리보기 문구"></p>
-
-<p class="suifite-preview-title">ExtraBold</p>
-<p class="suifite-preview-big font-extrabold" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraBold 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Black</p>
-<p class="suifite-preview-big font-black" contenteditable="plaintext-only" spellcheck="false" aria-label="Black 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Thin</p>
-<p class="suifite-preview-mid font-thin" contenteditable="plaintext-only" spellcheck="false" aria-label="Thin 미리보기 문구"></p>
-
-<p class="suifite-preview-title">ExtraLight</p>
-<p class="suifite-preview-mid font-extralight" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraLight 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Light</p>
-<p class="suifite-preview-mid font-light" contenteditable="plaintext-only" spellcheck="false" aria-label="Light 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Regular</p>
-<p class="suifite-preview-mid font-[400]" contenteditable="plaintext-only" spellcheck="false" aria-label="Regular 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Medium</p>
-<p class="suifite-preview-mid font-medium" contenteditable="plaintext-only" spellcheck="false" aria-label="Medium 미리보기 문구"></p>
-
-<p class="suifite-preview-title">SemiBold</p>
-<p class="suifite-preview-mid font-semibold" contenteditable="plaintext-only" spellcheck="false" aria-label="SemiBold 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Bold</p>
-<p class="suifite-preview-mid font-bold" contenteditable="plaintext-only" spellcheck="false" aria-label="Bold 미리보기 문구"></p>
-
-<p class="suifite-preview-title">ExtraBold</p>
-<p class="suifite-preview-mid font-extrabold" contenteditable="plaintext-only" spellcheck="false" aria-label="ExtraBold 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Black</p>
-<p class="suifite-preview-mid font-black" contenteditable="plaintext-only" spellcheck="false" aria-label="Black 미리보기 문구"></p>
-
-<p class="suifite-preview-title">Regular 16px</p>
-<div class="suifite-preview font-[400]">
+<p class="font-preview-title">Regular 16px</p>
+<div class="font-preview-body [&_em]:[font-family:inherit]">
 1947\~1948년도의 시즌에 상연된 희곡 중에서 퓰리처상에는 테네시 윌리엄스(Tennessee Williams)의 『욕망이라는 이름의 전차(_A Streetcar Named Desire_)』가 선택되었다. 이 작품은 또한 뉴욕 극평가 서클상도 받고 있으며 이후 아메리카의 최고의 작품으로 되었다.
 
 테네시 윌리엄스는 1944\~1945년도의 시즌엔 『유리의 동물원』이라는 희곡을 상연하여 일약 이름을 높였으며 동 작품은 브로드웨이의 초연부터 563회 공연이란 성공을 이루었다.
@@ -108,11 +56,13 @@ New Directions, 347 Adams Street Brooklyn, N.Y. (「욕망이라는 이름의 �
 
 &copy; 2026 Lee Minseo ([quiple@quiple.dev](mailto:quiple@quiple.dev)).
 
-&copy; 2024 The Asta Sans Project Authors (<https://github.com/42dot/Asta-Sans>).
+&copy; 2021 The Outfit Project Authors (<https://github.com/Outfitio/Outfit-Fonts>). Modified by Fabrizio Schiavi in 2025.
 
-Astr는 SIL 오픈 폰트 라이선스 1.1에 따라 이용할 수 있습니다. 이 라이선스는 <https://openfontlicense.org>에서 FAQ와 함께 확인할 수 있습니다.
+&copy; 2023 SUNN (<https://sun.fo/suite/>), with Reserved Font Name SUITE.
 
-[라이선스 원문](https://github.com/quiple/astr/blob/main/OFL.txt)
+Suifite는 SIL 오픈 폰트 라이선스 1.1에 따라 이용할 수 있습니다. 이 라이선스는 <https://openfontlicense.org>에서 FAQ와 함께 확인할 수 있습니다.
+
+[라이선스 원문](https://github.com/quiple/Suifite/blob/main/OFL.txt)
 
 ## 크레딧
 
@@ -120,5 +70,3 @@ Astr는 SIL 오픈 폰트 라이선스 1.1에 따라 이용할 수 있습니다.
 - Fabrizio Schiavi -- [Outfit](https://github.com/fabrizioschiavi/Outfit-Fonts) 수정
 - [Sun (SUNN)](https://sun.fo) -- [SUITE](https://sun.fo/suite/) 원본 디자인
 - 이민서 -- 조정 및 제작
-
-'Inter'는 Rasmus Andersson의 상표입니다.
