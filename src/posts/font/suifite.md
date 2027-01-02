@@ -54,11 +54,11 @@ New Directions, 347 Adams Street Brooklyn, N.Y. (「욕망이라는 이름의 �
 
 <FontLicenseTable />
 
-&copy; 2026 Lee Minseo ([quiple@quiple.dev](mailto:quiple@quiple.dev)).
+&copy; 2027 Lee Minseo ([quiple@quiple.dev](mailto:quiple@quiple.dev)).
 
 &copy; 2021 The Outfit Project Authors (<https://github.com/Outfitio/Outfit-Fonts>). Modified by Fabrizio Schiavi in 2025.
 
-&copy; 2023 SUNN (<https://sun.fo/suite/>), with Reserved Font Name SUITE.
+&copy; 2023 SUNN (<https://sun.fo>), with Reserved Font Name SUITE.
 
 Suifite는 SIL 오픈 폰트 라이선스 1.1에 따라 이용할 수 있습니다. 이 라이선스는 <https://openfontlicense.org>에서 FAQ와 함께 확인할 수 있습니다.
 
