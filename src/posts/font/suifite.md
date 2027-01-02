@@ -1,8 +1,8 @@
 ---
 title: Suifite
 downloadURL: https://github.com/quiple/suifite/releases/latest
-origDate: 2027-01-01T17:43
-pubDate: 2027-01-01T21:16
+origDate: 2027-01-02T20:58
+pubDate: 2027-01-02T20:58
 ---
 
 **Suifite(스위핏)**는 [SUITE](https://sun.fo/suite/)와 [Outfit](https://github.com/fabrizioschiavi/Outfit-Fonts)을 합친 한글&middot;라틴 폰트입니다.
